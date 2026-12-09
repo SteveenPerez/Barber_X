@@ -1,6 +1,8 @@
 <?php
 // Capa: repositorio PHP que encapsula PDO y las sentencias SQL.
 
+require_once __DIR__ . '/../Config/EnvLoader.php';
+
 // Clase ConexionBaseDatos utilizada por BARBER X para organizar esta responsabilidad.
 final class ConexionBaseDatos
 {
@@ -10,10 +12,10 @@ final class ConexionBaseDatos
 // Inicializa la clase y prepara sus conexiones o valores internos.
     public function __construct()
     {
-        $servidor = "localhost";
-        $nombre_bd = "barber_x";
-        $usuario_bd = "root";
-        $contrasena_bd = "";
+        $servidor = EnvLoader::get('DB_HOST', 'localhost');
+        $nombre_bd = EnvLoader::get('DB_NAME', 'barber_x');
+        $usuario_bd = EnvLoader::get('DB_USER', 'root');
+        $contrasena_bd = EnvLoader::get('DB_PASS', '');
         $dsn = "mysql:host=$servidor;dbname=$nombre_bd;charset=utf8mb4";
 
         $this->connection = new PDO($dsn, $usuario_bd, $contrasena_bd, [
@@ -89,6 +91,7 @@ final class DatabaseStatementRepository
 {
     private PDOStatement $statement;
 
+    // Método __construct: Inicializa la instancia y sus dependencias.
     public function __construct(PDOStatement $statement)
     {
         $this->statement = $statement;

@@ -456,10 +456,12 @@
 }
 
 .quality-pac-link,
+/* Bloque de estilos para .quality-editor: aplica su presentación visual. */
 .quality-editor {
   margin-bottom: 18px;
 }
 
+/* Bloque de estilos para .quality-pac-link: aplica su presentación visual. */
 .quality-pac-link {
   display: flex;
   align-items: center;
@@ -470,11 +472,13 @@
 
 .quality-pac-link h2,
 .quality-editor h2,
+/* Bloque de estilos para .quality-records-section h2: aplica su presentación visual. */
 .quality-records-section h2 {
   margin: 0;
   font-size: 17px;
 }
 
+/* Bloque de estilos para .quality-pac-link p:not(.eyebrow): aplica su presentación visual. */
 .quality-pac-link p:not(.eyebrow) {
   max-width: 650px;
   margin: 7px 0 0;
@@ -483,6 +487,7 @@
   line-height: 1.6;
 }
 
+/* Bloque de estilos para .quality-editor: aplica su presentación visual. */
 .quality-editor {
   padding: 20px;
   border: 1px solid var(--line);
@@ -493,6 +498,7 @@
   box-shadow: 0 16px 36px rgb(0 0 0 / 14%);
 }
 
+/* Bloque de estilos para .quality-form-intro: aplica su presentación visual. */
 .quality-form-intro {
   display: flex;
   align-items: center;
@@ -502,6 +508,7 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* Bloque de estilos para .quality-form-icon: aplica su presentación visual. */
 .quality-form-icon {
   display: grid;
   width: 44px;
@@ -516,11 +523,13 @@
 }
 
 .quality-form-intro h2,
+/* Bloque de estilos para .quality-form-intro h3: aplica su presentación visual. */
 .quality-form-intro h3 {
   margin: 0;
   font-size: 17px;
 }
 
+/* Bloque de estilos para .quality-form-intro p:not(.eyebrow): aplica su presentación visual. */
 .quality-form-intro p:not(.eyebrow) {
   margin: 5px 0 0;
   color: var(--muted);
@@ -528,6 +537,7 @@
   line-height: 1.6;
 }
 
+/* Bloque de estilos para .quality-form-grid: aplica su presentación visual. */
 .quality-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -535,10 +545,12 @@
   margin: 18px 0;
 }
 
+/* Bloque de estilos para .quality-field-wide: aplica su presentación visual. */
 .quality-field-wide {
   grid-column: 1 / -1;
 }
 
+/* Bloque de estilos para .quality-form-actions: aplica su presentación visual. */
 .quality-form-actions {
   display: flex;
   align-items: center;
@@ -546,25 +558,30 @@
   gap: 16px;
 }
 
+/* Bloque de estilos para .quality-form-note: aplica su presentación visual. */
 .quality-form-note {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.5;
 }
 
+/* Bloque de estilos para .quality-records-section: aplica su presentación visual. */
 .quality-records-section {
   margin-top: 24px;
 }
 
+/* Bloque de estilos para .quality-records-table: aplica su presentación visual. */
 .quality-records-table {
   min-width: 900px;
 }
 
+/* Bloque de estilos para .quality-records-section .table-wrap: aplica su presentación visual. */
 .quality-records-section .table-wrap {
   overflow-x: auto;
   margin-top: 14px;
 }
 
+/* Bloque de estilos para .quality-source: aplica su presentación visual. */
 .quality-source {
   display: block;
   margin-top: 4px;
@@ -572,6 +589,7 @@
   font-size: 11px;
 }
 
+/* Bloque de estilos para .quality-severity: aplica su presentación visual. */
 .quality-severity {
   display: inline-flex;
   padding: 4px 8px;
@@ -583,22 +601,26 @@
 }
 
 .quality-severity-alta,
+/* Bloque de estilos para .quality-severity-critica: aplica su presentación visual. */
 .quality-severity-critica {
   border-color: #70443d;
   color: #f0aaa0;
 }
 
+/* Bloque de estilos para .quality-detail: aplica su presentación visual. */
 .quality-detail {
   min-width: 180px;
   max-width: 390px;
 }
 
+/* Bloque de estilos para .quality-detail summary: aplica su presentación visual. */
 .quality-detail summary {
   color: var(--gold-light);
   cursor: pointer;
   font-weight: 600;
 }
 
+/* Bloque de estilos para .quality-detail p: aplica su presentación visual. */
 .quality-detail p {
   margin: 8px 0 0;
   color: #cecdc6;
@@ -608,6 +630,7 @@
   white-space: pre-wrap;
 }
 
+/* Bloque de estilos para .quality-status: aplica su presentación visual. */
 .quality-status {
   min-width: 125px;
   padding: 7px 9px;
@@ -617,6 +640,7 @@
   background: var(--panel-soft);
 }
 
+/* Bloque de estilos para .suggestion-form: aplica su presentación visual. */
 .suggestion-form {
   display: grid;
   gap: 0;
@@ -630,18 +654,22 @@
   box-shadow: 0 20px 50px rgb(0 0 0 / 18%), inset 0 1px 0 rgb(255 255 255 / 3%);
 }
 
+/* Bloque de estilos para .suggestion-form .quality-form-grid: aplica su presentación visual. */
 .suggestion-form .quality-form-grid {
   margin: 4px 0 20px;
 }
 
+/* Bloque de estilos para .suggestion-form .quality-form-intro: aplica su presentación visual. */
 .suggestion-form .quality-form-intro {
   margin-bottom: 20px;
 }
 
+/* Bloque de estilos para .suggestion-form .field-hint: aplica su presentación visual. */
 .suggestion-form .field-hint {
   margin-top: 6px;
 }
 
+/* Bloque de estilos para .suggestion-form .quality-form-actions .primary-button: aplica su presentación visual. */
 .suggestion-form .quality-form-actions .primary-button {
   display: inline-flex;
   align-items: center;
@@ -649,11 +677,13 @@
   gap: 9px;
 }
 
+/* Bloque de estilos para .suggestion-form .quality-form-actions .primary-button span: aplica su presentación visual. */
 .suggestion-form .quality-form-actions .primary-button span {
   font-size: 15px;
 }
 
 .suggestion-form textarea,
+/* Bloque de estilos para .quality-editor textarea: aplica su presentación visual. */
 .quality-editor textarea {
   width: 100%;
   padding: 11px 12px;
@@ -666,6 +696,7 @@
 }
 
 .suggestion-form textarea:focus,
+/* Bloque de estilos para .quality-editor textarea:focus: aplica su presentación visual. */
 .quality-editor textarea:focus {
   border-color: #9e8049;
   box-shadow: 0 0 0 3px #d7ae6318;

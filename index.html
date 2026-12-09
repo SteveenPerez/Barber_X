@@ -21,6 +21,7 @@
 <body>
   <!-- Presenta los formularios para iniciar sesión o crear una cuenta de cliente. -->
   <div class="login-screen" id="login-screen">
+    <!-- Bloque section: contiene la sección de interfaz identificada como login-card. -->
     <section class="login-card">
       <div class="login-brand">
         <div class="brand-mark" aria-hidden="true">B</div>
@@ -30,6 +31,7 @@
       <h1 id="auth-title">Inicia sesión</h1>
       <p class="subtitle" id="auth-subtitle">Ingresa para continuar a tu espacio.</p>
       <!-- El formulario de acceso envía el identificador y la contraseña al módulo de sesión. -->
+      <!-- Bloque form: contiene la sección de interfaz identificada como login-form. -->
       <form id="login-form">
         <div class="field"><label for="login-identifier">Usuario o correo electrónico</label><input
             id="login-identifier" name="identificador" type="text" autocomplete="username" required></div>
@@ -39,6 +41,7 @@
         <button class="primary-button auth-submit" type="submit">Iniciar sesión</button>
       </form>
       <!-- El registro recoge los datos básicos y la contraseña de una cuenta de cliente. -->
+      <!-- Bloque form: contiene la sección de interfaz identificada como register-form. -->
       <form id="register-form" hidden>
         <div class="form-grid">
           <div class="field"><label for="register-name">Nombre</label><input id="register-name" name="nombre"
@@ -56,7 +59,8 @@
         <div class="terms-checkbox-wrap">
           <label class="terms-label" for="accept-terms">
             <input type="checkbox" id="accept-terms" name="acepta_terminos" value="1" required>
-            <span>He leído y acepto los <button type="button" class="terms-link" id="open-terms">Términos y Condiciones</button> y la Política de Tratamiento de Datos Personales.</span>
+            <span>He leído y acepto los <button type="button" class="terms-link" id="open-terms">Términos y
+                Condiciones</button> y la Política de Tratamiento de Datos Personales.</span>
           </label>
         </div>
         <p class="form-error" id="register-error" role="alert"></p>
@@ -78,23 +82,33 @@
             </div>
 
             <h3>1. Información General</h3>
-            <p>Los presentes Términos y Condiciones regulan el uso del sistema web <strong>BARBER X</strong> (en adelante, "la Plataforma"), operado como herramienta de gestión y agendamiento de citas para servicios de barbería. Al crear una cuenta, el usuario declara que ha leído, comprendido y aceptado la totalidad de estos términos.</p>
+            <p>Los presentes Términos y Condiciones regulan el uso del sistema web <strong>BARBER X</strong> (en
+              adelante, "la Plataforma"), operado como herramienta de gestión y agendamiento de citas para servicios de
+              barbería. Al crear una cuenta, el usuario declara que ha leído, comprendido y aceptado la totalidad de
+              estos términos.</p>
 
             <h3>2. Protección de Datos Personales</h3>
-            <p>En cumplimiento de la <strong>Ley 1581 de 2012</strong> (Ley Estatutaria de Protección de Datos Personales de Colombia), el <strong>Decreto 1377 de 2013</strong> y demás normas concordantes, BARBER X se compromete a proteger la privacidad y los datos personales de todos sus usuarios.</p>
+            <p>En cumplimiento de la <strong>Ley 1581 de 2012</strong> (Ley Estatutaria de Protección de Datos
+              Personales de Colombia), el <strong>Decreto 1377 de 2013</strong> y demás normas concordantes, BARBER X se
+              compromete a proteger la privacidad y los datos personales de todos sus usuarios.</p>
 
             <h4>2.1. Responsable del tratamiento</h4>
-            <p>El responsable del tratamiento de datos personales es <strong>BARBER X</strong>, con domicilio en la ciudad donde opera el establecimiento. Para ejercer sus derechos puede comunicarse al correo electrónico del administrador del sistema.</p>
+            <p>El responsable del tratamiento de datos personales es <strong>BARBER X</strong>, con domicilio en la
+              ciudad donde opera el establecimiento. Para ejercer sus derechos puede comunicarse al correo electrónico
+              del administrador del sistema.</p>
 
             <h4>2.2. Datos que recopilamos</h4>
             <p>Al registrarse y utilizar la Plataforma, se recopilan los siguientes datos personales:</p>
             <ul>
               <li><strong>Nombre y apellido:</strong> para identificar al usuario dentro del sistema.</li>
-              <li><strong>Correo electrónico:</strong> utilizado como identificador único de la cuenta y medio de comunicación.</li>
+              <li><strong>Correo electrónico:</strong> utilizado como identificador único de la cuenta y medio de
+                comunicación.</li>
               <li><strong>Número de teléfono:</strong> para contacto relacionado con las citas agendadas.</li>
-              <li><strong>Contraseña:</strong> almacenada de forma cifrada (hash seguro) para proteger el acceso a la cuenta.</li>
+              <li><strong>Contraseña:</strong> almacenada de forma cifrada (hash seguro) para proteger el acceso a la
+                cuenta.</li>
               <li><strong>Fecha de registro:</strong> para fines estadísticos y de administración interna.</li>
-              <li><strong>Historial de citas:</strong> servicios solicitados, fechas, barbero asignado y estado de las reservas.</li>
+              <li><strong>Historial de citas:</strong> servicios solicitados, fechas, barbero asignado y estado de las
+                reservas.</li>
             </ul>
 
             <h4>2.3. Finalidad del tratamiento</h4>
@@ -103,7 +117,8 @@
               <li>Crear y administrar la cuenta del usuario en la Plataforma.</li>
               <li>Gestionar el agendamiento, modificación y cancelación de citas.</li>
               <li>Comunicar información relevante sobre los servicios solicitados.</li>
-              <li>Generar reportes estadísticos internos de la barbería (de forma agregada y anónima cuando sea posible).</li>
+              <li>Generar reportes estadísticos internos de la barbería (de forma agregada y anónima cuando sea
+                posible).</li>
               <li>Mejorar la experiencia del usuario y la calidad del servicio.</li>
             </ul>
 
@@ -113,76 +128,107 @@
               <li><strong>Conocer, actualizar y rectificar</strong> sus datos personales.</li>
               <li><strong>Solicitar prueba</strong> de la autorización otorgada para el tratamiento de datos.</li>
               <li><strong>Ser informado</strong> sobre el uso que se ha dado a sus datos personales.</li>
-              <li><strong>Presentar quejas</strong> ante la Superintendencia de Industria y Comercio (SIC) por infracciones a la ley.</li>
-              <li><strong>Revocar la autorización</strong> y/o solicitar la supresión de los datos cuando no se respeten los principios, derechos y garantías constitucionales y legales.</li>
-              <li><strong>Acceder de forma gratuita</strong> a sus datos personales que hayan sido objeto de tratamiento.</li>
+              <li><strong>Presentar quejas</strong> ante la Superintendencia de Industria y Comercio (SIC) por
+                infracciones a la ley.</li>
+              <li><strong>Revocar la autorización</strong> y/o solicitar la supresión de los datos cuando no se respeten
+                los principios, derechos y garantías constitucionales y legales.</li>
+              <li><strong>Acceder de forma gratuita</strong> a sus datos personales que hayan sido objeto de
+                tratamiento.</li>
             </ul>
 
             <h4>2.5. Seguridad de la información</h4>
-            <p>BARBER X implementa medidas de seguridad técnicas, administrativas y físicas para proteger los datos personales contra acceso no autorizado, alteración, divulgación o destrucción. Las contraseñas se almacenan mediante algoritmos de hash criptográfico y nunca en texto plano. Las consultas a la base de datos utilizan parámetros preparados para prevenir inyecciones SQL.</p>
+            <p>BARBER X implementa medidas de seguridad técnicas, administrativas y físicas para proteger los datos
+              personales contra acceso no autorizado, alteración, divulgación o destrucción. Las contraseñas se
+              almacenan mediante algoritmos de hash criptográfico y nunca en texto plano. Las consultas a la base de
+              datos utilizan parámetros preparados para prevenir inyecciones SQL.</p>
 
             <h4>2.6. Transferencia de datos</h4>
-            <p>BARBER X <strong>no vende, alquila ni comparte</strong> los datos personales de los usuarios con terceros, salvo que sea requerido por una autoridad competente mediante orden judicial o administrativa debidamente motivada.</p>
+            <p>BARBER X <strong>no vende, alquila ni comparte</strong> los datos personales de los usuarios con
+              terceros, salvo que sea requerido por una autoridad competente mediante orden judicial o administrativa
+              debidamente motivada.</p>
 
             <h3>3. Protección de Menores de Edad</h3>
-            <p>En cumplimiento del <strong>Artículo 7 de la Ley 1581 de 2012</strong> y el <strong>Código de la Infancia y la Adolescencia (Ley 1098 de 2006)</strong>, BARBER X establece las siguientes disposiciones:</p>
+            <p>En cumplimiento del <strong>Artículo 7 de la Ley 1581 de 2012</strong> y el <strong>Código de la Infancia
+                y la Adolescencia (Ley 1098 de 2006)</strong>, BARBER X establece las siguientes disposiciones:</p>
 
             <h4>3.1. Registro de menores de edad</h4>
             <ul>
-              <li>Los menores de <strong>14 años</strong> no pueden crear una cuenta por sí mismos. Su registro solo podrá realizarse a través de sus padres, representantes legales o tutores, quienes deberán proporcionar su propia información de contacto.</li>
-              <li>Los adolescentes entre <strong>14 y 17 años</strong> podrán crear una cuenta únicamente con la <strong>autorización verificable</strong> de su padre, madre, representante legal o tutor. Al registrarse, el adulto responsable declara que ha autorizado el uso de la Plataforma y el tratamiento de los datos del menor.</li>
+              <li>Los menores de <strong>14 años</strong> no pueden crear una cuenta por sí mismos. Su registro solo
+                podrá realizarse a través de sus padres, representantes legales o tutores, quienes deberán proporcionar
+                su propia información de contacto.</li>
+              <li>Los adolescentes entre <strong>14 y 17 años</strong> podrán crear una cuenta únicamente con la
+                <strong>autorización verificable</strong> de su padre, madre, representante legal o tutor. Al
+                registrarse, el adulto responsable declara que ha autorizado el uso de la Plataforma y el tratamiento de
+                los datos del menor.
+              </li>
             </ul>
 
             <h4>3.2. Tratamiento de datos de menores</h4>
             <p>El tratamiento de datos personales de niños, niñas y adolescentes:</p>
             <ul>
               <li>Respetará siempre el <strong>interés superior</strong> del menor y sus derechos fundamentales.</li>
-              <li>Se realizará de manera <strong>proporcionada</strong> y solo cuando sea estrictamente necesario para la prestación del servicio.</li>
-              <li>El padre, madre o representante legal podrá ejercer en cualquier momento los derechos de acceso, corrección y supresión de los datos del menor.</li>
+              <li>Se realizará de manera <strong>proporcionada</strong> y solo cuando sea estrictamente necesario para
+                la prestación del servicio.</li>
+              <li>El padre, madre o representante legal podrá ejercer en cualquier momento los derechos de acceso,
+                corrección y supresión de los datos del menor.</li>
             </ul>
 
             <h4>3.3. Declaración del usuario</h4>
             <p>Al crear una cuenta en BARBER X, el usuario declara bajo la gravedad de juramento que:</p>
             <ul>
               <li>Es <strong>mayor de 18 años</strong>, o</li>
-              <li>Tiene entre <strong>14 y 17 años</strong> y cuenta con la autorización expresa de su padre, madre o representante legal, o</li>
-              <li>Es el <strong>padre, madre o representante legal</strong> que registra la cuenta en nombre de un menor de 14 años bajo su responsabilidad.</li>
+              <li>Tiene entre <strong>14 y 17 años</strong> y cuenta con la autorización expresa de su padre, madre o
+                representante legal, o</li>
+              <li>Es el <strong>padre, madre o representante legal</strong> que registra la cuenta en nombre de un menor
+                de 14 años bajo su responsabilidad.</li>
             </ul>
 
             <h3>4. Uso de la Plataforma</h3>
             <h4>4.1. Obligaciones del usuario</h4>
             <ul>
               <li>Proporcionar información <strong>veraz, completa y actualizada</strong> al momento del registro.</li>
-              <li>Mantener la <strong>confidencialidad</strong> de sus credenciales de acceso (correo y contraseña).</li>
-              <li>Usar la Plataforma de manera <strong>lícita y de buena fe</strong>, sin perjudicar a otros usuarios ni al establecimiento.</li>
+              <li>Mantener la <strong>confidencialidad</strong> de sus credenciales de acceso (correo y contraseña).
+              </li>
+              <li>Usar la Plataforma de manera <strong>lícita y de buena fe</strong>, sin perjudicar a otros usuarios ni
+                al establecimiento.</li>
               <li>No intentar acceder a cuentas o datos de otros usuarios.</li>
               <li>Notificar al administrador cualquier uso no autorizado de su cuenta.</li>
             </ul>
 
             <h4>4.2. Responsabilidad de BARBER X</h4>
             <ul>
-              <li>BARBER X se compromete a <strong>mantener disponible</strong> la Plataforma en la medida de lo posible, pero no garantiza operación ininterrumpida por tratarse de un proyecto académico.</li>
-              <li>BARBER X no será responsable por daños derivados de la interrupción del servicio, pérdida de datos por causas de fuerza mayor, o uso indebido de la cuenta por parte del usuario.</li>
+              <li>BARBER X se compromete a <strong>mantener disponible</strong> la Plataforma en la medida de lo
+                posible, pero no garantiza operación ininterrumpida por tratarse de un proyecto académico.</li>
+              <li>BARBER X no será responsable por daños derivados de la interrupción del servicio, pérdida de datos por
+                causas de fuerza mayor, o uso indebido de la cuenta por parte del usuario.</li>
             </ul>
 
             <h3>5. Cancelación de Cuenta</h3>
-            <p>El usuario puede solicitar la eliminación de su cuenta y la supresión de sus datos personales en cualquier momento, contactando al administrador del sistema. La solicitud será atendida en un plazo máximo de <strong>quince (15) días hábiles</strong>, conforme a lo establecido por la ley.</p>
+            <p>El usuario puede solicitar la eliminación de su cuenta y la supresión de sus datos personales en
+              cualquier momento, contactando al administrador del sistema. La solicitud será atendida en un plazo máximo
+              de <strong>quince (15) días hábiles</strong>, conforme a lo establecido por la ley.</p>
 
             <h3>6. Cookies y Sesiones</h3>
-            <p>La Plataforma utiliza <strong>cookies de sesión</strong> estrictamente necesarias para mantener la autenticación del usuario. Estas cookies:</p>
+            <p>La Plataforma utiliza <strong>cookies de sesión</strong> estrictamente necesarias para mantener la
+              autenticación del usuario. Estas cookies:</p>
             <ul>
               <li>No recopilan información personal adicional.</li>
               <li>Se eliminan al cerrar sesión o al expirar.</li>
-              <li>Son configuradas con atributos de seguridad (<code>HttpOnly</code>, <code>SameSite</code>) para proteger la integridad de la sesión.</li>
+              <li>Son configuradas con atributos de seguridad (<code>HttpOnly</code>, <code>SameSite</code>) para
+                proteger la integridad de la sesión.</li>
             </ul>
 
             <h3>7. Modificaciones</h3>
-            <p>BARBER X se reserva el derecho de modificar estos Términos y Condiciones en cualquier momento. Los cambios serán informados a los usuarios a través de la Plataforma. El uso continuado después de las modificaciones constituye la aceptación de los nuevos términos.</p>
+            <p>BARBER X se reserva el derecho de modificar estos Términos y Condiciones en cualquier momento. Los
+              cambios serán informados a los usuarios a través de la Plataforma. El uso continuado después de las
+              modificaciones constituye la aceptación de los nuevos términos.</p>
 
             <h3>8. Legislación Aplicable</h3>
-            <p>Estos Términos y Condiciones se rigen por la legislación de la <strong>República de Colombia</strong>, en particular:</p>
+            <p>Estos Términos y Condiciones se rigen por la legislación de la <strong>República de Colombia</strong>, en
+              particular:</p>
             <ul>
-              <li><strong>Constitución Política de Colombia</strong> — Artículo 15 (Derecho a la intimidad y al habeas data).</li>
+              <li><strong>Constitución Política de Colombia</strong> — Artículo 15 (Derecho a la intimidad y al habeas
+                data).</li>
               <li><strong>Ley 1581 de 2012</strong> — Protección de datos personales.</li>
               <li><strong>Decreto 1377 de 2013</strong> — Reglamentario de la Ley 1581.</li>
               <li><strong>Ley 1098 de 2006</strong> — Código de la Infancia y la Adolescencia.</li>
@@ -190,7 +236,9 @@
             </ul>
 
             <h3>9. Contacto</h3>
-            <p>Para ejercer sus derechos como titular de datos personales, presentar consultas o reclamos, puede comunicarse con el administrador de BARBER X a través de los canales habilitados en el establecimiento o mediante el correo electrónico registrado por la administración.</p>
+            <p>Para ejercer sus derechos como titular de datos personales, presentar consultas o reclamos, puede
+              comunicarse con el administrador de BARBER X a través de los canales habilitados en el establecimiento o
+              mediante el correo electrónico registrado por la administración.</p>
 
             <p class="terms-updated"><strong>Última actualización:</strong> Noviembre de 2026.</p>
           </div>
@@ -210,12 +258,14 @@
   <!-- Contiene el panel privado de administración y sus módulos de gestión. -->
   <div class="app-shell" id="admin-app" hidden>
     <!-- Muestra la marca del negocio y los accesos para cambiar de módulo administrativo. -->
+    <!-- Bloque aside: contiene la sección de interfaz identificada como sidebar. -->
     <aside class="sidebar" aria-label="Navegación principal">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">B</div>
         <div class="brand-name">BARBER <span>X</span></div>
       </div>
       <p class="section-label">Menú principal</p>
+      <!-- Bloque nav: contiene la sección de interfaz identificada como nav. -->
       <nav>
         <button class="nav-item active" type="button" data-module="inicio" aria-current="page"><span class="nav-icon"
             aria-hidden="true">⌂</span><span class="nav-text">Inicio</span></button>
@@ -242,7 +292,9 @@
     </aside>
 
     <!-- Agrupa la barra superior y las vistas que puede abrir el administrador. -->
+    <!-- Bloque main: contiene la sección de interfaz identificada como main. -->
     <main>
+      <!-- Bloque header: contiene la sección de interfaz identificada como topbar. -->
       <header class="topbar">
         <div class="breadcrumb">Panel <span aria-hidden="true"> / </span> <strong
             id="breadcrumb-title">Clientes</strong></div>
@@ -252,6 +304,7 @@
         </div>
       </header>
       <!-- Resume la actividad del negocio con indicadores, tendencias y próximas citas. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-dashboard. -->
       <section class="content admin-dashboard module-panel" id="admin-dashboard" hidden>
         <!-- Presenta el saludo y las acciones para actualizar los indicadores del día. -->
         <div class="dashboard-welcome">
@@ -267,6 +320,7 @@
         </div>
         <p class="api-error" id="dashboard-error" role="alert" hidden></p>
         <!-- Muestra los totales resumidos de citas y clientes del negocio. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
         <section class="stats dashboard-stats" aria-label="Indicadores de la barbería">
           <article class="stat-card dashboard-stat">
             <div>
@@ -349,6 +403,7 @@
         </div>
       </section>
       <!-- Permite consultar, buscar, crear, editar y eliminar clientes o barberos. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como people-panel. -->
       <section class="content" id="people-panel">
         <div class="page-heading">
           <div>
@@ -362,6 +417,7 @@
           </div>
         </div>
 
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
         <section class="stats" aria-label="Resumen de registros">
           <article class="stat-card">
             <div>
@@ -426,6 +482,7 @@
         </div>
       </section>
       <!-- Permite revisar, filtrar y actualizar el estado de las citas registradas. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-appointments. -->
       <section class="content module-panel" id="admin-appointments" hidden>
         <div class="page-heading">
           <div>
@@ -436,6 +493,7 @@
         </div>
         <p class="api-error" id="appointments-error" role="alert" hidden></p>
         <!-- Resume la cantidad de citas en cada estado para la administración. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
         <section class="stats appointment-stats" aria-label="Resumen de citas">
           <article class="stat-card">
             <div>
@@ -525,6 +583,7 @@
         </div>
       </section>
       <!-- Administra el catálogo de servicios, sus precios, duración y disponibilidad. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-services. -->
       <section class="content module-panel" id="admin-services" hidden>
         <div class="page-heading">
           <div>
@@ -548,6 +607,7 @@
           <div id="services-popularity-chart" class="popular-services-chart" aria-live="polite"></div>
         </article>
         <!-- Recibe los datos necesarios para crear o actualizar un servicio. -->
+        <!-- Bloque form: contiene la sección de interfaz identificada como service-form. -->
         <form id="service-form" class="service-editor">
           <div class="service-editor-heading">
             <div>
@@ -599,6 +659,7 @@
         </div>
       </section>
       <!-- Presenta estadísticas e historial, y permite generar reportes descargables. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-reports. -->
       <section class="content module-panel" id="admin-reports" hidden>
         <div class="page-heading">
           <div>
@@ -612,6 +673,7 @@
         </div>
         <p class="api-error" id="reports-error" role="alert" hidden></p>
         <!-- Muestra totales generales y los ingresos de citas completadas. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
         <section class="stats report-stats" aria-label="Resumen de reportes">
           <article class="stat-card">
             <div>
@@ -721,6 +783,7 @@
         </div>
       </section>
       <!-- Reúne documentos, instrumentos de calidad y registros de errores y sugerencias. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-annexes. -->
       <section class="content module-panel" id="admin-annexes" hidden>
         <div class="page-heading">
           <div>
@@ -815,6 +878,7 @@
           </article>
         </div>
         <!-- Presenta el PAC y sus instrumentos desde la pestaña correspondiente de Anexos. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como admin-pac. -->
         <section class="module-panel" id="admin-pac" role="tabpanel" aria-labelledby="annex-tab-pac" hidden>
           <div class="page-heading">
             <div>
@@ -825,6 +889,7 @@
               download="PAC.docx">Descargar PAC.docx</a>
           </div>
           <article class="pac-document">
+            <!-- Bloque header: contiene la sección de interfaz identificada como pac-document-header. -->
             <header class="pac-document-header">
               <p class="eyebrow">Sistema de Gestión y Agendamiento de Citas</p>
               <h2>Plan de Aseguramiento de Calidad (PAC)</h2>
@@ -844,6 +909,7 @@
               </dl>
             </header>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>1. Introducción y contexto</h2>
               <p>En el desarrollo de aplicaciones web, la calidad del software no es un atributo accidental, sino el
@@ -857,6 +923,7 @@
                 MySQL, complementada con interfaces web dinámicas.</p>
             </section>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>2. Requisitos y alcance del PAC</h2>
               <h3>2.1 Objetivos principales</h3>
@@ -865,7 +932,8 @@
                   restricciones de base de datos antes de la puesta en producción.</li>
                 <li><strong>Garantizar integridad relacional:</strong> Asegurar que las entidades <code>cliente</code>,
                   <code>barbero</code>, <code>servicio</code>, <code>cita</code> y <code>cita_servicio</code> mantengan
-                  consistencia total sin registros huérfanos ni duplicidades.</li>
+                  consistencia total sin registros huérfanos ni duplicidades.
+                </li>
                 <li><strong>Validar seguridad web:</strong> Verificar que la aplicación sea resistente a
                   vulnerabilidades comunes según OWASP Top 10, como inyección SQL, XSS y control de acceso deficiente.
                 </li>
@@ -878,6 +946,7 @@
                 HTML/CSS/JavaScript) y el procesamiento backend en PHP.</p>
             </section>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>3. Arquitectura de datos objeto de evaluación</h2>
               <p>Para que las pruebas de aseguramiento de calidad sean efectivas, se evalúa directamente el modelo
@@ -896,6 +965,7 @@
               </ul>
             </section>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>4. Requisitos y estándares de calidad</h2>
               <h3>4.1 Requisitos funcionales y no funcionales</h3>
@@ -903,7 +973,8 @@
                 <li><strong>Funcionalidad:</strong> El sistema debe agendar citas calculando la disponibilidad horaria
                   sin solapamientos entre barberos.</li>
                 <li><strong>Seguridad:</strong> Autenticación basada en sesiones PHP seguras, contraseñas protegidas con
-                  <code>password_hash</code> y consultas preparadas (PDO o mysqli) contra inyecciones SQL.</li>
+                  <code>password_hash</code> y consultas preparadas (PDO o mysqli) contra inyecciones SQL.
+                </li>
                 <li><strong>Usabilidad:</strong> Interfaces intuitivas y adaptables (Responsive Design) con mensajes de
                   validación claros para el usuario.</li>
                 <li><strong>Rendimiento:</strong> Tiempos de respuesta inferiores a 2 segundos en la consulta y registro
@@ -911,6 +982,7 @@
               </ul>
             </section>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>5. Matriz de pruebas y control de calidad (QC)</h2>
               <p>La siguiente matriz define las pruebas sobre los componentes fundamentales del sistema de agendamiento.
@@ -945,7 +1017,8 @@
                       <td>PR-03</td>
                       <td>Agendamiento transaccional (cita / cita_servicio)</td>
                       <td>Crear una cita vinculando 1 cliente, 1 barbero y 2 o más servicios en
-                        <code>cita_servicio</code>.</td>
+                        <code>cita_servicio</code>.
+                      </td>
                       <td>Inserción atómica (transacción MySQL); se genera el encabezado de cita y los detalles de
                         servicios asociados correctamente.</td>
                     </tr>
@@ -984,6 +1057,7 @@
               </div>
             </section>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>6. Roles y responsabilidades en el PAC</h2>
               <ul>
@@ -996,6 +1070,7 @@
               </ul>
             </section>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>7. Gestión de defectos y mejora continua</h2>
               <p>Cuando se detecta un fallo durante las pruebas, se sigue este ciclo de vida:</p>
@@ -1011,6 +1086,7 @@
               </ol>
             </section>
 
+            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
               <h2>8. Indicadores de calidad (KPIs)</h2>
               <p>Para evaluar de forma cuantitativa la efectividad del proceso de calidad, se monitorean los siguientes
@@ -1027,6 +1103,7 @@
           </article>
         </section>
         <!-- Centraliza errores y sugerencias del proyecto desde la pestaña de Anexos. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como admin-quality. -->
         <section class="module-panel" id="admin-quality" role="tabpanel" aria-labelledby="annex-tab-quality" hidden>
           <div class="page-heading">
             <div>
@@ -1037,6 +1114,7 @@
             <button class="secondary-button" id="refresh-quality" type="button">Actualizar registros</button>
           </div>
           <p class="api-error" id="quality-admin-error" role="alert" hidden></p>
+          <!-- Bloque section: contiene la sección de interfaz identificada como quality-stats. -->
           <section class="quality-stats" aria-label="Indicadores de calidad">
             <article class="stat-card">
               <div>
@@ -1061,6 +1139,7 @@
             </article>
           </section>
           <!-- Permite al administrador registrar una incidencia o sugerencia manual. -->
+          <!-- Bloque form: contiene la sección de interfaz identificada como quality-admin-form. -->
           <form id="quality-admin-form" class="quality-editor">
             <div class="quality-form-intro"><span class="quality-form-icon" aria-hidden="true">✦</span>
               <div>
@@ -1093,6 +1172,7 @@
                 registro.</span><button class="primary-button" id="quality-save" type="submit">Guardar registro</button>
             </div>
           </form>
+          <!-- Bloque section: contiene la sección de interfaz identificada como quality-records-section. -->
           <section class="quality-records-section">
             <div class="client-section-heading">
               <div>
@@ -1119,6 +1199,7 @@
         </section>
       </section>
       <!-- Permite al administrador publicar, modificar o eliminar el video explicativo. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-video. -->
       <section class="content module-panel" id="admin-video" hidden>
         <div class="page-heading">
           <div>
@@ -1129,6 +1210,7 @@
         </div>
         <p class="api-error" id="video-admin-error" role="alert" hidden></p>
         <!-- Reproduce el video vigente y muestra su título y descripción. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como video-viewer. -->
         <section class="video-viewer">
           <div class="video-heading">
             <h2 id="admin-video-title">Video explicativo</h2>
@@ -1138,6 +1220,7 @@
           <p class="empty-state" id="admin-video-empty" hidden>Aún no hay un video. Puedes agregarlo aquí abajo.</p>
         </section>
         <!-- Recibe el título, descripción y archivo del video de ayuda. -->
+        <!-- Bloque form: contiene la sección de interfaz identificada como video-form. -->
         <form id="video-form" class="video-editor">
           <h2>Editar video</h2>
           <div class="field"><label for="video-title">Título</label><input id="video-title" name="titulo"
@@ -1153,6 +1236,7 @@
         </form>
       </section>
       <!-- Permite editar o retirar el manual de usuario visible para los clientes. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-manual. -->
       <section class="content module-panel" id="admin-manual" hidden>
         <div class="page-heading">
           <div>
@@ -1163,6 +1247,7 @@
         </div>
         <p class="api-error" id="manual-admin-error" role="alert" hidden></p>
         <!-- Permite actualizar el contenido del manual que consultan los clientes. -->
+        <!-- Bloque form: contiene la sección de interfaz identificada como manual-form. -->
         <form id="manual-form" class="manual-editor">
           <div class="field"><label for="manual-title">Título</label><input id="manual-title" name="titulo"
               maxlength="120" required></div>
@@ -1178,11 +1263,13 @@
   <!-- Reúne las funciones del cliente: catálogo, reservas, historial y ayuda. -->
   <div class="client-app" id="client-app" hidden>
     <!-- El menú cambia entre catálogo, citas, ayuda y sugerencias del cliente. -->
+    <!-- Bloque header: contiene la sección de interfaz identificada como client-header. -->
     <header class="client-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">B</div>
         <div class="brand-name">BARBER <span>x</span></div>
       </div>
+      <!-- Bloque nav: contiene la sección de interfaz identificada como client-nav. -->
       <nav class="client-nav" aria-label="Mi espacio">
         <button class="client-tab active" type="button" data-client-tab="services">Servicios</button>
         <button class="client-tab" type="button" data-client-tab="appointments">Agendar / mis citas</button>
@@ -1193,11 +1280,13 @@
       <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesión</button>
     </header>
     <!-- Presenta la bienvenida personalizada y el contenido de cada pestaña del cliente. -->
+    <!-- Bloque section: contiene la sección de interfaz identificada como client-content. -->
     <section class="client-content">
       <p class="eyebrow">BARBER x · Tu espacio</p>
       <h1 id="client-greeting">¡Hola!</h1>
       <p class="subtitle">Nos alegra tenerte aquí. Explora los servicios disponibles en nuestra barbería.</p>
       <!-- Muestra el catálogo de servicios disponibles para los clientes. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como client-services-panel. -->
       <section class="client-panel" id="client-services-panel">
         <div class="client-section-heading">
           <div>
@@ -1206,11 +1295,13 @@
           </div>
         </div>
         <p class="api-error" id="services-error" role="alert" hidden></p>
+        <!-- Bloque section: contiene la sección de interfaz identificada como services-list. -->
         <section class="services-grid" id="services-list" aria-live="polite"></section>
         <p class="empty-state services-empty" id="services-empty" hidden>Pronto agregaremos los servicios de la
           barbería.</p>
       </section>
       <!-- Permite reservar, reprogramar y cancelar citas, además de consultar el historial. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como client-appointments-panel. -->
       <section class="client-panel" id="client-appointments-panel" hidden>
         <div class="client-section-heading">
           <div>
@@ -1220,6 +1311,7 @@
         </div>
         <p class="api-error" id="booking-error" role="alert" hidden></p>
         <!-- Recoge servicio, barbero, fecha y hora para crear o reprogramar una cita. -->
+        <!-- Bloque form: contiene la sección de interfaz identificada como booking-form. -->
         <form id="booking-form" class="booking-form" novalidate>
           <div class="booking-details">
             <div class="field" id="booking-service-field"><label for="booking-service">Servicio</label><select
@@ -1234,6 +1326,7 @@
           </div>
           <input id="booking-date" name="fecha" type="hidden">
           <input id="booking-time" name="hora" type="hidden">
+          <!-- Bloque section: contiene la sección de interfaz identificada como booking-calendar. -->
           <section class="booking-calendar" aria-labelledby="booking-month">
             <div class="booking-calendar-top">
               <div>
@@ -1256,6 +1349,7 @@
             <div class="calendar-days" id="booking-calendar-days" role="group" aria-label="Selecciona una fecha"></div>
           </section>
           <!-- Presenta las horas libres según el barbero y la fecha elegidos. -->
+          <!-- Bloque section: contiene la sección de interfaz identificada como booking-availability. -->
           <section class="booking-availability" aria-labelledby="booking-slots-heading">
             <h3 id="booking-slots-heading">Horarios disponibles</h3>
             <p class="booking-availability-context" id="booking-availability-context">Selecciona un barbero para
@@ -1307,6 +1401,7 @@
         </div>
       </section>
       <!-- Permite al cliente reproducir el video de orientación del negocio. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como client-video-panel. -->
       <section class="client-panel" id="client-video-panel" hidden>
         <div class="client-section-heading">
           <div>
@@ -1325,6 +1420,7 @@
         </article>
       </section>
       <!-- Muestra las instrucciones de uso publicadas en el manual. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como client-manual-panel. -->
       <section class="client-panel" id="client-manual-panel" hidden>
         <div class="client-section-heading">
           <div>
@@ -1336,6 +1432,7 @@
         <article class="manual-content" id="client-manual-content"></article>
       </section>
       <!-- Recoge y envía errores o sugerencias del cliente para que administración les dé seguimiento. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como client-suggestions-panel. -->
       <section class="client-panel" id="client-suggestions-panel" hidden>
         <div class="client-section-heading">
           <div>
@@ -1346,6 +1443,7 @@
         <p class="subtitle">Reporta un problema o comparte una idea. El equipo de BARBER X recibirá tu mensaje para
           revisarlo.</p>
         <p class="api-error" id="suggestion-error" role="alert" hidden></p>
+        <!-- Bloque form: contiene la sección de interfaz identificada como suggestion-form. -->
         <form id="suggestion-form" class="suggestion-form">
           <div class="quality-form-intro"><span class="quality-form-icon" aria-hidden="true">✦</span>
             <div>
@@ -1373,6 +1471,7 @@
       </section>
     </section>
     <!-- Muestra los datos de contacto y enlaces a los canales sociales del negocio. -->
+    <!-- Bloque footer: contiene la sección de interfaz identificada como client-footer. -->
     <footer class="client-footer">
       <div class="client-footer-inner">
         <div class="client-footer-brand">
@@ -1383,6 +1482,7 @@
             <p>Comunícate con nosotros o visítanos.</p>
           </div>
         </div>
+        <!-- Bloque nav: contiene la sección de interfaz identificada como client-contact-links. -->
         <nav class="client-contact-links" aria-label="Contacto y redes sociales">
           <a class="client-contact-link" href="https://wa.me/573103406006" target="_blank" rel="noopener noreferrer"
             aria-label="Contactar por WhatsApp al +57 310 340 6006">
@@ -1425,6 +1525,7 @@
 
   <!-- Muestra al barbero sus indicadores y agenda del día o de la semana. -->
   <div class="barber-app" id="barber-app" hidden>
+    <!-- Bloque header: contiene la sección de interfaz identificada como client-header. -->
     <header class="client-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">B</div>
@@ -1434,6 +1535,7 @@
       <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesión</button>
     </header>
     <!-- Agrupa los indicadores y la agenda de trabajo del barbero. -->
+    <!-- Bloque main: contiene la sección de interfaz identificada como barber-content. -->
     <main class="barber-content">
       <!-- Resume la jornada del barbero y permite actualizar sus estadísticas. -->
       <div class="dashboard-welcome">
@@ -1448,6 +1550,7 @@
         </div>
       </div>
       <p class="api-error" id="barber-dashboard-error" role="alert" hidden></p>
+      <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
       <section class="stats barber-stats" aria-label="Estadísticas de tus citas">
         <article class="stat-card dashboard-stat">
           <div>
@@ -1532,6 +1635,7 @@
 
   <!-- Contiene el formulario emergente para agregar o modificar usuarios. -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <!-- Bloque section: contiene la sección de interfaz identificada como modal. -->
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-head">
         <div>
@@ -1541,6 +1645,7 @@
         <button class="close-button" id="close-modal" type="button" aria-label="Cerrar">×</button>
       </div>
       <!-- Este formulario reutilizable se completa para crear o editar un registro. -->
+      <!-- Bloque form: contiene la sección de interfaz identificada como user-form. -->
       <form id="user-form">
         <div class="form-grid">
           <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text"
@@ -1583,6 +1688,7 @@
   <script src="js/services.js"></script>
   <script src="js/appointments.js"></script>
   <script src="js/video.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/common.js"></script>
 </body>
 

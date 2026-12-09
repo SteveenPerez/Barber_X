@@ -26,6 +26,16 @@ registrarse, reservar y gestionar sus citas.
 
 No hay dependencias de Composer ni npm en el proyecto.
 
+## Configuración de entorno (`.env`) y pruebas
+
+1. Copia `.env.example` a `.env` en la raíz del proyecto y ajusta tus credenciales de MySQL y el hash de administrador (`php -r "echo password_hash('tu_clave', PASSWORD_DEFAULT);"`).
+2. Ejecuta las pruebas unitarias del backend con PHP:
+
+```bash
+php tests/ServicioServiceTest.php
+php tests/AllServicesTest.php
+```
+
 ## Arquitectura
 
 El sistema separa presentación, lógica de aplicación y persistencia. Los

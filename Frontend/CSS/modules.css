@@ -20,6 +20,7 @@
   gap: 23px;
 }
 
+/* Bloque de estilos para .booking-form-actions: aplica su presentación visual. */
 .booking-form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -31,23 +32,27 @@
   box-shadow: 0 22px 65px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(237 207 145 / 5%);
 }
 
+/* Bloque de estilos para #client-appointments-panel>.client-section-heading: aplica su presentación visual. */
 #client-appointments-panel>.client-section-heading {
   width: min(100%, 760px);
   margin-right: auto;
   margin-left: auto;
 }
 
+/* Bloque de estilos para #client-appointments-panel>.client-section-heading:first-of-type: aplica su presentación visual. */
 #client-appointments-panel>.client-section-heading:first-of-type {
   justify-content: center;
   text-align: center;
 }
 
+/* Bloque de estilos para #client-appointments-panel>.api-error: aplica su presentación visual. */
 #client-appointments-panel>.api-error {
   width: min(100%, 760px);
   margin-right: auto;
   margin-left: auto;
 }
 
+/* Bloque de estilos para .booking-details: aplica su presentación visual. */
 .booking-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -55,6 +60,7 @@
 }
 
 .booking-calendar,
+/* Bloque de estilos para .booking-availability: aplica su presentación visual. */
 .booking-availability {
   display: grid;
   gap: 17px;
@@ -64,11 +70,13 @@
   background: linear-gradient(135deg, rgb(255 255 255 / 2%), transparent 58%), #141412;
 }
 
+/* Bloque de estilos para .booking-calendar-top: aplica su presentación visual. */
 .booking-calendar-top {
   display: grid;
   gap: 8px;
 }
 
+/* Bloque de estilos para .booking-step-label: aplica su presentación visual. */
 .booking-step-label {
   margin: 0 0 9px;
   color: var(--gold-light);
@@ -78,12 +86,14 @@
   text-transform: uppercase;
 }
 
+/* Bloque de estilos para .booking-step-label span: aplica su presentación visual. */
 .booking-step-label span {
   color: var(--muted);
   font-weight: 500;
   letter-spacing: .06em;
 }
 
+/* Bloque de estilos para .booking-calendar-heading: aplica su presentación visual. */
 .booking-calendar-heading {
   display: flex;
   align-items: flex-start;
@@ -93,23 +103,27 @@
 
 .booking-calendar-heading h3,
 .booking-availability h3,
+/* Bloque de estilos para .booking-availability h4: aplica su presentación visual. */
 .booking-availability h4 {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
 }
 
+/* Bloque de estilos para .booking-calendar-hint: aplica su presentación visual. */
 .booking-calendar-hint {
   margin: 0;
   color: var(--muted);
   font-size: 11px;
 }
 
+/* Bloque de estilos para .booking-calendar-controls: aplica su presentación visual. */
 .booking-calendar-controls {
   display: flex;
   gap: 8px;
 }
 
+/* Bloque de estilos para .calendar-nav: aplica su presentación visual. */
 .calendar-nav {
   display: grid;
   width: 38px;
@@ -124,6 +138,7 @@
   transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
 }
 
+/* Bloque de estilos para .calendar-nav:not(:disabled):hover: aplica su presentación visual. */
 .calendar-nav:not(:disabled):hover {
   transform: translateY(-2px);
   border-color: var(--gold);
@@ -131,28 +146,33 @@
   background: var(--gold-light);
 }
 
+/* Bloque de estilos para .calendar-nav:not(:disabled):active: aplica su presentación visual. */
 .calendar-nav:not(:disabled):active {
   transform: scale(.94);
 }
 
+/* Bloque de estilos para .calendar-nav.calendar-next: aplica su presentación visual. */
 .calendar-nav.calendar-next {
   border-color: #826d43;
   color: var(--gold-light);
   background: #30291c;
 }
 
+/* Bloque de estilos para .calendar-nav:disabled: aplica su presentación visual. */
 .calendar-nav:disabled {
   cursor: not-allowed;
   opacity: .4;
 }
 
 .calendar-weekdays,
+/* Bloque de estilos para .calendar-days: aplica su presentación visual. */
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: clamp(4px, 1.2vw, 9px);
 }
 
+/* Bloque de estilos para .calendar-weekdays span: aplica su presentación visual. */
 .calendar-weekdays span {
   padding: 6px 0;
   color: #85837b;
@@ -163,6 +183,7 @@
   text-transform: uppercase;
 }
 
+/* Bloque de estilos para .calendar-day: aplica su presentación visual. */
 .calendar-day {
   position: relative;
   display: grid;
@@ -179,6 +200,7 @@
 }
 
 .calendar-day:not(:disabled):hover,
+/* Bloque de estilos para .booking-time:not(:disabled):hover: aplica su presentación visual. */
 .booking-time:not(:disabled):hover {
   transform: translateY(-2px);
   border-color: var(--gold);
@@ -188,11 +210,13 @@
 
 .calendar-day:not(:disabled):active,
 .booking-time:not(:disabled):active,
+/* Bloque de estilos para .slot-period:active: aplica su presentación visual. */
 .slot-period:active {
   transform: scale(.96);
 }
 
 .calendar-day.selected,
+/* Bloque de estilos para .booking-time.selected: aplica su presentación visual. */
 .booking-time.selected {
   z-index: 1;
   transform: translateY(-2px);
@@ -203,6 +227,7 @@
   font-weight: 800;
 }
 
+/* Bloque de estilos para .calendar-day.selected::after: aplica su presentación visual. */
 .calendar-day.selected::after {
   position: absolute;
   bottom: 5px;
@@ -221,6 +246,7 @@
   background: #121211;
 }
 
+/* Bloque de estilos para .calendar-day-empty: aplica su presentación visual. */
 .calendar-day-empty {
   border-color: transparent;
   background: transparent;
@@ -228,15 +254,22 @@
   pointer-events: none;
 }
 
+/* Bloque de estilos para .booking-calendar-enter .calendar-day:not(.calendar-day-empty): aplica su presentación visual. */
 .booking-calendar-enter .calendar-day:not(.calendar-day-empty) {
   animation: booking-date-enter .24s both;
 }
 
+/* Bloque de estilos para .booking-calendar-enter .calendar-day:nth-child(7n + 2): aplica su presentación visual. */
 .booking-calendar-enter .calendar-day:nth-child(7n + 2) { animation-delay: 15ms; }
+/* Bloque de estilos para .booking-calendar-enter .calendar-day:nth-child(7n + 3): aplica su presentación visual. */
 .booking-calendar-enter .calendar-day:nth-child(7n + 3) { animation-delay: 30ms; }
+/* Bloque de estilos para .booking-calendar-enter .calendar-day:nth-child(7n + 4): aplica su presentación visual. */
 .booking-calendar-enter .calendar-day:nth-child(7n + 4) { animation-delay: 45ms; }
+/* Bloque de estilos para .booking-calendar-enter .calendar-day:nth-child(7n + 5): aplica su presentación visual. */
 .booking-calendar-enter .calendar-day:nth-child(7n + 5) { animation-delay: 60ms; }
+/* Bloque de estilos para .booking-calendar-enter .calendar-day:nth-child(7n + 6): aplica su presentación visual. */
 .booking-calendar-enter .calendar-day:nth-child(7n + 6) { animation-delay: 75ms; }
+/* Bloque de estilos para .booking-calendar-enter .calendar-day:nth-child(7n): aplica su presentación visual. */
 .booking-calendar-enter .calendar-day:nth-child(7n) { animation-delay: 90ms; }
 
 @keyframes booking-date-enter {
@@ -244,12 +277,14 @@
   to { opacity: 1; }
 }
 
+/* Bloque de estilos para .slot-periods: aplica su presentación visual. */
 .slot-periods {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
 
+/* Bloque de estilos para .slot-period: aplica su presentación visual. */
 .slot-period {
   min-height: 44px;
   border: 1px solid #36332c;
@@ -261,6 +296,7 @@
   transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
+/* Bloque de estilos para .slot-period.active: aplica su presentación visual. */
 .slot-period.active {
   transform: translateY(-1px);
   border-color: #b79452;
@@ -269,17 +305,20 @@
   box-shadow: inset 0 0 0 1px rgb(237 207 145 / 10%), 0 5px 16px rgb(0 0 0 / 18%);
 }
 
+/* Bloque de estilos para .slot-period:not(.active):hover: aplica su presentación visual. */
 .slot-period:not(.active):hover {
   border-color: #76613a;
   color: var(--gold-light);
   background: #242118;
 }
 
+/* Bloque de estilos para .booking-availability h4: aplica su presentación visual. */
 .booking-availability h4 {
   margin-top: 2px;
   font-size: 13px;
 }
 
+/* Bloque de estilos para .booking-availability-context: aplica su presentación visual. */
 .booking-availability-context {
   margin: -7px 0 0;
   color: #a69b83;
@@ -287,18 +326,21 @@
   line-height: 1.5;
 }
 
+/* Bloque de estilos para .booking-availability h4 span: aplica su presentación visual. */
 .booking-availability h4 span {
   color: var(--muted);
   font-size: 10px;
   font-weight: 400;
 }
 
+/* Bloque de estilos para .booking-times: aplica su presentación visual. */
 .booking-times {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
 
+/* Bloque de estilos para .booking-time: aplica su presentación visual. */
 .booking-time {
   min-height: 44px;
   border: 1px solid #36332c;
@@ -310,10 +352,12 @@
   transition: border-color .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
+/* Bloque de estilos para .booking-time.selected: aplica su presentación visual. */
 .booking-time.selected {
   color: #17140e;
 }
 
+/* Bloque de estilos para .booking-empty: aplica su presentación visual. */
 .booking-empty {
   grid-column: 1 / -1;
   margin: 0;
@@ -326,11 +370,14 @@
   line-height: 1.5;
 }
 
+/* Bloque de estilos para .booking-times-enter .booking-time: aplica su presentación visual. */
 .booking-times-enter .booking-time {
   animation: booking-time-enter .2s both;
 }
 
+/* Bloque de estilos para .booking-times-enter .booking-time:nth-child(3n + 2): aplica su presentación visual. */
 .booking-times-enter .booking-time:nth-child(3n + 2) { animation-delay: 30ms; }
+/* Bloque de estilos para .booking-times-enter .booking-time:nth-child(3n): aplica su presentación visual. */
 .booking-times-enter .booking-time:nth-child(3n) { animation-delay: 60ms; }
 
 @keyframes booking-time-enter {
@@ -339,6 +386,7 @@
 }
 
 .booking-calendar button:focus-visible,
+/* Bloque de estilos para .booking-availability button:focus-visible: aplica su presentación visual. */
 .booking-availability button:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
@@ -356,6 +404,7 @@
   backdrop-filter: blur(4px);
 }
 
+/* Bloque de estilos para .booking-message: aplica su presentación visual. */
 .booking-message {
   width: min(100%, 380px);
   padding: 30px;
@@ -365,6 +414,7 @@
   box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
 }
 
+/* Bloque de estilos para .booking-message-icon: aplica su presentación visual. */
 .booking-message-icon {
   display: grid;
   width: 48px;
@@ -377,6 +427,7 @@
   font-size: 23px;
 }
 
+/* Bloque de estilos para .booking-message h2: aplica su presentación visual. */
 .booking-message h2 {
   margin: 0 0 9px;
   font-family: Georgia, serif;
@@ -384,6 +435,7 @@
   font-weight: 400;
 }
 
+/* Bloque de estilos para .booking-message p: aplica su presentación visual. */
 .booking-message p {
   margin: 0 0 22px;
   color: #aaa9a2;
@@ -391,45 +443,54 @@
   line-height: 1.6;
 }
 
+/* Bloque de estilos para .booking-message-actions: aplica su presentación visual. */
 .booking-message-actions {
   display: flex;
   justify-content: center;
   gap: 9px;
 }
 
+/* Bloque de estilos para .booking-message-actions button: aplica su presentación visual. */
 .booking-message-actions button {
   min-width: 140px;
 }
 
+/* Bloque de estilos para .booking-message-confirm: aplica su presentación visual. */
 .booking-message-confirm {
   border-color: #9c5147;
   color: #fff2ef;
   background: #9c5147;
 }
 
+/* Bloque de estilos para .booking-message-confirm:hover: aplica su presentación visual. */
 .booking-message-confirm:hover {
   border-color: #b76b60;
   background: #b76b60;
 }
 
+/* Bloque de estilos para .booking-message.is-confirmation .booking-message-icon: aplica su presentación visual. */
 .booking-message.is-confirmation .booking-message-icon {
   border-color: rgb(229 139 126 / 50%);
   color: var(--red);
 }
 
+/* Bloque de estilos para .booking-message.is-error: aplica su presentación visual. */
 .booking-message.is-error {
   border-color: #70443d;
 }
 
+/* Bloque de estilos para .booking-message.is-error .booking-message-icon: aplica su presentación visual. */
 .booking-message.is-error .booking-message-icon {
   border-color: #70443d;
   color: #f0aaa0;
 }
 
+/* Bloque de estilos para .booking-form>.primary-button: aplica su presentación visual. */
 .booking-form>.primary-button {
   justify-self: end;
 }
 
+/* Bloque de estilos para .manual-actions: aplica su presentación visual. */
 .manual-actions {
   display: flex;
   flex-wrap: wrap;
@@ -447,6 +508,7 @@
 }
 
 .video-heading h2,
+/* Bloque de estilos para .video-editor h2: aplica su presentación visual. */
 .video-editor h2 {
   margin: 0;
   font-family: Georgia, serif;
@@ -454,16 +516,19 @@
   font-weight: 400;
 }
 
+/* Bloque de estilos para .video-heading p: aplica su presentación visual. */
 .video-heading p {
   margin: 9px 0 16px;
   color: var(--muted);
   line-height: 1.6;
 }
 
+/* Bloque de estilos para .video-heading p:empty: aplica su presentación visual. */
 .video-heading p:empty {
   display: none;
 }
 
+/* Bloque de estilos para .video-viewer video: aplica su presentación visual. */
 .video-viewer video {
   display: block;
   width: 100%;
@@ -472,20 +537,24 @@
   background: #000;
 }
 
+/* Bloque de estilos para .video-editor h2: aplica su presentación visual. */
 .video-editor h2 {
   margin-bottom: 2px;
 }
 
+/* Bloque de estilos para .video-editor input[type="file"]: aplica su presentación visual. */
 .video-editor input[type="file"] {
   max-width: 100%;
 }
 
+/* Bloque de estilos para .field-hint: aplica su presentación visual. */
 .field-hint {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
 }
 
+/* Bloque de estilos para .video-form-actions: aplica su presentación visual. */
 .video-form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -495,12 +564,14 @@
 /* Anexos: navegación por pestañas y superficies para diagramas, SQL y documentos. */
 .annex-tabs,
 .annex-diagram-actions,
+/* Bloque de estilos para .annex-document-actions: aplica su presentación visual. */
 .annex-document-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
 }
 
+/* Bloque de estilos para .annex-tabs: aplica su presentación visual. */
 .annex-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -508,6 +579,7 @@
   margin-bottom: 22px;
 }
 
+/* Bloque de estilos para .annex-tab: aplica su presentación visual. */
 .annex-tab {
   display: flex;
   min-width: 0;
@@ -524,6 +596,7 @@
   transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
 }
 
+/* Bloque de estilos para .annex-tab:hover: aplica su presentación visual. */
 .annex-tab:hover {
   transform: translateY(-2px);
   border-color: #806b43;
@@ -532,12 +605,14 @@
 }
 
 .annex-tab.active,
+/* Bloque de estilos para .annex-tab[aria-selected="true"]: aplica su presentación visual. */
 .annex-tab[aria-selected="true"] {
   border-color: #c9a45f;
   background: linear-gradient(145deg, #3a3020, #211e18);
   box-shadow: inset 0 0 0 1px rgb(215 174 99 / 22%), 0 9px 24px rgb(0 0 0 / 24%);
 }
 
+/* Bloque de estilos para .annex-tab-icon: aplica su presentación visual. */
 .annex-tab-icon {
   display: grid;
   width: 46px;
@@ -555,18 +630,21 @@
 }
 
 .annex-tab.active .annex-tab-icon,
+/* Bloque de estilos para .annex-tab[aria-selected="true"] .annex-tab-icon: aplica su presentación visual. */
 .annex-tab[aria-selected="true"] .annex-tab-icon {
   border-color: var(--gold);
   color: #19150e;
   background: var(--gold);
 }
 
+/* Bloque de estilos para .annex-tab-copy: aplica su presentación visual. */
 .annex-tab-copy {
   display: grid;
   min-width: 0;
   gap: 4px;
 }
 
+/* Bloque de estilos para .annex-tab-copy strong: aplica su presentación visual. */
 .annex-tab-copy strong {
   overflow: hidden;
   font-size: 12px;
@@ -575,21 +653,25 @@
   white-space: nowrap;
 }
 
+/* Bloque de estilos para .annex-tab-copy small: aplica su presentación visual. */
 .annex-tab-copy small {
   color: var(--muted);
   font-size: 10px;
 }
 
 .annex-tab.active .annex-tab-copy small,
+/* Bloque de estilos para .annex-tab[aria-selected="true"] .annex-tab-copy small: aplica su presentación visual. */
 .annex-tab[aria-selected="true"] .annex-tab-copy small {
   color: #c6b48f;
 }
 
+/* Bloque de estilos para .annex-tab:focus-visible: aplica su presentación visual. */
 .annex-tab:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 2px;
 }
 
+/* Bloque de estilos para .annex-card: aplica su presentación visual. */
 .annex-card {
   min-width: 0;
   padding: 22px;
@@ -599,6 +681,7 @@
   scroll-margin-top: 20px;
 }
 
+/* Bloque de estilos para .annex-card h2: aplica su presentación visual. */
 .annex-card h2 {
   margin: 0;
   overflow-wrap: anywhere;
@@ -608,6 +691,7 @@
 }
 
 .annex-card>p:not(.eyebrow),
+/* Bloque de estilos para .annex-diagram-heading p:not(.eyebrow): aplica su presentación visual. */
 .annex-diagram-heading p:not(.eyebrow) {
   margin: 10px 0 17px;
   color: #cecdc6;
@@ -616,6 +700,7 @@
 }
 
 .annex-card .primary-button,
+/* Bloque de estilos para .annex-card .secondary-button: aplica su presentación visual. */
 .annex-card .secondary-button {
   min-height: 38px;
   max-width: 100%;
@@ -625,6 +710,7 @@
   text-decoration: none;
 }
 
+/* Bloque de estilos para .annex-sql-preview: aplica su presentación visual. */
 .annex-sql-preview {
   max-height: 520px;
   overflow: auto;
@@ -639,11 +725,13 @@
   tab-size: 2;
 }
 
+/* Bloque de estilos para .annex-sql-preview code: aplica su presentación visual. */
 .annex-sql-preview code {
   font-family: Consolas, "Courier New", monospace;
   white-space: pre;
 }
 
+/* Bloque de estilos para .annex-doc-preview: aplica su presentación visual. */
 .annex-doc-preview {
   max-height: 680px;
   overflow: auto;
@@ -660,10 +748,12 @@
   overflow-wrap: anywhere;
 }
 
+/* Bloque de estilos para .annex-diagram-card: aplica su presentación visual. */
 .annex-diagram-card {
   margin-bottom: 20px;
 }
 
+/* Bloque de estilos para .annex-diagram-heading: aplica su presentación visual. */
 .annex-diagram-heading {
   display: flex;
   align-items: flex-start;
@@ -672,16 +762,19 @@
   margin-bottom: 16px;
 }
 
+/* Bloque de estilos para .annex-diagram-actions: aplica su presentación visual. */
 .annex-diagram-actions {
   flex-shrink: 0;
   justify-content: flex-end;
 }
 
+/* Bloque de estilos para .annex-diagram-heading p:not(.eyebrow): aplica su presentación visual. */
 .annex-diagram-heading p:not(.eyebrow) {
   max-width: 680px;
   margin-bottom: 0;
 }
 
+/* Bloque de estilos para .annex-diagram: aplica su presentación visual. */
 .annex-diagram {
   width: 100%;
   max-width: 100%;
@@ -694,6 +787,7 @@
   background: #11110f;
 }
 
+/* Bloque de estilos para .annex-diagram img: aplica su presentación visual. */
 .annex-diagram img {
   display: block;
   width: 100%;
@@ -709,6 +803,7 @@
   border-radius: 6px;
 }
 
+/* Bloque de estilos para .annex-diagram figcaption: aplica su presentación visual. */
 .annex-diagram figcaption {
   margin-top: 9px;
   color: var(--muted);
@@ -725,73 +820,86 @@
   background: var(--panel);
 }
 
+/* Bloque de estilos para .pac-document-header: aplica su presentación visual. */
 .pac-document-header {
   padding-bottom: 25px;
   border-bottom: 1px solid var(--line);
 }
 
 .pac-document-header h2,
+/* Bloque de estilos para .pac-section h2: aplica su presentación visual. */
 .pac-section h2 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
 }
 
+/* Bloque de estilos para .pac-document-header h2: aplica su presentación visual. */
 .pac-document-header h2 {
   font-size: clamp(24px, 3vw, 32px);
 }
 
+/* Bloque de estilos para .pac-metadata: aplica su presentación visual. */
 .pac-metadata {
   display: grid;
   gap: 10px;
   margin: 22px 0 0;
 }
 
+/* Bloque de estilos para .pac-metadata div: aplica su presentación visual. */
 .pac-metadata div {
   display: grid;
   grid-template-columns: minmax(130px, 190px) 1fr;
   gap: 12px;
 }
 
+/* Bloque de estilos para .pac-metadata dt: aplica su presentación visual. */
 .pac-metadata dt {
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
 }
 
+/* Bloque de estilos para .pac-metadata dd: aplica su presentación visual. */
 .pac-metadata dd {
   margin: 0;
   color: #cecdc6;
   font-size: 12px;
 }
 
+/* Bloque de estilos para .pac-section: aplica su presentación visual. */
 .pac-section {
   padding-top: 25px;
 }
 
+/* Bloque de estilos para .pac-section h2: aplica su presentación visual. */
 .pac-section h2 {
   margin-bottom: 13px;
   color: var(--gold-light);
   font-size: 21px;
 }
 
+/* Bloque de estilos para .pac-section h3: aplica su presentación visual. */
 .pac-section h3 {
   margin: 20px 0 9px;
   font-size: 14px;
 }
 
 .pac-section p,
+/* Bloque de estilos para .pac-section li: aplica su presentación visual. */
 .pac-section li {
   color: #cecdc6;
   font-size: 13px;
   line-height: 1.75;
 }
 
+/* Bloque de estilos para .pac-section p: aplica su presentación visual. */
 .pac-section p {
   margin: 0 0 12px;
 }
 
 .pac-section ul,
+/* Bloque de estilos para .pac-section ol: aplica su presentación visual. */
 .pac-section ol {
   display: grid;
   gap: 8px;
@@ -799,31 +907,37 @@
   padding-left: 22px;
 }
 
+/* Bloque de estilos para .pac-section code: aplica su presentación visual. */
 .pac-section code {
   color: var(--gold-light);
   font-size: .95em;
 }
 
+/* Bloque de estilos para .pac-section .table-wrap: aplica su presentación visual. */
 .pac-section .table-wrap {
   overflow-x: auto;
   margin-top: 15px;
 }
 
+/* Bloque de estilos para .pac-test-table: aplica su presentación visual. */
 .pac-test-table {
   min-width: 920px;
 }
 
 .pac-test-table th,
+/* Bloque de estilos para .pac-test-table td: aplica su presentación visual. */
 .pac-test-table td {
   vertical-align: top;
   line-height: 1.6;
 }
 
+/* Bloque de estilos para .pac-test-table td:first-child: aplica su presentación visual. */
 .pac-test-table td:first-child {
   color: var(--gold-light);
   font-weight: 700;
 }
 
+/* Bloque de estilos para .manual-content: aplica su presentación visual. */
 .manual-content {
   width: 100%;
   min-width: 0;
@@ -838,16 +952,19 @@
   line-height: 1.8;
 }
 
+/* Bloque de estilos para .manual-text: aplica su presentación visual. */
 .manual-text {
   white-space: pre-wrap;
 }
 
+/* Bloque de estilos para .manual-figure: aplica su presentación visual. */
 .manual-figure {
   width: 420px;
   max-width: 100%;
   margin: 0;
 }
 
+/* Bloque de estilos para .manual-figure img: aplica su presentación visual. */
 .manual-figure img {
   display: block;
   width: 100%;
@@ -855,6 +972,7 @@
   height: auto;
 }
 
+/* Bloque de estilos para .client-section-heading h2: aplica su presentación visual. */
 .client-section-heading h2 {
   scroll-margin-top: 20px;
 }

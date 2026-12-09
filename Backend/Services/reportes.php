@@ -6,7 +6,10 @@ function handleReportesService(): void
 // Prepara el endpoint de reportes para responder JSON y usar una sesión protegida.
 // Importa dependencias necesarias para que esta capa trabaje con servicios, controladores o MySQL.
 require_once __DIR__ . "/calidad_logger.php";
+require_once __DIR__ . "/ReporteService.php";
 require_once __DIR__ . "/../repositories/ConexionBaseDatos.php";
+
+(new ReporteService())->validarAccesoAdmin($_SESSION["usuario"] ?? null);
 
 // Envía una respuesta JSON y termina la ejecución del endpoint.
 function responderReportes(int $estado, array $datos, array $headers = []): void

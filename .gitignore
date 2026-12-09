@@ -1,0 +1,19 @@
+# Entorno local y secretos
+.env
+.env.local
+
+# ECC / Agentes e IA
+.agents/
+.claude/
+.cursor/
+.gemini/
+.codex/
+CLAUDE.md
+AGENTS.md
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

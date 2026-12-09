@@ -30,6 +30,21 @@ function sendApiResponse(callable $action): void
         "samesite" => "Lax",
     ]);
     session_start();
+    if (empty($_SESSION["csrf_token"])) {
+        $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+    }
+
+    // Valida token CSRF obligatorio en mutaciones autenticadas.
+    $metodo = strtoupper((string)($_SERVER["REQUEST_METHOD"] ?? "GET"));
+    if (in_array($metodo, ["POST", "PUT", "DELETE"], true) && isset($_SESSION["usuario"])) {
+        $tokenRecibido = (string)($_SERVER["HTTP_X_CSRF_TOKEN"] ?? "");
+        $tokenSesion = (string)($_SESSION["csrf_token"] ?? "");
+        if ($tokenRecibido === "" || $tokenSesion === "" || !hash_equals($tokenSesion, $tokenRecibido)) {
+            http_response_code(403);
+            echo json_encode(["error" => "Token CSRF inválido o faltante."], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            return;
+        }
+    }
 
 // Encapsula operaciones que pueden fallar para controlar la respuesta y el registro de calidad.
     try {

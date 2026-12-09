@@ -17,6 +17,7 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+/* Bloque de estilos para [hidden]: aplica su presentación visual. */
 [hidden] {
   display: none !important;
 }
@@ -25,6 +26,7 @@
   box-sizing: border-box;
 }
 
+/* Bloque de estilos para body: aplica su presentación visual. */
 body {
   margin: 0;
   min-width: 320px;
@@ -35,10 +37,12 @@ body {
 
 button,
 input,
+/* Bloque de estilos para select: aplica su presentación visual. */
 select {
   font: inherit;
 }
 
+/* Bloque de estilos para button: aplica su presentación visual. */
 button {
   cursor: pointer;
 }
@@ -50,6 +54,7 @@ button {
   grid-template-columns: 270px minmax(0, 1fr);
 }
 
+/* Bloque de estilos para .sidebar: aplica su presentación visual. */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -58,11 +63,13 @@ button {
   background: #151513;
 }
 
+/* Bloque de estilos para .sidebar nav: aplica su presentación visual. */
 .sidebar nav {
   display: grid;
   gap: 4px;
 }
 
+/* Bloque de estilos para .brand: aplica su presentación visual. */
 .brand {
   display: flex;
   align-items: center;
@@ -70,6 +77,7 @@ button {
   padding: 3px 9px 34px;
 }
 
+/* Bloque de estilos para .brand-mark: aplica su presentación visual. */
 .brand-mark {
   display: grid;
   width: 38px;
@@ -83,16 +91,19 @@ button {
   font-weight: 700;
 }
 
+/* Bloque de estilos para .brand-name: aplica su presentación visual. */
 .brand-name {
   font-size: 17px;
   font-weight: 800;
   letter-spacing: .13em;
 }
 
+/* Bloque de estilos para .brand-name span: aplica su presentación visual. */
 .brand-name span {
   color: var(--gold);
 }
 
+/* Bloque de estilos para .section-label: aplica su presentación visual. */
 .section-label {
   margin: 5px 10px 12px;
   color: #77766f;
@@ -102,6 +113,7 @@ button {
   text-transform: uppercase;
 }
 
+/* Bloque de estilos para .nav-item: aplica su presentación visual. */
 .nav-item {
   display: flex;
   align-items: center;
@@ -116,28 +128,33 @@ button {
   font-size: 13px;
 }
 
+/* Bloque de estilos para .nav-item:hover: aplica su presentación visual. */
 .nav-item:hover {
   color: var(--text);
   background: #20201d;
 }
 
+/* Bloque de estilos para .nav-item.active: aplica su presentación visual. */
 .nav-item.active {
   color: var(--gold-light);
   background: #29251d;
 }
 
+/* Bloque de estilos para .nav-icon: aplica su presentación visual. */
 .nav-icon {
   width: 18px;
   text-align: center;
   font-size: 16px;
 }
 
+/* Bloque de estilos para .sidebar-bottom: aplica su presentación visual. */
 .sidebar-bottom {
   margin-top: auto;
   padding: 18px 11px 0;
   border-top: 1px solid var(--line);
 }
 
+/* Bloque de estilos para .shop-card: aplica su presentación visual. */
 .shop-card {
   padding: 13px;
   border: 1px solid var(--line);
@@ -145,21 +162,25 @@ button {
   background: var(--panel);
 }
 
+/* Bloque de estilos para .shop-card strong: aplica su presentación visual. */
 .shop-card strong {
   display: block;
   margin-bottom: 5px;
   font-size: 12px;
 }
 
+/* Bloque de estilos para .shop-card span: aplica su presentación visual. */
 .shop-card span {
   color: var(--muted);
   font-size: 11px;
 }
 
+/* Bloque de estilos para main: aplica su presentación visual. */
 main {
   min-width: 0;
 }
 
+/* Bloque de estilos para .topbar: aplica su presentación visual. */
 .topbar {
   display: flex;
   min-height: 75px;
@@ -169,36 +190,43 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
+/* Bloque de estilos para .breadcrumb: aplica su presentación visual. */
 .breadcrumb {
   color: var(--muted);
   font-size: 12px;
 }
 
+/* Bloque de estilos para .breadcrumb strong: aplica su presentación visual. */
 .breadcrumb strong {
   color: var(--text);
   font-weight: 500;
 }
 
+/* Bloque de estilos para .profile: aplica su presentación visual. */
 .profile {
   display: flex;
   align-items: center;
   gap: 11px;
 }
 
+/* Bloque de estilos para .profile-copy: aplica su presentación visual. */
 .profile-copy {
   text-align: right;
 }
 
+/* Bloque de estilos para .profile-copy strong: aplica su presentación visual. */
 .profile-copy strong {
   display: block;
   font-size: 12px;
 }
 
+/* Bloque de estilos para .profile-copy span: aplica su presentación visual. */
 .profile-copy span {
   color: var(--muted);
   font-size: 10px;
 }
 
+/* Bloque de estilos para .avatar: aplica su presentación visual. */
 .avatar {
   display: grid;
   width: 35px;
@@ -220,6 +248,7 @@ main {
   padding: 39px 42px 55px;
 }
 
+/* Bloque de estilos para .eyebrow: aplica su presentación visual. */
 .eyebrow {
   margin: 0 0 9px;
   color: var(--gold);
@@ -229,6 +258,7 @@ main {
   text-transform: uppercase;
 }
 
+/* Bloque de estilos para .page-heading: aplica su presentación visual. */
 .page-heading {
   display: flex;
   align-items: flex-end;
@@ -237,6 +267,7 @@ main {
   margin-bottom: 29px;
 }
 
+/* Bloque de estilos para .add-actions: aplica su presentación visual. */
 .add-actions {
   display: flex;
   flex-wrap: wrap;
@@ -244,12 +275,14 @@ main {
   gap: 8px;
 }
 
+/* Bloque de estilos para .add-actions .primary-button: aplica su presentación visual. */
 .add-actions .primary-button {
   min-height: 39px;
   padding: 0 12px;
   font-size: 11px;
 }
 
+/* Bloque de estilos para h1: aplica su presentación visual. */
 h1 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -258,12 +291,14 @@ h1 {
   letter-spacing: -.025em;
 }
 
+/* Bloque de estilos para .subtitle: aplica su presentación visual. */
 .subtitle {
   margin: 9px 0 0;
   color: var(--muted);
   font-size: 13px;
 }
 
+/* Bloque de estilos para .primary-button: aplica su presentación visual. */
 .primary-button {
   display: inline-flex;
   min-height: 42px;
@@ -280,11 +315,13 @@ h1 {
   transition: background .18s, transform .18s;
 }
 
+/* Bloque de estilos para .primary-button:hover: aplica su presentación visual. */
 .primary-button:hover {
   transform: translateY(-1px);
   background: var(--gold-light);
 }
 
+/* Bloque de estilos para .stats: aplica su presentación visual. */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -301,27 +338,32 @@ h1 {
   margin-bottom: 28px;
 }
 
+/* Bloque de estilos para .dashboard-welcome .subtitle: aplica su presentación visual. */
 .dashboard-welcome .subtitle {
   max-width: 500px;
 }
 
+/* Bloque de estilos para .dashboard-welcome-actions: aplica su presentación visual. */
 .dashboard-welcome-actions {
   display: flex;
   align-items: center;
   gap: 13px;
 }
 
+/* Bloque de estilos para .dashboard-date: aplica su presentación visual. */
 .dashboard-date {
   color: var(--muted);
   font-size: 11px;
   text-transform: capitalize;
 }
 
+/* Bloque de estilos para .dashboard-stats: aplica su presentación visual. */
 .dashboard-stats {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: 18px;
 }
 
+/* Bloque de estilos para .dashboard-stat: aplica su presentación visual. */
 .dashboard-stat {
   position: relative;
   overflow: hidden;
@@ -330,6 +372,7 @@ h1 {
   background: linear-gradient(135deg, #1d1c19, #171715);
 }
 
+/* Bloque de estilos para .dashboard-stat::after: aplica su presentación visual. */
 .dashboard-stat::after {
   position: absolute;
   right: -24px;
@@ -341,10 +384,12 @@ h1 {
   content: "";
 }
 
+/* Bloque de estilos para .dashboard-stat .stat-value: aplica su presentación visual. */
 .dashboard-stat .stat-value {
   font-size: 32px;
 }
 
+/* Bloque de estilos para .dashboard-stat-note: aplica su presentación visual. */
 .dashboard-stat-note {
   display: inline-block;
   margin-top: 7px;
@@ -352,21 +397,25 @@ h1 {
   font-size: 10px;
 }
 
+/* Bloque de estilos para .dashboard-stat:nth-child(3) .stat-icon: aplica su presentación visual. */
 .dashboard-stat:nth-child(3) .stat-icon {
   color: #e19a8c;
   background: #33231f;
 }
 
+/* Bloque de estilos para .dashboard-grid: aplica su presentación visual. */
 .dashboard-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, .85fr);
   gap: 16px;
 }
 
+/* Bloque de estilos para .client-registrations-card: aplica su presentación visual. */
 .client-registrations-card {
   margin-bottom: 24px;
 }
 
+/* Bloque de estilos para .client-chart-controls: aplica su presentación visual. */
 .client-chart-controls {
   display: inline-flex;
   flex: 0 0 auto;
@@ -377,6 +426,7 @@ h1 {
   background: #11110f;
 }
 
+/* Bloque de estilos para .client-chart-period: aplica su presentación visual. */
 .client-chart-period {
   min-height: 31px;
   padding: 0 13px;
@@ -388,10 +438,12 @@ h1 {
   transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 
+/* Bloque de estilos para .client-chart-period:hover: aplica su presentación visual. */
 .client-chart-period:hover {
   color: var(--gold-light);
 }
 
+/* Bloque de estilos para .client-chart-period.active: aplica su presentación visual. */
 .client-chart-period.active {
   border-color: #78633b;
   color: #f0d8a4;
@@ -399,11 +451,13 @@ h1 {
   box-shadow: inset 0 0 0 1px rgb(237 207 145 / 8%);
 }
 
+/* Bloque de estilos para .client-chart-period:focus-visible: aplica su presentación visual. */
 .client-chart-period:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
 }
 
+/* Bloque de estilos para .client-chart-summary: aplica su presentación visual. */
 .client-chart-summary {
   display: flex;
   align-items: baseline;
@@ -411,6 +465,7 @@ h1 {
   margin: -4px 0 5px;
 }
 
+/* Bloque de estilos para .client-chart-summary strong: aplica su presentación visual. */
 .client-chart-summary strong {
   color: var(--gold-light);
   font-family: Georgia, serif;
@@ -418,6 +473,7 @@ h1 {
   font-weight: 400;
 }
 
+/* Bloque de estilos para .client-chart-summary span: aplica su presentación visual. */
 .client-chart-summary span {
   color: var(--muted);
   font-size: 10px;
@@ -431,6 +487,7 @@ h1 {
   overflow: visible;
 }
 
+/* Bloque de estilos para .client-chart-bar-shape: aplica su presentación visual. */
 .client-chart-bar-shape {
   fill: url("#client-chart-gradient");
   transform-box: fill-box;
@@ -439,10 +496,12 @@ h1 {
   animation-delay: var(--bar-delay);
 }
 
+/* Bloque de estilos para .client-chart-bar:hover .client-chart-bar-shape: aplica su presentación visual. */
 .client-chart-bar:hover .client-chart-bar-shape {
   filter: brightness(1.16);
 }
 
+/* Bloque de estilos para .client-chart-value: aplica su presentación visual. */
 .client-chart-value {
   fill: #f0d8a4;
   font-family: inherit;
@@ -450,6 +509,7 @@ h1 {
   font-weight: 700;
 }
 
+/* Bloque de estilos para .client-chart-detail: aplica su presentación visual. */
 .client-chart-detail {
   fill: #737169;
   font-family: inherit;
@@ -461,6 +521,7 @@ h1 {
   to { transform: scaleY(1); opacity: 1; }
 }
 
+/* Bloque de estilos para .dashboard-card: aplica su presentación visual. */
 .dashboard-card {
   min-width: 0;
   padding: 21px;
@@ -469,6 +530,7 @@ h1 {
   background: linear-gradient(145deg, #1c1c19, #171715);
 }
 
+/* Bloque de estilos para .dashboard-card-heading: aplica su presentación visual. */
 .dashboard-card-heading {
   display: flex;
   align-items: flex-start;
@@ -477,11 +539,13 @@ h1 {
   margin-bottom: 17px;
 }
 
+/* Bloque de estilos para .dashboard-card-heading .eyebrow: aplica su presentación visual. */
 .dashboard-card-heading .eyebrow {
   margin-bottom: 6px;
   font-size: 9px;
 }
 
+/* Bloque de estilos para .dashboard-card-heading h2: aplica su presentación visual. */
 .dashboard-card-heading h2 {
   margin: 0;
   font-family: Georgia, serif;
@@ -489,6 +553,7 @@ h1 {
   font-weight: 400;
 }
 
+/* Bloque de estilos para .dashboard-card-heading p:not(.eyebrow): aplica su presentación visual. */
 .dashboard-card-heading p:not(.eyebrow) {
   margin: 6px 0 0;
   color: var(--muted);
@@ -496,6 +561,7 @@ h1 {
   line-height: 1.5;
 }
 
+/* Bloque de estilos para .chart-badge: aplica su presentación visual. */
 .chart-badge {
   flex: 0 0 auto;
   padding: 7px 9px;
@@ -506,10 +572,12 @@ h1 {
   font-size: 9px;
 }
 
+/* Bloque de estilos para .dashboard-chart: aplica su presentación visual. */
 .dashboard-chart {
   min-height: 195px;
 }
 
+/* Bloque de estilos para .activity-chart-svg: aplica su presentación visual. */
 .activity-chart-svg {
   display: block;
   width: 100%;
@@ -517,18 +585,21 @@ h1 {
   overflow: visible;
 }
 
+/* Bloque de estilos para .chart-grid-line: aplica su presentación visual. */
 .chart-grid-line {
   stroke: #302f2a;
   stroke-dasharray: 4 5;
   stroke-width: 1;
 }
 
+/* Bloque de estilos para .chart-axis-label: aplica su presentación visual. */
 .chart-axis-label {
   fill: #85837b;
   font-family: inherit;
   font-size: 10px;
 }
 
+/* Bloque de estilos para .chart-line: aplica su presentación visual. */
 .chart-line {
   fill: none;
   stroke-linecap: round;
@@ -537,31 +608,37 @@ h1 {
   vector-effect: non-scaling-stroke;
 }
 
+/* Bloque de estilos para .chart-line-bookings: aplica su presentación visual. */
 .chart-line-bookings {
   filter: drop-shadow(0 2px 5px rgb(215 174 99 / 18%));
   stroke: var(--gold);
 }
 
+/* Bloque de estilos para .chart-line-cancellations: aplica su presentación visual. */
 .chart-line-cancellations {
   stroke: #bd796a;
   stroke-dasharray: 6 5;
   stroke-width: 2;
 }
 
+/* Bloque de estilos para .chart-point: aplica su presentación visual. */
 .chart-point {
   stroke: #171715;
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
 
+/* Bloque de estilos para .booking-point: aplica su presentación visual. */
 .booking-point {
   fill: var(--gold-light);
 }
 
+/* Bloque de estilos para .cancellation-point: aplica su presentación visual. */
 .cancellation-point {
   fill: #bd796a;
 }
 
+/* Bloque de estilos para .chart-legend: aplica su presentación visual. */
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
@@ -572,12 +649,14 @@ h1 {
 }
 
 .chart-legend>span,
+/* Bloque de estilos para .status-legend-label: aplica su presentación visual. */
 .status-legend-label {
   display: inline-flex;
   align-items: center;
   gap: 7px;
 }
 
+/* Bloque de estilos para .legend-dot: aplica su presentación visual. */
 .legend-dot {
   display: inline-block;
   width: 8px;
@@ -587,48 +666,58 @@ h1 {
   background: #d7ae63;
 }
 
+/* Bloque de estilos para .legend-dot.confirmed: aplica su presentación visual. */
 .legend-dot.confirmed {
   background: #d7ae63;
 }
 
+/* Bloque de estilos para .legend-dot.pending: aplica su presentación visual. */
 .legend-dot.pending {
   background: #9b8b68;
 }
 
+/* Bloque de estilos para .legend-dot.completed: aplica su presentación visual. */
 .legend-dot.completed {
   background: #79c49a;
 }
 
+/* Bloque de estilos para .legend-dot.cancelled: aplica su presentación visual. */
 .legend-dot.cancelled {
   background: #bd796a;
 }
 
+/* Bloque de estilos para .popular-services-chart: aplica su presentación visual. */
 .popular-services-chart {
   display: grid;
   gap: 18px;
 }
 
+/* Bloque de estilos para .popular-service-row: aplica su presentación visual. */
 .popular-service-row {
   display: grid;
   gap: 8px;
 }
 
 .popular-service-top,
+/* Bloque de estilos para .popular-service-top>span: aplica su presentación visual. */
 .popular-service-top>span {
   display: flex;
   align-items: center;
 }
 
+/* Bloque de estilos para .popular-service-top: aplica su presentación visual. */
 .popular-service-top {
   justify-content: space-between;
   gap: 10px;
 }
 
+/* Bloque de estilos para .popular-service-top>span: aplica su presentación visual. */
 .popular-service-top>span {
   min-width: 0;
   gap: 9px;
 }
 
+/* Bloque de estilos para .popular-service-top strong: aplica su presentación visual. */
 .popular-service-top strong {
   overflow: hidden;
   color: #e3e1da;
@@ -638,18 +727,21 @@ h1 {
   white-space: nowrap;
 }
 
+/* Bloque de estilos para .popular-service-top>b: aplica su presentación visual. */
 .popular-service-top>b {
   flex: 0 0 auto;
   color: var(--gold-light);
   font-size: 11px;
 }
 
+/* Bloque de estilos para .popular-service-top>b small: aplica su presentación visual. */
 .popular-service-top>b small {
   color: var(--muted);
   font-size: 9px;
   font-weight: 400;
 }
 
+/* Bloque de estilos para .popular-service-rank: aplica su presentación visual. */
 .popular-service-rank {
   display: grid;
   width: 24px;
@@ -664,6 +756,7 @@ h1 {
   font-style: normal;
 }
 
+/* Bloque de estilos para .popular-service-track: aplica su presentación visual. */
 .popular-service-track {
   height: 6px;
   overflow: hidden;
@@ -671,6 +764,7 @@ h1 {
   background: #2a2924;
 }
 
+/* Bloque de estilos para .popular-service-track span: aplica su presentación visual. */
 .popular-service-track span {
   display: block;
   height: 100%;
@@ -680,6 +774,7 @@ h1 {
   transition: width .45s ease;
 }
 
+/* Bloque de estilos para .chart-empty: aplica su presentación visual. */
 .chart-empty {
   margin: 0;
   padding: 19px 12px;
@@ -691,10 +786,12 @@ h1 {
   line-height: 1.6;
 }
 
+/* Bloque de estilos para .dashboard-upcoming-list: aplica su presentación visual. */
 .dashboard-upcoming-list {
   display: grid;
 }
 
+/* Bloque de estilos para .upcoming-item: aplica su presentación visual. */
 .upcoming-item {
   display: flex;
   min-width: 0;
@@ -704,15 +801,18 @@ h1 {
   border-bottom: 1px solid #2c2b26;
 }
 
+/* Bloque de estilos para .upcoming-item:first-child: aplica su presentación visual. */
 .upcoming-item:first-child {
   padding-top: 1px;
 }
 
+/* Bloque de estilos para .upcoming-item:last-child: aplica su presentación visual. */
 .upcoming-item:last-child {
   padding-bottom: 1px;
   border-bottom: 0;
 }
 
+/* Bloque de estilos para .upcoming-date: aplica su presentación visual. */
 .upcoming-date {
   display: grid;
   width: 39px;
@@ -726,12 +826,14 @@ h1 {
   background: #29241a;
 }
 
+/* Bloque de estilos para .upcoming-date strong: aplica su presentación visual. */
 .upcoming-date strong {
   font-family: Georgia, serif;
   font-size: 15px;
   line-height: 1;
 }
 
+/* Bloque de estilos para .upcoming-date span: aplica su presentación visual. */
 .upcoming-date span {
   margin-top: 3px;
   color: #b9ad92;
@@ -739,6 +841,7 @@ h1 {
   text-transform: uppercase;
 }
 
+/* Bloque de estilos para .upcoming-copy: aplica su presentación visual. */
 .upcoming-copy {
   display: grid;
   min-width: 0;
@@ -746,6 +849,7 @@ h1 {
   gap: 4px;
 }
 
+/* Bloque de estilos para .upcoming-copy strong: aplica su presentación visual. */
 .upcoming-copy strong {
   overflow: hidden;
   color: #e3e1da;
@@ -755,6 +859,7 @@ h1 {
   white-space: nowrap;
 }
 
+/* Bloque de estilos para .upcoming-copy span: aplica su presentación visual. */
 .upcoming-copy span {
   overflow: hidden;
   color: var(--muted);
@@ -763,6 +868,7 @@ h1 {
   white-space: nowrap;
 }
 
+/* Bloque de estilos para .upcoming-time: aplica su presentación visual. */
 .upcoming-time {
   flex: 0 0 auto;
   color: var(--gold-light);
@@ -770,6 +876,7 @@ h1 {
   font-weight: 600;
 }
 
+/* Bloque de estilos para .chart-link: aplica su presentación visual. */
 .chart-link {
   display: inline-flex;
   flex: 0 0 auto;
@@ -782,6 +889,7 @@ h1 {
   font-size: 10px;
 }
 
+/* Bloque de estilos para .chart-link:hover: aplica su presentación visual. */
 .chart-link:hover {
   color: var(--gold-light);
 }
@@ -795,6 +903,7 @@ h1 {
   min-height: 145px;
 }
 
+/* Bloque de estilos para .status-donut: aplica su presentación visual. */
 .status-donut {
   display: grid;
   width: 132px;
@@ -806,6 +915,7 @@ h1 {
   transform: rotate(-90deg);
 }
 
+/* Bloque de estilos para .status-donut::before: aplica su presentación visual. */
 .status-donut::before {
   width: 98px;
   height: 98px;
@@ -815,6 +925,7 @@ h1 {
   content: "";
 }
 
+/* Bloque de estilos para .status-donut>div: aplica su presentación visual. */
 .status-donut>div {
   z-index: 1;
   display: grid;
@@ -823,6 +934,7 @@ h1 {
   transform: rotate(90deg);
 }
 
+/* Bloque de estilos para .status-donut>div strong: aplica su presentación visual. */
 .status-donut>div strong {
   color: #f0eee8;
   font-family: Georgia, serif;
@@ -830,6 +942,7 @@ h1 {
   font-weight: 400;
 }
 
+/* Bloque de estilos para .status-donut>div span: aplica su presentación visual. */
 .status-donut>div span {
   margin-top: 2px;
   color: #88867f;
@@ -837,16 +950,19 @@ h1 {
   letter-spacing: .13em;
 }
 
+/* Bloque de estilos para .status-donut.is-empty: aplica su presentación visual. */
 .status-donut.is-empty {
   background: conic-gradient(#302f2a 0 100%);
 }
 
+/* Bloque de estilos para .status-chart-legend: aplica su presentación visual. */
 .status-chart-legend {
   display: grid;
   min-width: 130px;
   gap: 13px;
 }
 
+/* Bloque de estilos para .status-legend-row: aplica su presentación visual. */
 .status-legend-row {
   display: flex;
   align-items: center;
@@ -856,17 +972,20 @@ h1 {
   font-size: 10px;
 }
 
+/* Bloque de estilos para .status-legend-row strong: aplica su presentación visual. */
 .status-legend-row strong {
   color: #e8e5de;
   font-size: 11px;
 }
 
+/* Bloque de estilos para .dashboard-welcome-actions .secondary-button: aplica su presentación visual. */
 .dashboard-welcome-actions .secondary-button {
   min-height: 36px;
   padding: 0 11px;
 }
 
 .appointment-insights,
+/* Bloque de estilos para .report-chart-grid: aplica su presentación visual. */
 .report-chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -874,10 +993,12 @@ h1 {
   margin-bottom: 28px;
 }
 
+/* Bloque de estilos para .appointment-insights .dashboard-card: aplica su presentación visual. */
 .appointment-insights .dashboard-card {
   min-height: 230px;
 }
 
+/* Bloque de estilos para .services-popularity-card: aplica su presentación visual. */
 .services-popularity-card {
   margin-bottom: 22px;
 }
@@ -894,17 +1015,20 @@ h1 {
   background: var(--panel);
 }
 
+/* Bloque de estilos para .stat-label: aplica su presentación visual. */
 .stat-label {
   color: var(--muted);
   font-size: 11px;
 }
 
+/* Bloque de estilos para .stat-value: aplica su presentación visual. */
 .stat-value {
   margin-top: 8px;
   font-family: Georgia, serif;
   font-size: 28px;
 }
 
+/* Bloque de estilos para .stat-icon: aplica su presentación visual. */
 .stat-icon {
   display: grid;
   width: 39px;
@@ -916,6 +1040,7 @@ h1 {
   font-size: 18px;
 }
 
+/* Bloque de estilos para .toolbar: aplica su presentación visual. */
 .toolbar {
   display: flex;
   align-items: center;
@@ -924,17 +1049,20 @@ h1 {
   margin-bottom: 14px;
 }
 
+/* Bloque de estilos para .toolbar h2: aplica su presentación visual. */
 .toolbar h2 {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
 }
 
+/* Bloque de estilos para .search-wrap: aplica su presentación visual. */
 .search-wrap {
   position: relative;
   width: min(290px, 100%);
 }
 
+/* Bloque de estilos para .search-icon: aplica su presentación visual. */
 .search-icon {
   position: absolute;
   top: 50%;
@@ -943,6 +1071,7 @@ h1 {
   transform: translateY(-50%);
 }
 
+/* Bloque de estilos para .search: aplica su presentación visual. */
 .search {
   width: 100%;
   height: 39px;
@@ -958,11 +1087,13 @@ h1 {
 .search:focus,
 .field input:focus,
 .field select:focus,
+/* Bloque de estilos para .field textarea:focus: aplica su presentación visual. */
 .field textarea:focus {
   border-color: #9e8049;
   box-shadow: 0 0 0 3px #d7ae6318;
 }
 
+/* Bloque de estilos para .api-error: aplica su presentación visual. */
 .api-error {
   margin: 0 0 14px;
   padding: 12px 14px;
@@ -974,6 +1105,7 @@ h1 {
   line-height: 1.5;
 }
 
+/* Bloque de estilos para .api-error.success: aplica su presentación visual. */
 .api-error.success {
   border-color: #355b43;
   color: #9dd9b2;

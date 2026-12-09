@@ -64,6 +64,7 @@ function renderActivityChart(targetSelector, monthlyActivity = []) {
     return `<line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}" class="chart-grid-line"/><text x="${left - 8}" y="${y + 4}" text-anchor="end" class="chart-axis-label">${value}</text>`;
   }).join("");
   const labels = months.map((month, index) => `<text x="${bookingPoints[index].x}" y="${height - 10}" text-anchor="middle" class="chart-axis-label">${escapeHtml(month.label)}</text>`).join("");
+  // Función dots: Ejecuta la operación dots y actualiza el resultado correspondiente.
   const dots = (points, className) => points.map(point => `<circle cx="${point.x}" cy="${point.y}" r="4" class="chart-point ${className}"/>`).join("");
   const target = document.querySelector(targetSelector);
   target.innerHTML = `<svg class="activity-chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Gráfico mensual de citas y cancelaciones">

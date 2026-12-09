@@ -966,7 +966,7 @@ async function readJsonResponse(response) {
 // Salida: Opciones para fetch con Accept y Content-Type/cuerpo cuando corresponde.
 // Uso: En las solicitudes JSON a la API.
 function buildRequestOptions(method, data) {
-  const options = { method, headers: { Accept: "application/json" } };
+  const options = { method, headers: { Accept: "application/json", ...(csrfToken ? { "X-CSRF-Token": csrfToken } : {}) } };
   // Añade cuerpo y Content-Type solo cuando se proporcionaron datos.
   if (data !== undefined) {
     options.headers["Content-Type"] = "application/json";
@@ -1010,7 +1010,7 @@ async function requestSession(data) {
   // GET sin data consulta la sesion; POST con data envia JSON. Valida y devuelve usuario/rol o el resultado de la accion.
   const response = await fetch("../backend/controllers/sesion.php", {
     method: data ? "POST" : "GET",
-    headers: { Accept: "application/json", ...(data ? { "Content-Type": "application/json" } : {}) },
+    headers: { Accept: "application/json", ...(csrfToken ? { "X-CSRF-Token": csrfToken } : {}), ...(data ? { "Content-Type": "application/json" } : {}) },
     ...(data ? { body: JSON.stringify(data) } : {})
   });
   return readJsonResponse(response);
