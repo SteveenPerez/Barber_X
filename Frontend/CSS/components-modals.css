@@ -1,0 +1,798 @@
+﻿/* Bloque de estilos para .terms-backdrop: aplica su presentaciÃ³n visual. */
+.terms-backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(0 0 0 / 82%);
+  animation: termsIn 220ms ease;
+}
+
+/* Bloque de estilos para .terms-backdrop[hidden]: aplica su presentaciÃ³n visual. */
+.terms-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes termsIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Bloque de estilos para .terms-modal: aplica su presentaciÃ³n visual. */
+.terms-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 640px);
+  max-height: min(88vh, 760px);
+  border: 1px solid #3b3931;
+  border-radius: 15px;
+  background: #1a1a17;
+  box-shadow: 0 30px 90px rgb(0 0 0 / 50%);
+  animation: termsSlide 280ms cubic-bezier(.22, .9, .36, 1);
+}
+
+@keyframes termsSlide {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Bloque de estilos para .terms-modal-head: aplica su presentaciÃ³n visual. */
+.terms-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 26px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Bloque de estilos para .terms-modal-head h2: aplica su presentaciÃ³n visual. */
+.terms-modal-head h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* Bloque de estilos para .terms-modal-head p: aplica su presentaciÃ³n visual. */
+.terms-modal-head p {
+  margin: 5px 0 0;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* Bloque de estilos para .terms-content: aplica su presentaciÃ³n visual. */
+.terms-content {
+  position: relative;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 22px 26px 28px;
+  color: #c5c2b9;
+  font-size: 12px;
+  line-height: 1.75;
+  scroll-behavior: smooth;
+}
+
+/* Bloque de estilos para .terms-content::-webkit-scrollbar: aplica su presentaciÃ³n visual. */
+.terms-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Bloque de estilos para .terms-content::-webkit-scrollbar-track: aplica su presentaciÃ³n visual. */
+.terms-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Bloque de estilos para .terms-content::-webkit-scrollbar-thumb: aplica su presentaciÃ³n visual. */
+.terms-content::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #3b3931;
+}
+
+/* Bloque de estilos para .terms-content h3: aplica su presentaciÃ³n visual. */
+.terms-content h3 {
+  margin: 24px 0 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Bloque de estilos para .terms-content h3:first-of-type: aplica su presentaciÃ³n visual. */
+.terms-content h3:first-of-type {
+  margin-top: 4px;
+}
+
+/* Bloque de estilos para .terms-content h4: aplica su presentaciÃ³n visual. */
+.terms-content h4 {
+  margin: 18px 0 8px;
+  color: #e0dcce;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Bloque de estilos para .terms-content p: aplica su presentaciÃ³n visual. */
+.terms-content p {
+  margin: 0 0 10px;
+}
+
+/* Bloque de estilos para .terms-content ul: aplica su presentaciÃ³n visual. */
+.terms-content ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+/* Bloque de estilos para .terms-content li: aplica su presentaciÃ³n visual. */
+.terms-content li {
+  margin-bottom: 6px;
+}
+
+/* Bloque de estilos para .terms-content code: aplica su presentaciÃ³n visual. */
+.terms-content code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--gold-light);
+  background: #282720;
+  font-size: 11px;
+}
+
+/* Bloque de estilos para .terms-content strong: aplica su presentaciÃ³n visual. */
+.terms-content strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Bloque de estilos para .terms-updated: aplica su presentaciÃ³n visual. */
+.terms-updated {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Bloque de estilos para .terms-scroll-indicator: aplica su presentaciÃ³n visual. */
+.terms-scroll-indicator {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: -22px -26px 16px;
+  padding: 10px 26px;
+  color: var(--gold-light);
+  background: linear-gradient(#1a1a17 60%, rgb(26 26 23 / 0%));
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+/* Bloque de estilos para .terms-scroll-indicator.hide: aplica su presentaciÃ³n visual. */
+.terms-scroll-indicator.hide {
+  opacity: 0;
+}
+
+/* Bloque de estilos para .terms-scroll-icon: aplica su presentaciÃ³n visual. */
+.terms-scroll-icon {
+  display: inline-block;
+  animation: scrollBounce 1.4s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Bloque de estilos para .terms-modal-footer: aplica su presentaciÃ³n visual. */
+.terms-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* Bloque de estilos para .terms-read-notice: aplica su presentaciÃ³n visual. */
+.terms-read-notice {
+  margin: 0;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  animation: noticeIn 300ms ease;
+}
+
+/* Bloque de estilos para .terms-read-notice[hidden]: aplica su presentaciÃ³n visual. */
+.terms-read-notice[hidden] {
+  display: none;
+}
+
+@keyframes noticeIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Bloque de estilos para .terms-check-icon: aplica su presentaciÃ³n visual. */
+.terms-check-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--green);
+  font-size: 9px;
+  vertical-align: middle;
+}
+
+/* Bloque de estilos para .terms-modal-footer .primary-button: aplica su presentaciÃ³n visual. */
+.terms-modal-footer .primary-button {
+  min-height: 41px;
+  font-size: 12px;
+}
+
+/* Bloque de estilos para .terms-modal-footer .primary-button:disabled: aplica su presentaciÃ³n visual. */
+.terms-modal-footer .primary-button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+}
+
+/* Bloque de estilos para .logout-button: aplica su presentaciÃ³n visual. */
+.logout-button {
+  white-space: nowrap;
+}
+
+/* NavegaciÃ³n, contenido y pie de pÃ¡gina del espacio de cliente. */
+.client-app {
+  min-height: 100vh;
+}
+
+/* Bloque de estilos para .barber-app: aplica su presentaciÃ³n visual. */
+.barber-app {
+  min-height: 100vh;
+}
+
+/* Bloque de estilos para .barber-content: aplica su presentaciÃ³n visual. */
+.barber-content {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 80px) 28px;
+}
+
+/* Bloque de estilos para .barber-stats: aplica su presentaciÃ³n visual. */
+.barber-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+/* Bloque de estilos para .barber-schedule: aplica su presentaciÃ³n visual. */
+.barber-schedule {
+  margin-top: 20px;
+}
+
+/* Bloque de estilos para .barber-schedule-table: aplica su presentaciÃ³n visual. */
+.barber-schedule-table {
+  min-width: 640px;
+}
+
+/* Bloque de estilos para .client-header: aplica su presentaciÃ³n visual. */
+.client-header {
+  display: flex;
+  min-height: 77px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 6vw, 80px);
+  border-bottom: 1px solid var(--line);
+  background: #151513;
+}
+
+/* Bloque de estilos para .client-header .brand: aplica su presentaciÃ³n visual. */
+.client-header .brand {
+  padding: 0;
+}
+
+/* Bloque de estilos para .client-nav: aplica su presentaciÃ³n visual. */
+.client-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Bloque de estilos para .client-tab: aplica su presentaciÃ³n visual. */
+.client-tab {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #aaa9a2;
+  background: transparent;
+  font-size: 11px;
+}
+
+/* Bloque de estilos para .client-tab.active: aplica su presentaciÃ³n visual. */
+.client-tab.active {
+  border-color: #625538;
+  color: var(--gold-light);
+  background: #29251d;
+}
+
+/* Bloque de estilos para .client-content: aplica su presentaciÃ³n visual. */
+.client-content {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 80px) 28px;
+}
+
+/* Bloque de estilos para .client-footer: aplica su presentaciÃ³n visual. */
+.client-footer {
+  border-top: 1px solid var(--line);
+  background: #151513;
+}
+
+/* Bloque de estilos para .client-footer-inner: aplica su presentaciÃ³n visual. */
+.client-footer-inner {
+  display: grid;
+  width: min(100%, 1160px);
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 25px 48px;
+  margin: 0 auto;
+  padding: 34px 28px 20px;
+}
+
+/* Bloque de estilos para .client-footer-brand: aplica su presentaciÃ³n visual. */
+.client-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Bloque de estilos para .client-footer-brand .brand-mark: aplica su presentaciÃ³n visual. */
+.client-footer-brand .brand-mark {
+  flex: 0 0 auto;
+}
+
+.client-footer-brand .eyebrow,
+.client-footer-brand h2,
+/* Bloque de estilos para .client-footer-brand p:last-child: aplica su presentaciÃ³n visual. */
+.client-footer-brand p:last-child {
+  margin: 0;
+}
+
+/* Bloque de estilos para .client-footer-brand h2: aplica su presentaciÃ³n visual. */
+.client-footer-brand h2 {
+  margin-top: 4px;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+/* Bloque de estilos para .client-footer-brand p:last-child: aplica su presentaciÃ³n visual. */
+.client-footer-brand p:last-child {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Bloque de estilos para .client-contact-links: aplica su presentaciÃ³n visual. */
+.client-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Bloque de estilos para .client-contact-link: aplica su presentaciÃ³n visual. */
+.client-contact-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #c5c2b9;
+  background: #191917;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+/* Bloque de estilos para .client-contact-link:hover: aplica su presentaciÃ³n visual. */
+.client-contact-link:hover {
+  transform: translateY(-2px);
+  border-color: #625538;
+  color: var(--gold-light);
+  background: #242119;
+}
+
+/* Bloque de estilos para .client-contact-link:focus-visible: aplica su presentaciÃ³n visual. */
+.client-contact-link:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* Bloque de estilos para .client-contact-link svg: aplica su presentaciÃ³n visual. */
+.client-contact-link svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+/* Bloque de estilos para .client-contact-link:nth-child(3) svg: aplica su presentaciÃ³n visual. */
+.client-contact-link:nth-child(3) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+/* Bloque de estilos para .client-contact-link:nth-child(3) .icon-fill: aplica su presentaciÃ³n visual. */
+.client-contact-link:nth-child(3) .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Bloque de estilos para .client-contact-link:nth-child(4) svg: aplica su presentaciÃ³n visual. */
+.client-contact-link:nth-child(4) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* Bloque de estilos para .client-footer-copy: aplica su presentaciÃ³n visual. */
+.client-footer-copy {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: #77766f;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Bloque de estilos para .client-content>.subtitle: aplica su presentaciÃ³n visual. */
+.client-content>.subtitle {
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* Bloque de estilos para .client-section-heading: aplica su presentaciÃ³n visual. */
+.client-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 56px 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Bloque de estilos para .client-section-heading .eyebrow: aplica su presentaciÃ³n visual. */
+.client-section-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+/* Bloque de estilos para .client-section-heading h2: aplica su presentaciÃ³n visual. */
+.client-section-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+/* Tarjetas visuales del catÃ¡logo de servicios y sus datos principales. */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 17px;
+}
+
+/* Bloque de estilos para .service-card: aplica su presentaciÃ³n visual. */
+.service-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* Bloque de estilos para .service-card:hover: aplica su presentaciÃ³n visual. */
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: #75613b;
+  box-shadow: 0 18px 38px rgb(0 0 0 / 28%), 0 0 0 1px rgb(215 174 99 / 9%);
+}
+
+/* Bloque de estilos para .service-card:focus-within: aplica su presentaciÃ³n visual. */
+.service-card:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(215 174 99 / 18%);
+}
+
+/* Bloque de estilos para .service-visual: aplica su presentaciÃ³n visual. */
+.service-visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.85 / 1;
+  background: #171714;
+}
+
+/* Bloque de estilos para .service-visual::after: aplica su presentaciÃ³n visual. */
+.service-visual::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(17 17 15 / 58%));
+  content: "";
+  pointer-events: none;
+}
+
+/* Bloque de estilos para .service-art: aplica su presentaciÃ³n visual. */
+.service-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 550ms cubic-bezier(.2, .75, .25, 1), filter 350ms ease;
+}
+
+/* Bloque de estilos para .service-card:hover .service-art: aplica su presentaciÃ³n visual. */
+.service-card:hover .service-art {
+  transform: scale(1.075);
+  filter: saturate(1.14) brightness(1.08);
+}
+
+/* Bloque de estilos para .service-art-tool: aplica su presentaciÃ³n visual. */
+.service-art-tool {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms cubic-bezier(.2, .75, .25, 1);
+}
+
+/* Bloque de estilos para .service-card:hover .service-art-tool: aplica su presentaciÃ³n visual. */
+.service-card:hover .service-art-tool {
+  transform: translate(-4px, -3px) rotate(-3deg);
+}
+
+/* Bloque de estilos para .service-visual-tag: aplica su presentaciÃ³n visual. */
+.service-visual-tag {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 11px;
+  color: #edcf91;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  opacity: .8;
+}
+
+/* Bloque de estilos para .service-card-content: aplica su presentaciÃ³n visual. */
+.service-card-content {
+  padding: 18px 20px 20px;
+}
+
+/* Bloque de estilos para .service-card-title: aplica su presentaciÃ³n visual. */
+.service-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Bloque de estilos para .service-icon: aplica su presentaciÃ³n visual. */
+.service-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--gold-light);
+  background: #2b271e;
+  font-size: 18px;
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+/* Bloque de estilos para .service-card:hover .service-icon: aplica su presentaciÃ³n visual. */
+.service-card:hover .service-icon {
+  transform: rotate(-8deg) scale(1.08);
+  background: #39301e;
+}
+
+/* Bloque de estilos para .service-category: aplica su presentaciÃ³n visual. */
+.service-category {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Bloque de estilos para .service-card h3: aplica su presentaciÃ³n visual. */
+.service-card h3 {
+  margin: 15px 0 8px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Bloque de estilos para .service-card-content>p: aplica su presentaciÃ³n visual. */
+.service-card-content>p {
+  min-height: 42px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* Bloque de estilos para .service-meta: aplica su presentaciÃ³n visual. */
+.service-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+/* Bloque de estilos para .service-meta strong: aplica su presentaciÃ³n visual. */
+.service-meta strong {
+  color: var(--gold-light);
+  font-size: 15px;
+}
+
+/* Bloque de estilos para .service-meta span: aplica su presentaciÃ³n visual. */
+.service-meta span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Bloque de estilos para .service-book: aplica su presentaciÃ³n visual. */
+.service-book {
+  width: 100%;
+  margin-top: 16px;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+/* Bloque de estilos para .service-card:hover .service-book: aplica su presentaciÃ³n visual. */
+.service-card:hover .service-book {
+  border-color: #625538;
+  color: var(--gold-light);
+  background: #242119;
+}
+
+/* Bloque de estilos para .services-grid-enter .service-card: aplica su presentaciÃ³n visual. */
+.services-grid-enter .service-card {
+  animation: service-card-enter 440ms cubic-bezier(.2, .7, .25, 1);
+  animation-delay: calc(var(--service-index, 0) * 55ms);
+}
+
+@keyframes service-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Bloque de estilos para .services-empty: aplica su presentaciÃ³n visual. */
+.services-empty {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+/* Bloque de estilos para .module-panel .page-heading: aplica su presentaciÃ³n visual. */
+.module-panel .page-heading {
+  margin-bottom: 22px;
+}
+
+/* Indicadores, historial y filtros de los reportes administrativos. */
+.report-stats {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+/* Bloque de estilos para .report-actions: aplica su presentaciÃ³n visual. */
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+/* Bloque de estilos para .report-history-toolbar: aplica su presentaciÃ³n visual. */
+.report-history-toolbar {
+  margin-top: 32px;
+}
+
+/* Bloque de estilos para .report-history-table: aplica su presentaciÃ³n visual. */
+.report-history-table {
+  min-width: 760px;
+}
+
+/* Bloque de estilos para .report-download: aplica su presentaciÃ³n visual. */
+.report-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Bloque de estilos para .appointment-status: aplica su presentaciÃ³n visual. */
+.appointment-status {
+  min-width: 122px;
+  min-height: 38px;
+  padding: 0 30px 0 11px;
+  border: 1px solid #49443a;
+  border-radius: 8px;
+  color: var(--text);
+  background-color: #171714;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+/* Bloque de estilos para .appointment-status:hover: aplica su presentaciÃ³n visual. */
+.appointment-status:hover {
+  border-color: var(--gold);
+  background-color: #242119;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 22%), 0 0 0 1px rgb(215 174 99 / 10%);
+  transform: translateY(-1px);
+}
+
+/* Bloque de estilos para .appointment-status:focus-visible: aplica su presentaciÃ³n visual. */
+.appointment-status:focus-visible {
+  border-color: var(--gold-light);
+  outline: 2px solid rgb(215 174 99 / 45%);
+  outline-offset: 2px;
+}
+
+/* Bloque de estilos para .appointment-status.status-pendiente: aplica su presentaciÃ³n visual. */
+.appointment-status.status-pendiente {
+  border-color: rgb(215 174 99 / 55%);
+  color: var(--gold-light);
+  background-color: rgb(215 174 99 / 10%);
+}
+
+/* Bloque de estilos para .appointment-status.status-completada: aplica su presentaciÃ³n visual. */
+.appointment-status.status-completada {
+  border-color: rgb(121 196 154 / 55%);
+  color: var(--green);
+  background-color: rgb(121 196 154 / 10%);
+}
+
+/* Bloque de estilos para .appointment-status.status-cancelada: aplica su presentaciÃ³n visual. */
+.appointment-status.status-cancelada {
+  border-color: rgb(229 139 126 / 55%);
+  color: var(--red);
+  background-color: rgb(229 139 126 / 10%);
+}
+
+/* Bloque de estilos para .appointment-status option[value="pendiente"]: aplica su presentaciÃ³n visual. */
+.appointment-status option[value="pendiente"] {
+  color: var(--gold-light);
+  background: #282319;
+}
+
+/* Bloque de estilos para .appointment-status option[value="completada"]: aplica su presentaciÃ³n visual. */
+.appointment-status option[value="completada"] {
+  color: var(--green);
+  background: #1d2921;
+}
+
+/* Bloque de estilos para .appointment-status option[value="cancelada"]: aplica su presentaciÃ³n visual. */
+.appointment-status option[value="cancelada"] {
+  color: var(--red);
+  background: #2b201e;
+}
+

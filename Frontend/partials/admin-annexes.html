@@ -1,0 +1,414 @@
+﻿      <section class="content module-panel" id="admin-annexes" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">BARBER x Â· DocumentaciÃ³n del proyecto</p>
+            <h1>Anexos</h1>
+            <p class="subtitle">Consulta los documentos, instrumentos de calidad y el registro de errores y sugerencias
+              del proyecto.</p>
+          </div>
+        </div>
+        <div class="annex-tabs" role="tablist" aria-label="Documentos e instrumentos del proyecto">
+          <button class="annex-tab active" id="annex-tab-srs" type="button" role="tab" aria-selected="true"
+            aria-controls="annex-srs" data-annex-tab="srs"><span class="annex-tab-icon"
+              aria-hidden="true">DOC</span><span
+              class="annex-tab-copy"><strong>SRS_Barber_X.docx</strong><small>Requisitos del
+                sistema</small></span></button>
+          <button class="annex-tab" id="annex-tab-sql" type="button" role="tab" aria-selected="false"
+            aria-controls="annex-sql" data-annex-tab="sql" tabindex="-1"><span class="annex-tab-icon"
+              aria-hidden="true">SQL</span><span class="annex-tab-copy"><strong>schema.sql</strong><small>Base de
+                datos</small></span></button>
+          <button class="annex-tab" id="annex-tab-diagram" type="button" role="tab" aria-selected="false"
+            aria-controls="annex-diagram" data-annex-tab="diagram" tabindex="-1"><span class="annex-tab-icon"
+              aria-hidden="true">ER</span><span class="annex-tab-copy"><strong>Modelo
+                entidad-relaciÃ³n</strong><small>Esquema actualizado Â· 10 tablas</small></span></button>
+          <button class="annex-tab" id="annex-tab-docs" type="button" role="tab" aria-selected="false"
+            aria-controls="annex-docs" data-annex-tab="docs" tabindex="-1"><span class="annex-tab-icon"
+              aria-hidden="true">DEV</span><span
+              class="annex-tab-copy"><strong>DOCUMENTACION_TECNICA.md</strong><small>GuÃ­a del cÃ³digo y los
+                archivos</small></span></button>
+          <button class="annex-tab" id="annex-tab-pac" type="button" role="tab" aria-selected="false"
+            aria-controls="admin-pac" data-annex-tab="pac" tabindex="-1"><span class="annex-tab-icon"
+              aria-hidden="true">PAC</span><span class="annex-tab-copy"><strong>Instrumentos de
+                calidad</strong><small>Plan, pruebas e indicadores</small></span></button>
+          <button class="annex-tab" id="annex-tab-quality" type="button" role="tab" aria-selected="false"
+            aria-controls="admin-quality" data-annex-tab="quality" tabindex="-1"><span class="annex-tab-icon"
+              aria-hidden="true">LOG</span><span class="annex-tab-copy"><strong>Errores y
+                sugerencias</strong><small>Registro y seguimiento del proyecto</small></span></button>
+        </div>
+        <div class="annex-panels">
+          <!-- Cada panel corresponde a una pestaÃ±a de documentos o seguimiento del proyecto. -->
+          <article class="annex-card annex-panel" id="annex-srs" role="tabpanel" aria-labelledby="annex-tab-srs">
+            <p class="eyebrow">EspecificaciÃ³n de requisitos</p>
+            <h2>SRS_Barber_X.docx</h2>
+            <p>Documento de requisitos funcionales, no funcionales, arquitectura y flujos del sistema Barber X.</p>
+            <a class="primary-button" href="../backend/controllers/manual.php?recurso=srs"
+              download="SRS_Barber_X.docx">Descargar SRS_Barber_X.docx</a>
+          </article>
+          <article class="annex-card annex-panel" id="annex-sql" role="tabpanel" aria-labelledby="annex-tab-sql" hidden>
+            <p class="eyebrow">Esquema de base de datos</p>
+            <h2>schema.sql</h2>
+            <p>Script consolidado con la estructura y los datos del proyecto.</p>
+            <a class="secondary-button" href="../database/schema.sql" download="schema.sql">Descargar schema.sql</a>
+            <p class="api-error" id="annex-sql-error" role="alert" hidden></p>
+            <pre
+              class="annex-sql-preview"><code id="annex-sql-content">El contenido SQL se cargarÃ¡ al seleccionar esta opciÃ³n.</code></pre>
+          </article>
+          <article class="annex-card annex-panel annex-diagram-card" id="annex-diagram" role="tabpanel"
+            aria-labelledby="annex-tab-diagram" hidden>
+            <div class="annex-diagram-heading">
+              <div>
+                <p class="eyebrow">Modelo entidad-relaciÃ³n</p>
+                <h2>Base de datos BARBER X</h2>
+                <p>Esquema actual de diez tablas con sus claves y relaciones. No incluye la tabla de recepcionistas
+                  porque el sistema solo maneja los roles administrador, cliente y barbero.</p>
+              </div>
+              <div class="annex-diagram-actions">
+                <a class="secondary-button" href="../backend/controllers/manual.php?recurso=diagrama"
+                  download="modelo_entidad_relacion.svg">Descargar diagrama</a>
+              </div>
+            </div>
+            <figure class="annex-diagram">
+              <img src="../backend/controllers/manual.php?recurso=diagrama&amp;inline=1"
+                alt="Modelo entidad-relaciÃ³n actualizado de BARBER X con diez tablas y sus claves forÃ¡neas"
+                loading="lazy">
+              <figcaption>Las lÃ­neas muestran las claves forÃ¡neas definidas en la base de datos principal.</figcaption>
+            </figure>
+          </article>
+          <article class="annex-card annex-panel" id="annex-docs" role="tabpanel" aria-labelledby="annex-tab-docs"
+            hidden>
+            <p class="eyebrow">GuÃ­a de referencia del proyecto</p>
+            <h2>DOCUMENTACION_TECNICA.md</h2>
+            <p>Consulta aquÃ­ la guÃ­a tÃ©cnica completa del proyecto o usa las opciones para abrirla y descargarla por
+              separado.</p>
+            <div class="annex-document-actions">
+              <a class="primary-button" href="../backend/controllers/manual.php?recurso=documentacion"
+                download="DOCUMENTACION_TECNICA.md">Descargar documentaciÃ³n tÃ©cnica</a>
+              <a class="secondary-button" href="../backend/controllers/manual.php?recurso=documentacion&amp;inline=1"
+                target="_blank" rel="noopener">Abrir documento</a>
+            </div>
+            <p class="api-error" id="annex-docs-error" role="alert" hidden></p>
+            <pre class="annex-doc-preview" id="annex-docs-content"
+              aria-label="Contenido de la documentaciÃ³n tÃ©cnica">La documentaciÃ³n tÃ©cnica se cargarÃ¡ al seleccionar esta opciÃ³n.</pre>
+          </article>
+        </div>
+        <!-- Presenta el PAC y sus instrumentos desde la pestaÃ±a correspondiente de Anexos. -->
+        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-pac. -->
+        <section class="module-panel" id="admin-pac" role="tabpanel" aria-labelledby="annex-tab-pac" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">BARBER x Â· Calidad del software</p>
+              <h1>Plan de Aseguramiento de Calidad</h1>
+              <p class="subtitle">Consulta el PAC del Sistema de GestiÃ³n y Agendamiento de Citas.</p>
+            </div><a class="secondary-button" href="../backend/controllers/manual.php?recurso=pac"
+              download="PAC.docx">Descargar PAC.docx</a>
+          </div>
+          <article class="pac-document">
+            <!-- Bloque header: contiene la secciÃ³n de interfaz identificada como pac-document-header. -->
+            <header class="pac-document-header">
+              <p class="eyebrow">Sistema de GestiÃ³n y Agendamiento de Citas</p>
+              <h2>Plan de Aseguramiento de Calidad (PAC)</h2>
+              <dl class="pac-metadata">
+                <div>
+                  <dt>Proyecto</dt>
+                  <dd>Sistema de GestiÃ³n y Agendamiento de Citas (ADSO)</dd>
+                </div>
+                <div>
+                  <dt>TecnologÃ­as</dt>
+                  <dd>PHP, MySQL, HTML5, CSS3 y JavaScript</dd>
+                </div>
+                <div>
+                  <dt>EstÃ¡ndar de referencia</dt>
+                  <dd>ISO/IEC/IEEE 12207:2023 y GuÃ­a MetodolÃ³gica CIES SENA</dd>
+                </div>
+              </dl>
+            </header>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>1. IntroducciÃ³n y contexto</h2>
+              <p>En el desarrollo de aplicaciones web, la calidad del software no es un atributo accidental, sino el
+                resultado directo de una planificaciÃ³n rigurosa, un diseÃ±o estructurado y una verificaciÃ³n sistemÃ¡tica.
+                El presente Plan de Aseguramiento de Calidad (PAC) establece los criterios, metodologÃ­as y actividades
+                orientadas a garantizar que el Sistema de GestiÃ³n y Agendamiento de Citas responda a los mÃ¡s altos
+                estÃ¡ndares de desempeÃ±o, seguridad e integridad de datos.</p>
+              <p>El sistema abarca la automatizaciÃ³n operativa de un establecimiento de servicios, permitiendo la
+                interacciÃ³n entre clientes, personal operativo (barberos/estilistas) y la administraciÃ³n central. La
+                soluciÃ³n estÃ¡ construida sobre una arquitectura backend en PHP conectada a una base de datos relacional
+                MySQL, complementada con interfaces web dinÃ¡micas.</p>
+            </section>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>2. Requisitos y alcance del PAC</h2>
+              <h3>2.1 Objetivos principales</h3>
+              <ul>
+                <li><strong>Prevenir defectos operativos:</strong> Identificar inconsistencias en la lÃ³gica de negocio y
+                  restricciones de base de datos antes de la puesta en producciÃ³n.</li>
+                <li><strong>Garantizar integridad relacional:</strong> Asegurar que las entidades <code>cliente</code>,
+                  <code>barbero</code>, <code>servicio</code>, <code>cita</code> y <code>cita_servicio</code> mantengan
+                  consistencia total sin registros huÃ©rfanos ni duplicidades.
+                </li>
+                <li><strong>Validar seguridad web:</strong> Verificar que la aplicaciÃ³n sea resistente a
+                  vulnerabilidades comunes segÃºn OWASP Top 10, como inyecciÃ³n SQL, XSS y control de acceso deficiente.
+                </li>
+                <li><strong>Asegurar mantenibilidad del cÃ³digo:</strong> Promover convenciones de programaciÃ³n limpias y
+                  bien documentadas en PHP y MySQL para facilitar futuras expansiones.</li>
+              </ul>
+              <h3>2.2 Alcance del sistema</h3>
+              <p>El PAC aplica a todos los mÃ³dulos funcionales del sistema, cubriendo desde la capa de persistencia
+                (modelo relacional de cinco entidades principales) hasta la capa de presentaciÃ³n (vistas
+                HTML/CSS/JavaScript) y el procesamiento backend en PHP.</p>
+            </section>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>3. Arquitectura de datos objeto de evaluaciÃ³n</h2>
+              <p>Para que las pruebas de aseguramiento de calidad sean efectivas, se evalÃºa directamente el modelo
+                entidad-relaciÃ³n implementado en MySQL. Las entidades clave bajo monitoreo de calidad son:</p>
+              <ul>
+                <li><strong>Cliente:</strong> Almacena los datos personales y credenciales de los usuarios que solicitan
+                  los servicios.</li>
+                <li><strong>Barbero:</strong> Contiene la informaciÃ³n del personal tÃ©cnico habilitado para prestar los
+                  servicios en el establecimiento.</li>
+                <li><strong>Servicio:</strong> CatÃ¡logo de prestaciones disponibles con especificaciÃ³n de precio,
+                  duraciÃ³n y descripciÃ³n.</li>
+                <li><strong>Cita:</strong> Entidad transaccional que registra la fecha, hora, estado y vinculaciÃ³n entre
+                  un cliente y un barbero.</li>
+                <li><strong>Cita_servicio:</strong> Tabla intermedia que permite la relaciÃ³n muchos a muchos entre citas
+                  y mÃºltiples servicios solicitados en una misma sesiÃ³n.</li>
+              </ul>
+            </section>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>4. Requisitos y estÃ¡ndares de calidad</h2>
+              <h3>4.1 Requisitos funcionales y no funcionales</h3>
+              <ul>
+                <li><strong>Funcionalidad:</strong> El sistema debe agendar citas calculando la disponibilidad horaria
+                  sin solapamientos entre barberos.</li>
+                <li><strong>Seguridad:</strong> AutenticaciÃ³n basada en sesiones PHP seguras, contraseÃ±as protegidas con
+                  <code>password_hash</code> y consultas preparadas (PDO o mysqli) contra inyecciones SQL.
+                </li>
+                <li><strong>Usabilidad:</strong> Interfaces intuitivas y adaptables (Responsive Design) con mensajes de
+                  validaciÃ³n claros para el usuario.</li>
+                <li><strong>Rendimiento:</strong> Tiempos de respuesta inferiores a 2 segundos en la consulta y registro
+                  de agendamiento.</li>
+              </ul>
+            </section>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>5. Matriz de pruebas y control de calidad (QC)</h2>
+              <p>La siguiente matriz define las pruebas sobre los componentes fundamentales del sistema de agendamiento.
+              </p>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Actividad / mÃ³dulo</th>
+                      <th>Procedimiento de prueba</th>
+                      <th>Resultado / criterio esperado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>PR-01</td>
+                      <td>Registro de entidades (cliente / barbero)</td>
+                      <td>Ingresar registros vÃ¡lidos desde el formulario web hacia MySQL.</td>
+                      <td>Persistencia correcta en las tablas <code>cliente</code> y <code>barbero</code>. GeneraciÃ³n de
+                        claves primarias autÃ³genas.</td>
+                    </tr>
+                    <tr>
+                      <td>PR-02</td>
+                      <td>ValidaciÃ³n de entradas (formularios)</td>
+                      <td>Intentar guardar campos obligatorios vacÃ­os, correos sintÃ¡cticamente invÃ¡lidos o valores
+                        negativos.</td>
+                      <td>El sistema deniega el envÃ­o en cliente (JS) y servidor (PHP), mostrando un mensaje de error
+                        descriptivo.</td>
+                    </tr>
+                    <tr>
+                      <td>PR-03</td>
+                      <td>Agendamiento transaccional (cita / cita_servicio)</td>
+                      <td>Crear una cita vinculando 1 cliente, 1 barbero y 2 o mÃ¡s servicios en
+                        <code>cita_servicio</code>.
+                      </td>
+                      <td>InserciÃ³n atÃ³mica (transacciÃ³n MySQL); se genera el encabezado de cita y los detalles de
+                        servicios asociados correctamente.</td>
+                    </tr>
+                    <tr>
+                      <td>PR-04</td>
+                      <td>Control de solapamiento (disponibilidad)</td>
+                      <td>Intentar agendar una cita para un barbero en una fecha/hora en la que ya tiene una cita
+                        confirmada.</td>
+                      <td>El backend detecta la colisiÃ³n de horario y rechaza la reserva, protegiendo la agenda del
+                        barbero.</td>
+                    </tr>
+                    <tr>
+                      <td>PR-05</td>
+                      <td>Control de accesos y roles (seguridad)</td>
+                      <td>Intentar acceder directamente a rutas de administraciÃ³n PHP sin sesiÃ³n iniciada.</td>
+                      <td>RedirecciÃ³n inmediata al login y destrucciÃ³n de sesiones no autorizadas (previene BOLA /
+                        Broken Access Control).</td>
+                    </tr>
+                    <tr>
+                      <td>PR-06</td>
+                      <td>Integridad referencial (eliminaciÃ³n / ediciÃ³n)</td>
+                      <td>Intentar eliminar un cliente o servicio que ya posee citas asociadas.</td>
+                      <td>La base de datos restringe la acciÃ³n mediante FK o aplica borrado lÃ³gico para evitar registros
+                        huÃ©rfanos.</td>
+                    </tr>
+                    <tr>
+                      <td>PR-07</td>
+                      <td>Prueba de aceptaciÃ³n (usuario final)</td>
+                      <td>Simular el flujo completo: registro, inicio de sesiÃ³n, selecciÃ³n de servicio/barbero y
+                        confirmaciÃ³n de cita.</td>
+                      <td>Flujo completado exitosamente sin errores de script PHP ni excepciones SQL visibles para el
+                        usuario.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>6. Roles y responsabilidades en el PAC</h2>
+              <ul>
+                <li><strong>LÃ­der de proyecto / analista:</strong> Responsable de verificar la alineaciÃ³n entre las
+                  historias de usuario, la arquitectura de datos y los criterios de aceptaciÃ³n del PAC.</li>
+                <li><strong>Desarrollador backend / frontend:</strong> Escribe cÃ³digo siguiendo estÃ¡ndares, ejecuta
+                  pruebas unitarias en PHP y soluciona inmediatamente los defectos reportados.</li>
+                <li><strong>Responsable de pruebas (QA):</strong> DiseÃ±a las herramientas de pruebas, ejecuta la matriz
+                  de pruebas, documenta hallazgos y emite el dictamen de calidad.</li>
+              </ul>
+            </section>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>7. GestiÃ³n de defectos y mejora continua</h2>
+              <p>Cuando se detecta un fallo durante las pruebas, se sigue este ciclo de vida:</p>
+              <ol>
+                <li><strong>DetecciÃ³n y registro:</strong> Documentar los pasos para reproducir el fallo, especificando
+                  el componente PHP o la consulta MySQL involucrada.</li>
+                <li><strong>PriorizaciÃ³n:</strong> Clasificar el defecto como crÃ­tico (bloquea la operaciÃ³n), alto
+                  (falla de seguridad/integridad), medio o bajo (estÃ©tico/usabilidad).</li>
+                <li><strong>CorrecciÃ³n:</strong> El desarrollador asignado aplica el parche en el cÃ³digo fuente o ajusta
+                  la estructura/script de la base de datos.</li>
+                <li><strong>Re-prueba (retesting):</strong> QA vuelve a ejecutar la prueba correspondiente y las pruebas
+                  de regresiÃ³n para confirmar la soluciÃ³n.</li>
+              </ol>
+            </section>
+
+            <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como pac-section. -->
+            <section class="pac-section">
+              <h2>8. Indicadores de calidad (KPIs)</h2>
+              <p>Para evaluar de forma cuantitativa la efectividad del proceso de calidad, se monitorean los siguientes
+                indicadores:</p>
+              <ul>
+                <li><strong>Porcentaje de pruebas exitosas:</strong> (Pruebas aprobadas / Total de pruebas ejecutadas) Ã—
+                  100 %. Meta: â‰¥ 95 % para liberaciÃ³n.</li>
+                <li><strong>Densidad de defectos crÃ­ticos:</strong> NÃºmero de errores graves pendientes por corregir.
+                  Meta: 0 antes de producciÃ³n.</li>
+                <li><strong>Tiempo promedio de cierre de defectos:</strong> Tiempo transcurrido desde el reporte de un
+                  fallo PHP/MySQL hasta su resoluciÃ³n y verificaciÃ³n.</li>
+              </ul>
+            </section>
+          </article>
+        </section>
+        <!-- Centraliza errores y sugerencias del proyecto desde la pestaÃ±a de Anexos. -->
+        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-quality. -->
+        <section class="module-panel" id="admin-quality" role="tabpanel" aria-labelledby="annex-tab-quality" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">BARBER x Â· Calidad del software</p>
+              <h1>Errores y sugerencias del proyecto</h1>
+              <p class="subtitle">Registra incidencias y revisa las sugerencias para darles seguimiento.</p>
+            </div>
+            <button class="secondary-button" id="refresh-quality" type="button">Actualizar registros</button>
+          </div>
+          <p class="api-error" id="quality-admin-error" role="alert" hidden></p>
+          <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como quality-stats. -->
+          <section class="quality-stats" aria-label="Indicadores de calidad">
+            <article class="stat-card">
+              <div>
+                <div class="stat-label">Errores abiertos</div>
+                <div class="stat-value" id="quality-open-errors">0</div>
+              </div>
+              <div class="stat-icon">!</div>
+            </article>
+            <article class="stat-card">
+              <div>
+                <div class="stat-label">Sugerencias pendientes</div>
+                <div class="stat-value" id="quality-pending-suggestions">0</div>
+              </div>
+              <div class="stat-icon">âœŽ</div>
+            </article>
+            <article class="stat-card">
+              <div>
+                <div class="stat-label">Registros resueltos</div>
+                <div class="stat-value" id="quality-resolved">0</div>
+              </div>
+              <div class="stat-icon">âœ“</div>
+            </article>
+          </section>
+          <!-- Permite al administrador registrar una incidencia o sugerencia manual. -->
+          <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como quality-admin-form. -->
+          <form id="quality-admin-form" class="quality-editor">
+            <div class="quality-form-intro"><span class="quality-form-icon" aria-hidden="true">âœ¦</span>
+              <div>
+                <p class="eyebrow">Registro administrativo</p>
+                <h2>Nuevo error o sugerencia</h2>
+                <p>Los registros quedan guardados en la base de datos para su seguimiento.</p>
+              </div>
+            </div>
+            <div class="quality-form-grid">
+              <div class="field"><label for="quality-type">Tipo</label><select id="quality-type" name="tipo">
+                  <option value="error">Error / incidencia</option>
+                  <option value="sugerencia">Sugerencia</option>
+                </select></div>
+              <div class="field"><label for="quality-severity">Severidad</label><select id="quality-severity"
+                  name="severidad">
+                  <option value="baja">Baja</option>
+                  <option value="media" selected>Media</option>
+                  <option value="alta">Alta</option>
+                  <option value="critica">CrÃ­tica</option>
+                </select></div>
+              <div class="field quality-field-wide"><label for="quality-title">TÃ­tulo</label><input id="quality-title"
+                  name="titulo" maxlength="120" placeholder="Resume el error o la sugerencia" required></div>
+              <div class="field quality-field-wide"><label for="quality-detail">Detalle</label><textarea
+                  id="quality-detail" name="detalle" maxlength="2000" rows="4"
+                  placeholder="Agrega el contexto necesario para dar seguimiento..." required></textarea><span
+                  class="field-hint">MÃ¡ximo 2.000 caracteres. No incluyas contraseÃ±as ni datos confidenciales.</span>
+              </div>
+            </div>
+            <div class="quality-form-actions"><span class="quality-form-note">Completa los campos para agregarlo al
+                registro.</span><button class="primary-button" id="quality-save" type="submit">Guardar registro</button>
+            </div>
+          </form>
+          <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como quality-records-section. -->
+          <section class="quality-records-section">
+            <div class="client-section-heading">
+              <div>
+                <p class="eyebrow">Seguimiento</p>
+                <h2>Errores y sugerencias registrados</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table quality-records-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Tipo / origen</th>
+                    <th>Severidad</th>
+                    <th>Detalle</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="quality-records-list"></tbody>
+              </table>
+              <div class="empty-state" id="quality-records-empty" hidden>No hay registros de calidad.</div>
+            </div>
+          </section>
+        </section>
+      </section>

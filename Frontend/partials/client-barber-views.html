@@ -1,0 +1,356 @@
+﻿  <div class="client-app" id="client-app" hidden>
+    <!-- El menÃº cambia entre catÃ¡logo, citas, ayuda y sugerencias del cliente. -->
+    <!-- Bloque header: contiene la secciÃ³n de interfaz identificada como client-header. -->
+    <header class="client-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">B</div>
+        <div class="brand-name">BARBER <span>x</span></div>
+      </div>
+      <!-- Bloque nav: contiene la secciÃ³n de interfaz identificada como client-nav. -->
+      <nav class="client-nav" aria-label="Mi espacio">
+        <button class="client-tab active" type="button" data-client-tab="services">Servicios</button>
+        <button class="client-tab" type="button" data-client-tab="appointments">Agendar / mis citas</button>
+        <button class="client-tab" type="button" data-client-tab="video">Video explicativo</button>
+        <button class="client-tab" type="button" data-client-tab="manual">Manual</button>
+        <button class="client-tab" type="button" data-client-tab="suggestions">Sugerencias</button>
+      </nav>
+      <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesiÃ³n</button>
+    </header>
+    <!-- Presenta la bienvenida personalizada y el contenido de cada pestaÃ±a del cliente. -->
+    <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como client-content. -->
+    <section class="client-content">
+      <p class="eyebrow">BARBER x Â· Tu espacio</p>
+      <h1 id="client-greeting">Â¡Hola!</h1>
+      <p class="subtitle">Nos alegra tenerte aquÃ­. Explora los servicios disponibles en nuestra barberÃ­a.</p>
+      <!-- Muestra el catÃ¡logo de servicios disponibles para los clientes. -->
+      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como client-services-panel. -->
+      <section class="client-panel" id="client-services-panel">
+        <div class="client-section-heading">
+          <div>
+            <p class="eyebrow">Lo que hacemos</p>
+            <h2>Nuestros servicios</h2>
+          </div>
+        </div>
+        <p class="api-error" id="services-error" role="alert" hidden></p>
+        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como services-list. -->
+        <section class="services-grid" id="services-list" aria-live="polite"></section>
+        <p class="empty-state services-empty" id="services-empty" hidden>Pronto agregaremos los servicios de la
+          barberÃ­a.</p>
+      </section>
+      <!-- Permite reservar, reprogramar y cancelar citas, ademÃ¡s de consultar el historial. -->
+      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como client-appointments-panel. -->
+      <section class="client-panel" id="client-appointments-panel" hidden>
+        <div class="client-section-heading">
+          <div>
+            <p class="eyebrow">Tu prÃ³xima visita</p>
+            <h2 id="booking-heading">Agenda una cita</h2>
+          </div>
+        </div>
+        <p class="api-error" id="booking-error" role="alert" hidden></p>
+        <!-- Recoge servicio, barbero, fecha y hora para crear o reprogramar una cita. -->
+        <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como booking-form. -->
+        <form id="booking-form" class="booking-form" novalidate>
+          <div class="booking-details">
+            <div class="field" id="booking-service-field"><label for="booking-service">Servicio</label><select
+                id="booking-service" name="id_servicio" required>
+                <option value="">Selecciona un servicio</option>
+              </select></div>
+            <div class="field"><label for="booking-barber">Barbero</label><select id="booking-barber" name="id_barbero"
+                required>
+                <option value="">Selecciona un barbero</option>
+              </select><span class="field-hint">Cada barbero tiene su propia agenda. Una cita no bloquea el horario de
+                los demÃ¡s.</span></div>
+          </div>
+          <input id="booking-date" name="fecha" type="hidden">
+          <input id="booking-time" name="hora" type="hidden">
+          <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como booking-calendar. -->
+          <section class="booking-calendar" aria-labelledby="booking-month">
+            <div class="booking-calendar-top">
+              <div>
+                <p class="booking-step-label">01 <span>Â· Selecciona una fecha</span></p>
+                <div class="booking-calendar-heading">
+                  <h3 id="booking-month"></h3>
+                  <div class="booking-calendar-controls">
+                    <button class="calendar-nav" id="booking-prev-month" type="button"
+                      aria-label="Mes anterior">â€¹</button>
+                    <button class="calendar-nav calendar-next" id="booking-next-month" type="button"
+                      aria-label="Mes siguiente">â€º</button>
+                  </div>
+                </div>
+              </div>
+              <p class="booking-calendar-hint">Elige el dÃ­a de tu prÃ³xima visita</p>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Lun</span><span>Mar</span><span>MiÃ©</span><span>Jue</span><span>Vie</span><span>SÃ¡b</span><span>Dom</span>
+            </div>
+            <div class="calendar-days" id="booking-calendar-days" role="group" aria-label="Selecciona una fecha"></div>
+          </section>
+          <!-- Presenta las horas libres segÃºn el barbero y la fecha elegidos. -->
+          <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como booking-availability. -->
+          <section class="booking-availability" aria-labelledby="booking-slots-heading">
+            <h3 id="booking-slots-heading">Horarios disponibles</h3>
+            <p class="booking-availability-context" id="booking-availability-context">Selecciona un barbero para
+              consultar su agenda.</p>
+            <div class="slot-periods" role="group" aria-label="Franja del dÃ­a">
+              <button class="slot-period active" type="button" data-slot-period="morning" aria-pressed="true">â˜€
+                MaÃ±ana</button>
+              <button class="slot-period" type="button" data-slot-period="afternoon" aria-pressed="false">â˜¼
+                Tarde</button>
+              <button class="slot-period" type="button" data-slot-period="night" aria-pressed="false">â—· Noche</button>
+            </div>
+            <h4>Hora disponible <span>(45 minutos por cita)</span></h4>
+            <div class="booking-times" id="booking-times" aria-live="polite">
+              <p class="booking-empty">Selecciona un barbero y una fecha.</p>
+            </div>
+          </section>
+          <div class="field" id="booking-notes-field"><label for="booking-notes">Notas para la barberÃ­a
+              (opcional)</label><textarea id="booking-notes" name="notas" maxlength="500" rows="3"
+              placeholder="CuÃ©ntanos algÃºn detalle que debamos tener en cuenta"></textarea></div>
+          <div class="booking-form-actions">
+            <button class="primary-button" id="booking-submit" type="submit">Agendar cita</button>
+            <button class="secondary-button" id="booking-cancel-reschedule" type="button" hidden>Salir de
+              reprogramaciÃ³n</button>
+          </div>
+        </form>
+        <div class="client-section-heading">
+          <div>
+            <p class="eyebrow">Historial</p>
+            <h2>Mis citas</h2>
+          </div>
+        </div>
+        <p class="api-error" id="client-appointments-error" role="alert" hidden></p>
+        <div class="table-wrap">
+          <table class="data-table client-appointments-table">
+            <thead>
+              <tr>
+                <th>N.Âº</th>
+                <th>Servicio</th>
+                <th>Barbero</th>
+                <th>Fecha y hora</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="client-appointments-list"></tbody>
+          </table>
+          <div class="empty-state" id="client-appointments-empty" hidden>AÃºn no tienes citas agendadas.</div>
+        </div>
+      </section>
+      <!-- Permite al cliente reproducir el video de orientaciÃ³n del negocio. -->
+      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como client-video-panel. -->
+      <section class="client-panel" id="client-video-panel" hidden>
+        <div class="client-section-heading">
+          <div>
+            <p class="eyebrow">Conoce BARBER x</p>
+            <h2>Video explicativo</h2>
+          </div>
+        </div>
+        <p class="api-error" id="video-client-error" role="alert" hidden></p>
+        <article class="video-viewer">
+          <div class="video-heading">
+            <h2 id="client-video-title">Video explicativo</h2>
+            <p id="client-video-description"></p>
+          </div>
+          <video id="client-video-player" controls preload="metadata" hidden></video>
+          <p class="empty-state" id="client-video-empty" hidden>El video explicativo aÃºn no estÃ¡ disponible.</p>
+        </article>
+      </section>
+      <!-- Muestra las instrucciones de uso publicadas en el manual. -->
+      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como client-manual-panel. -->
+      <section class="client-panel" id="client-manual-panel" hidden>
+        <div class="client-section-heading">
+          <div>
+            <p class="eyebrow">Ayuda</p>
+            <h2 id="client-manual-title">Manual de usuario</h2>
+          </div>
+        </div>
+        <p class="api-error" id="manual-client-error" role="alert" hidden></p>
+        <article class="manual-content" id="client-manual-content"></article>
+      </section>
+      <!-- Recoge y envÃ­a errores o sugerencias del cliente para que administraciÃ³n les dÃ© seguimiento. -->
+      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como client-suggestions-panel. -->
+      <section class="client-panel" id="client-suggestions-panel" hidden>
+        <div class="client-section-heading">
+          <div>
+            <p class="eyebrow">Tu opiniÃ³n cuenta</p>
+            <h2>AyÃºdanos a mejorar</h2>
+          </div>
+        </div>
+        <p class="subtitle">Reporta un problema o comparte una idea. El equipo de BARBER X recibirÃ¡ tu mensaje para
+          revisarlo.</p>
+        <p class="api-error" id="suggestion-error" role="alert" hidden></p>
+        <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como suggestion-form. -->
+        <form id="suggestion-form" class="suggestion-form">
+          <div class="quality-form-intro"><span class="quality-form-icon" aria-hidden="true">âœ¦</span>
+            <div>
+              <h3>CuÃ©ntanos quÃ© pasÃ³</h3>
+              <p>Tu reporte se guarda de forma segura para que podamos darle seguimiento.</p>
+            </div>
+          </div>
+          <div class="quality-form-grid">
+            <div class="field"><label for="suggestion-type">Â¿QuÃ© deseas compartir?</label><select id="suggestion-type"
+                name="tipo">
+                <option value="sugerencia">Tengo una sugerencia</option>
+                <option value="error">Quiero reportar un error</option>
+              </select></div>
+            <div class="field"><label for="suggestion-title">Asunto</label><input id="suggestion-title" name="titulo"
+                maxlength="120" placeholder="Resume tu mensaje" required></div>
+            <div class="field quality-field-wide"><label for="suggestion-detail">Detalles</label><textarea
+                id="suggestion-detail" name="detalle" maxlength="2000" rows="5"
+                placeholder="Describe tu sugerencia o los pasos para reproducir el error..." required></textarea><span
+                class="field-hint">No incluyas contraseÃ±as ni informaciÃ³n confidencial.</span></div>
+          </div>
+          <div class="quality-form-actions"><span class="quality-form-note">El equipo revisarÃ¡ tu mensaje lo antes
+              posible.</span><button class="primary-button" id="suggestion-submit" type="submit"><span
+                aria-hidden="true">âž¤</span> Enviar reporte</button></div>
+        </form>
+      </section>
+    </section>
+    <!-- Muestra los datos de contacto y enlaces a los canales sociales del negocio. -->
+    <!-- Bloque footer: contiene la secciÃ³n de interfaz identificada como client-footer. -->
+    <footer class="client-footer">
+      <div class="client-footer-inner">
+        <div class="client-footer-brand">
+          <div class="brand-mark" aria-hidden="true">B</div>
+          <div>
+            <p class="eyebrow">BARBER x</p>
+            <h2>Estamos para atenderte</h2>
+            <p>ComunÃ­cate con nosotros o visÃ­tanos.</p>
+          </div>
+        </div>
+        <!-- Bloque nav: contiene la secciÃ³n de interfaz identificada como client-contact-links. -->
+        <nav class="client-contact-links" aria-label="Contacto y redes sociales">
+          <a class="client-contact-link" href="https://wa.me/573103406006" target="_blank" rel="noopener noreferrer"
+            aria-label="Contactar por WhatsApp al +57 310 340 6006">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4Zm-8.5-6a6.1 6.1 0 0 0-5.2 9.3l.3.5-.7 2.5 2.6-.7.5.3a6.1 6.1 0 1 0 2.5-11.9Zm3.4 8.7c-.2-.1-1.1-.6-1.3-.6-.2-.1-.3-.1-.5.1l-.6.7c-.1.2-.3.2-.5.1-.2-.1-.8-.3-1.6-1-.6-.5-1-1.1-1.1-1.3-.1-.2 0-.3.1-.4l.4-.5.2-.4c.1-.1 0-.3 0-.4L8 9.2c-.2-.4-.4-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.8s.8 2 .9 2.1c.1.1 1.6 2.5 4 3.4 1.9.8 2.3.6 2.7.6.4 0 1.1-.5 1.3-.9.2-.4.2-.8.1-.9 0-.1-.2-.2-.4-.3Z" />
+            </svg>
+            <span>+57 310 340 6006</span>
+          </a>
+          <a class="client-contact-link" href="https://www.facebook.com/invennta" target="_blank"
+            rel="noopener noreferrer" aria-label="Visitar Facebook de BARBER x">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+          <a class="client-contact-link" href="https://www.instagram.com/invennta/" target="_blank"
+            rel="noopener noreferrer" aria-label="Visitar Instagram de BARBER x">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle class="icon-fill" cx="17.6" cy="6.7" r="1" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a class="client-contact-link" href="https://www.google.com/maps/search/?api=1&query=XXX" target="_blank"
+            rel="noopener noreferrer" aria-label="Ver ubicaciÃ³n de BARBER x en Google Maps: XXX">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" />
+              <circle cx="12" cy="10" r="2.3" />
+            </svg>
+            <span>UbicaciÃ³n: XXX</span>
+          </a>
+        </nav>
+        <p class="client-footer-copy">Â© BARBER x Â· Gracias por preferirnos</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Muestra al barbero sus indicadores y agenda del dÃ­a o de la semana. -->
+  <div class="barber-app" id="barber-app" hidden>
+    <!-- Bloque header: contiene la secciÃ³n de interfaz identificada como client-header. -->
+    <header class="client-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">B</div>
+        <div class="brand-name">BARBER <span>x</span></div>
+      </div>
+      <div class="profile-copy"><strong id="barber-name"></strong><span>Espacio del barbero</span></div>
+      <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesiÃ³n</button>
+    </header>
+    <!-- Agrupa los indicadores y la agenda de trabajo del barbero. -->
+    <!-- Bloque main: contiene la secciÃ³n de interfaz identificada como barber-content. -->
+    <main class="barber-content">
+      <!-- Resume la jornada del barbero y permite actualizar sus estadÃ­sticas. -->
+      <div class="dashboard-welcome">
+        <div>
+          <p class="eyebrow">BARBER x Â· Tu espacio</p>
+          <h1 id="barber-greeting">Bienvenido</h1>
+          <p class="subtitle">Consulta tus estadÃ­sticas y los servicios agendados para cada dÃ­a.</p>
+        </div>
+        <div class="dashboard-welcome-actions">
+          <span class="dashboard-date" id="barber-dashboard-date"></span>
+          <button class="secondary-button" id="refresh-barber-dashboard" type="button">â†» Actualizar</button>
+        </div>
+      </div>
+      <p class="api-error" id="barber-dashboard-error" role="alert" hidden></p>
+      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como stats. -->
+      <section class="stats barber-stats" aria-label="EstadÃ­sticas de tus citas">
+        <article class="stat-card dashboard-stat">
+          <div>
+            <div class="stat-label">Citas registradas</div>
+            <div class="stat-value" id="barber-total">0</div><span class="dashboard-stat-note">HistÃ³rico total</span>
+          </div>
+          <div class="stat-icon">â—·</div>
+        </article>
+        <article class="stat-card dashboard-stat">
+          <div>
+            <div class="stat-label">PrÃ³ximas citas</div>
+            <div class="stat-value" id="barber-upcoming">0</div><span class="dashboard-stat-note">Reservas
+              pendientes</span>
+          </div>
+          <div class="stat-icon">âŒš</div>
+        </article>
+        <article class="stat-card dashboard-stat">
+          <div>
+            <div class="stat-label">Citas completadas</div>
+            <div class="stat-value" id="barber-completed">0</div><span class="dashboard-stat-note">Servicios
+              realizados</span>
+          </div>
+          <div class="stat-icon">âœ“</div>
+        </article>
+        <article class="stat-card dashboard-stat">
+          <div>
+            <div class="stat-label">Ingresos realizados</div>
+            <div class="stat-value" id="barber-revenue">$0</div><span class="dashboard-stat-note">Citas
+              completadas</span>
+          </div>
+          <div class="stat-icon">$</div>
+        </article>
+      </section>
+      <!-- Lista las citas asignadas al barbero para el periodo seleccionado. -->
+      <article class="dashboard-card barber-schedule">
+        <div class="dashboard-card-heading">
+          <div>
+            <p class="eyebrow">Agenda</p>
+            <h2>Servicios agendados</h2>
+            <p id="barber-schedule-caption">Tus citas para hoy</p>
+          </div>
+          <div class="client-chart-controls" role="group" aria-label="Periodo de agenda del barbero">
+            <button class="client-chart-period active" type="button" data-barber-period="today"
+              aria-pressed="true">Hoy</button>
+            <button class="client-chart-period" type="button" data-barber-period="week" aria-pressed="false">Esta
+              semana</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table barber-schedule-table">
+            <thead>
+              <tr>
+                <th>Fecha y hora</th>
+                <th>Servicio</th>
+                <th>Cliente</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="barber-schedule-list"></tbody>
+          </table>
+          <div class="empty-state" id="barber-schedule-empty" hidden>No tienes servicios agendados para este periodo.
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
