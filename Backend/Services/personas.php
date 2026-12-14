@@ -1,4 +1,5 @@
 <?php
+// Conecta solicitudes HTTP de personas con el servicio. POO: compone objetos (linea 15); la abstraccion por interfaz esta en PersonaService.php (linea 19).
 
 declare(strict_types=1);
 

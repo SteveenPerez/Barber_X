@@ -1,4 +1,5 @@
 <?php
+// Guarda y consulta clientes y barberos. POO: abstraccion y polimorfismo en la interfaz (linea 12); encapsulamiento en la conexion privada (linea 27).
 
 declare(strict_types=1);
 

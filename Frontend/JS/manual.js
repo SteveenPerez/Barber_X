@@ -1,4 +1,4 @@
-// Rol: carga de manuales y recursos de consulta del panel de anexos.
+// Rol: carga de manuales y recursos de consulta del panel de anexos. POO: no aplica; usa funciones, como loadAnnexSql (línea 7).
 // Relación: obtiene el esquema SQL y la documentación/manual desde archivos y el controlador manual; solicita registros de calidad al módulo correspondiente.
 // Carga una sola vez el esquema SQL y lo presenta como texto en Anexos.
 // Entradas: Ninguna; usa annexSqlLoaded y el panel asociado.

@@ -1,4 +1,5 @@
 <?php
+// Gestiona reportes de calidad. POO: encapsulamiento del repositorio privado (linea 17) y abstraccion por interfaz (constructor linea 20).
 
 declare(strict_types=1);
 

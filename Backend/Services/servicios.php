@@ -1,4 +1,5 @@
 <?php
+// Conecta solicitudes HTTP de servicios con el servicio. POO: compone objetos (linea 16); la abstraccion por interfaz esta en ServicioService.php (linea 19).
 
 declare(strict_types=1);
 

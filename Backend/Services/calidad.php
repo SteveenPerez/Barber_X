@@ -1,4 +1,5 @@
 <?php
+// Conecta solicitudes de calidad con el servicio. POO: compone objetos (linea 15); la abstraccion por interfaz esta en CalidadService.php (linea 20).
 
 declare(strict_types=1);
 

@@ -1,4 +1,5 @@
 <?php
+// Conecta solicitudes HTTP de citas con el servicio. POO: compone objetos (linea 15); la abstraccion por interfaz esta en CitaService.php (linea 19).
 
 declare(strict_types=1);
 

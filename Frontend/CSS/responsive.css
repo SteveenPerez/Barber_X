@@ -1,4 +1,4 @@
-/* Sobrescrituras adaptables de las tres hojas previas: reorganizan panel, módulos cliente y administración.
+/* Sobrescrituras adaptables para panel y modulos. POO: no aplica; .app-shell (linea 5) es un selector CSS.
    Se carga al final para que sus puntos de quiebre prevalezcan sin duplicar la estructura base. */
 /* Ajusta el panel y sus columnas para tabletas y ventanas medianas. */
 @media (max-width: 850px) {

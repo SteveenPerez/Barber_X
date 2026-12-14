@@ -1,4 +1,4 @@
-// Rol: carga y configuración del reproductor de video explicativo.
+// Rol: carga y configuración del reproductor de video explicativo. POO: no aplica; usa la función loadVideo (línea 7).
 // Relación: obtiene los metadatos del controlador de video y actualiza la vista de cliente o administrador.
 // Carga metadatos del video y configura reproductor y campos según el rol.
 // Entradas: admin: determina la vista administrativa o la del cliente.

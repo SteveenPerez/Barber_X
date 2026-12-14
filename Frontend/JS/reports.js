@@ -1,4 +1,4 @@
-// Rol: visualización de informes, historial, tendencias y estadísticas de clientes y servicios.
+// Rol: visualización de informes, historial, tendencias y estadísticas de clientes y servicios. POO: no aplica; usa funciones, como renderReportHistory (línea 7).
 // Relación: consume el controlador de reportes y alimenta los gráficos de los paneles administrativo y de clientes.
 // Dibuja el historial de informes y sus enlaces de descarga.
 // Entradas: reports: registros devueltos por el controlador.

@@ -3,7 +3,7 @@
 // Activa la pestaña del cliente y carga los datos de esa sección.
 // Entradas: tab: clave de la pestaña elegida.
 // Salida: Ninguno; actualiza paneles y controles del DOM.
-// Uso: Al navegar entre servicios, citas, video, manual o sugerencias.
+// Uso: Al navegar entre servicios, citas, video, manual o sugerencias. POO: no aplica; usa funciones, como setClientTab (línea 7).
 function setClientTab(tab) {
   document.querySelectorAll(".client-tab").forEach(button => {
     const selected = button.dataset.clientTab === tab;

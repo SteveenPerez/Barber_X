@@ -1,4 +1,5 @@
 <?php
+// Conecta las solicitudes HTTP de barberos con el servicio. POO: compone objetos (linea 12); la abstraccion por interfaz esta en BarberoService.php (linea 17).
 
 declare(strict_types=1);
 

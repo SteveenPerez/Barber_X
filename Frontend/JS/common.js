@@ -1,5 +1,5 @@
 // Rol: estado compartido, utilidades HTTP y conexión de eventos de toda la aplicación.
-// Relación: conecta los módulos de interfaz con los controladores y gestiona autenticación, formularios y acciones de cada rol.
+// Relación: conecta los módulos de interfaz con los controladores y gestiona autenticación, formularios y acciones de cada rol. POO: no aplica; usa estado y funciones, como signedInUser (línea 12).
 const list = document.querySelector("#person-list");
 const form = document.querySelector("#user-form");
 const backdrop = document.querySelector("#modal-backdrop");
@@ -1013,7 +1013,9 @@ async function requestSession(data) {
     headers: { Accept: "application/json", ...(csrfToken ? { "X-CSRF-Token": csrfToken } : {}), ...(data ? { "Content-Type": "application/json" } : {}) },
     ...(data ? { body: JSON.stringify(data) } : {})
   });
-  return readJsonResponse(response);
+  const result = await readJsonResponse(response);
+  setCsrfToken(result.csrf_token);
+  return result;
 }
 
 // Codifica caracteres HTML especiales para evitar interpretar datos como marcado.

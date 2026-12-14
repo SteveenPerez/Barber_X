@@ -1,4 +1,5 @@
 -- Crea y selecciona la base donde se almacenan usuarios, citas y catálogos.
+-- POO: no aplica; este archivo define tablas y datos SQL, no clases.
 CREATE DATABASE IF NOT EXISTS barber_x
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;

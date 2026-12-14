@@ -1,4 +1,5 @@
 <?php
+// Conecta solicitudes HTTP del manual con el servicio. POO: compone objetos (linea 15); la abstraccion por interfaz esta en ManualService.php (linea 17).
 
 declare(strict_types=1);
 

@@ -1,3 +1,4 @@
+# Excluye archivos locales, secretos y configuraciones. POO: no aplica; es configuracion de Git.
 # Entorno local y secretos
 .env
 .env.local

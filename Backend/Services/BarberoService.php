@@ -1,4 +1,5 @@
 <?php
+// Consulta barberos activos y responde solicitudes. POO: encapsulamiento del repositorio privado (linea 14) y abstraccion por interfaz (constructor linea 17).
 
 declare(strict_types=1);
 

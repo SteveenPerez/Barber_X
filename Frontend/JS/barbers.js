@@ -1,4 +1,4 @@
-// Rol: selector de barberos y resumen de agenda del barbero autenticado.
+// Rol: selector de barberos y resumen de agenda del barbero autenticado. POO: no aplica; usa funciones, como loadBarbers (línea 7).
 // Relación: consulta los controladores de barberos y citas y comparte utilidades y estado con el módulo común.
 // Carga las opciones de barberos en el formulario de citas y conserva la selección válida.
 // Entradas: Ninguna; consulta el controlador de barberos.

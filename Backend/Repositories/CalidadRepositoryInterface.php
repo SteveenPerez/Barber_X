@@ -1,4 +1,5 @@
 <?php
+// Define las operaciones de reportes de calidad. POO: abstraccion mediante el contrato (interfaz linea 9, metodo linea 14).
 
 declare(strict_types=1);
 

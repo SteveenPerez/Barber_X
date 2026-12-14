@@ -1,4 +1,5 @@
 <?php
+// Entrega el manual y documentos del proyecto. POO: no aplica directamente; gestiona recursos con condiciones (linea 9).
 // Capa: controlador PHP que recibe solicitudes HTTP y delega al servicio.
 // Importa dependencias necesarias para que esta capa trabaje con servicios, controladores o MySQL.
 require_once __DIR__ . "/ApiResponse.php";

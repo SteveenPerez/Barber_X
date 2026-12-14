@@ -1,4 +1,5 @@
 <?php
+// Gestiona la consulta y edicion del manual. POO: encapsulamiento del repositorio privado (linea 14) y abstraccion por interfaz (constructor linea 17).
 
 declare(strict_types=1);
 

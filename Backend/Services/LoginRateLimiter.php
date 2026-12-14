@@ -1,4 +1,5 @@
 <?php
+// Limita intentos de inicio de sesion. POO: encapsulamiento del metodo auxiliar privado rutaArchivo (linea 15).
 
 declare(strict_types=1);
 

@@ -1,4 +1,5 @@
 <?php
+// Prepara y exporta reportes. POO: delega la autorizacion a ReporteService (linea 13); las demas funciones no son objetos.
 // Capa: servicio PHP con reglas de negocio y acceso a datos.
 // Orquesta la generación de reportes y exportaciones de BARBER X.
 function handleReportesService(): void

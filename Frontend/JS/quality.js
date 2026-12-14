@@ -1,4 +1,4 @@
-// Rol: presentación de incidencias y sugerencias del registro de calidad.
+// Rol: presentación de incidencias y sugerencias del registro de calidad. POO: no aplica; usa funciones, como renderQualityRecords (línea 7).
 // Relación: consulta el controlador de calidad y usa utilidades compartidas para escapar datos y gestionar peticiones.
 // Dibuja los registros de calidad con etiquetas, detalle y selector de estado.
 // Entradas: records: lista recibida del backend.

@@ -1,4 +1,4 @@
-# Script unificado de verificación para Barber_X
+# Script unificado de verificación para Barber_X. POO: no aplica; ejecuta validaciones y pruebas.
 # Ejecuta chequeo de sintaxis PHP (php -l) y todas las pruebas en tests/
 
 $ErrorActionPreference = 'Stop'

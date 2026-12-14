@@ -1,3 +1,4 @@
+<!-- Guia para instalar, configurar y usar Barber X. POO: no aplica; este archivo es documentacion. -->
 # Barber X
 
 **Barber X** es un sistema web para gestionar una barbería: administración de clientes y barberos, catálogo de servicios, agenda de citas, reportes y atención de errores o sugerencias.

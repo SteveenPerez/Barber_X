@@ -1,4 +1,5 @@
 <?php
+// Gestiona el video tutorial y su archivo. POO: encapsulamiento en propiedades privadas (lineas 17-18) y abstraccion por interfaz (constructor linea 21).
 
 declare(strict_types=1);
 

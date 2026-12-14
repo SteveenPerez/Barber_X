@@ -1,4 +1,5 @@
 <?php
+// Lee la configuracion local del archivo .env. POO: encapsulamiento en la clase (linea 9) y el estado privado (linea 11).
 
 declare(strict_types=1);
 

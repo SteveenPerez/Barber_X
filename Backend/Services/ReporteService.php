@@ -1,4 +1,5 @@
 <?php
+// Comprueba permisos para reportes. POO: clase y metodo publico (lineas 12 y 17); no se aprecia un pilar clasico especifico.
 
 declare(strict_types=1);
 

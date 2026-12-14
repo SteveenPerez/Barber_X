@@ -1,4 +1,5 @@
 <?php
+// Limpia y registra errores. POO: clase utilitaria y metodos estaticos (lineas 11, 14 y 28); no muestra un pilar clasico claro.
 
 declare(strict_types=1);
 

@@ -1,4 +1,4 @@
-// Rol: presentación y edición de clientes y barberos en la administración.
+// Rol: presentación y edición de clientes y barberos en la administración. POO: no aplica; usa funciones, como renderHeaders (línea 7).
 // Relación: usa el controlador de personas y comparte la configuración, estado, formularios y funciones HTTP del módulo común.
 // Genera las columnas adecuadas para la lista de clientes o barberos.
 // Entradas: Ninguna; consulta currentType.

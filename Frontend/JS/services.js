@@ -1,4 +1,4 @@
-// Rol: catálogo público de servicios, ilustraciones y gestión administrativa del catálogo.
+// Rol: catálogo público de servicios, ilustraciones y gestión administrativa del catálogo. POO: no aplica; usa funciones, como loadAdminServices (línea 7).
 // Relación: consulta los controladores de servicios y reportes y comparte estado y utilidades del módulo común.
 // Carga los servicios administrativos y sus estadísticas de popularidad.
 // Entradas: Ninguna; consulta servicios.php y despues reportes.php.

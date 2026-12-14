@@ -1,4 +1,5 @@
 <?php
+// Conecta solicitudes HTTP del video con el servicio. POO: compone objetos (linea 12); la abstraccion por interfaz esta en VideoService.php (linea 21).
 
 declare(strict_types=1);
 

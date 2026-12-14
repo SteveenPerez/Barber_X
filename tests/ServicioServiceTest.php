@@ -1,4 +1,5 @@
 <?php
+// Prueba la validacion y acciones del catalogo. POO: abstraccion/polimorfismo al implementar la interfaz (linea 11) y encapsulamiento con $nextId privado (linea 34).
 
 declare(strict_types=1);
 

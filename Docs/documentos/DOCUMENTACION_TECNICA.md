@@ -1,3 +1,4 @@
+<!-- Explica la arquitectura y el mantenimiento de Barber X. POO: no aplica; este archivo es documentacion. -->
 # Documentación técnica de BARBER X
 
 ## 1. Propósito y alcance

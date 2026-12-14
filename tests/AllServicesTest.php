@@ -1,4 +1,5 @@
 <?php
+// Comprueba los servicios principales. POO: abstraccion y polimorfismo con repositorios de prueba que implementan interfaces (lineas 56, 70, 87 y 106).
 
 declare(strict_types=1);
 

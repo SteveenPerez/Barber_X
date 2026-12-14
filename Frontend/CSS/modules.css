@@ -1,4 +1,4 @@
-/* Módulos especializados de BARBER X: reservas, recursos audiovisuales, anexos y manuales.
+/* Módulos especializados de BARBER X: reservas, recursos audiovisuales, anexos y manuales. POO: no aplica; .video-editor (linea 5) es un selector CSS.
    Se carga tras styles.css y components.css; amplía sus clases compartidas y variables
    sin sustituir el diseño base. */
 /* Editor, visor y paneles de anexos/documentos del administrador. */

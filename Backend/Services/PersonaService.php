@@ -1,4 +1,5 @@
 <?php
+// Gestiona los datos de clientes y barberos. POO: encapsulamiento del repositorio privado (linea 16) y abstraccion por interfaz (constructor linea 19).
 
 declare(strict_types=1);
 

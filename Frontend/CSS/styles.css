@@ -1,4 +1,4 @@
-/* Hoja base: fija el tema y la estructura común del panel BARBER X.
+/* Hoja base: fija el tema y la estructura comun del panel. POO: no aplica; :root (linea 5) configura estilos CSS.
    Se carga primero; components.css y modules.css reutilizan sus variables y estilos compartidos,
    y responsive.css aplica al final los ajustes de pantalla. */
 /* Define colores, tipografía y reglas globales compartidas por todas las vistas. */

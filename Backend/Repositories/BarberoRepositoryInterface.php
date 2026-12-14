@@ -1,4 +1,5 @@
 <?php
+// Define las operaciones del repositorio de barberos. POO: abstraccion mediante el contrato (interfaz linea 9, metodo linea 14).
 
 declare(strict_types=1);
 

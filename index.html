@@ -1,17 +1,31 @@
 <!DOCTYPE html>
+<!-- Pagina principal: carga los estilos, las vistas y los modulos JavaScript de Barber X. -->
 <html lang="es">
 
 <head>
-  <!-- Capa de presentaciÃ³n: esta pÃ¡gina conecta las vistas con CSS y los mÃ³dulos JS clÃ¡sicos. -->
-  <!-- Configura los metadatos de la pÃ¡gina, su tÃ­tulo y los recursos visuales externos. -->
+  <!-- Pagina principal y carga de modulos. POO: no aplica en este script; limpia parametros de URL (linea 12). -->
+  <!-- Configura los metadatos de la página, su título y los recursos visuales externos. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#11110f">
+  <script>
+    const currentUrl = new URL(window.location.href);
+    let removedCredentials = false;
+    for (const key of [...currentUrl.searchParams.keys()]) {
+      if (["identificador", "contrasena", "password"].includes(key.toLowerCase())) {
+        currentUrl.searchParams.delete(key);
+        removedCredentials = true;
+      }
+    }
+    if (removedCredentials) {
+      history.replaceState(null, "", currentUrl.pathname + currentUrl.search + currentUrl.hash);
+    }
+  </script>
   <base href="frontend/">
 
   <title>BARBER X</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=barber-x-1">
-  <!-- Carga los estilos base, componentes, mÃ³dulos y ajustes responsivos en ese orden. -->
+  <!-- Carga los estilos base, componentes, módulos y ajustes responsivos en ese orden. -->
   <link rel="stylesheet" href="css/styles.css?v=barber-docs-1">
   <link rel="stylesheet" href="css/components.css?v=1">
   <link rel="stylesheet" href="css/modules.css?v=1">
@@ -19,98 +33,98 @@
 </head>
 
 <body>
-  <!-- Presenta los formularios para iniciar sesiÃ³n o crear una cuenta de cliente. -->
+  <!-- Presenta los formularios para iniciar sesión o crear una cuenta de cliente. -->
   <script>function loadHtmlPartial(u) { var x = new XMLHttpRequest(); x.open("GET", u, false); x.send(null); return x.status === 200 || x.status === 0 ? x.responseText : ""; }</script>
   <div class="login-screen" id="login-screen">
-    <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como login-card. -->
+    <!-- Bloque section: contiene la sección de interfaz identificada como login-card. -->
     <section class="login-card">
       <div class="login-brand">
         <div class="brand-mark" aria-hidden="true">B</div>
         <div class="brand-name">BARBER X <span>X</span></div>
       </div>
       <p class="eyebrow">Bienvenido a BARBER x</p>
-      <h1 id="auth-title">Inicia sesiÃ³n</h1>
+      <h1 id="auth-title">Inicia sesión</h1>
       <p class="subtitle" id="auth-subtitle">Ingresa para continuar a tu espacio.</p>
-      <!-- El formulario de acceso envÃ­a el identificador y la contraseÃ±a al mÃ³dulo de sesiÃ³n. -->
-      <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como login-form. -->
-      <form id="login-form">
-        <div class="field"><label for="login-identifier">Usuario o correo electrÃ³nico</label><input
+      <!-- El formulario de acceso envía el identificador y la contraseña al módulo de sesión. -->
+      <!-- Bloque form: contiene la sección de interfaz identificada como login-form. -->
+      <form id="login-form" method="post">
+        <div class="field"><label for="login-identifier">Usuario o correo electrónico</label><input
             id="login-identifier" name="identificador" type="text" autocomplete="username" required></div>
-        <div class="field"><label for="login-password">ContraseÃ±a</label><input id="login-password" name="contrasena"
+        <div class="field"><label for="login-password">Contraseña</label><input id="login-password" name="contrasena"
             type="password" autocomplete="current-password" required></div>
         <p class="form-error" id="login-error" role="alert"></p>
-        <button class="primary-button auth-submit" type="submit">Iniciar sesiÃ³n</button>
+        <button class="primary-button auth-submit" type="submit">Iniciar sesión</button>
       </form>
-      <!-- El registro recoge los datos bÃ¡sicos y la contraseÃ±a de una cuenta de cliente. -->
-      <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como register-form. -->
+      <!-- El registro recoge los datos básicos y la contraseña de una cuenta de cliente. -->
+      <!-- Bloque form: contiene la sección de interfaz identificada como register-form. -->
       <form id="register-form" hidden>
         <div class="form-grid">
           <div class="field"><label for="register-name">Nombre</label><input id="register-name" name="nombre"
               type="text" maxlength="50" autocomplete="given-name" required></div>
           <div class="field"><label for="register-lastname">Apellido</label><input id="register-lastname"
               name="apellido" type="text" maxlength="50" autocomplete="family-name" required></div>
-          <div class="field full"><label for="register-email">Correo electrÃ³nico</label><input id="register-email"
+          <div class="field full"><label for="register-email">Correo electrónico</label><input id="register-email"
               name="email" type="email" maxlength="100" autocomplete="email" required></div>
-          <div class="field full"><label for="register-phone">TelÃ©fono</label><input id="register-phone"
+          <div class="field full"><label for="register-phone">Teléfono</label><input id="register-phone"
               name="telefono" type="tel" maxlength="20" autocomplete="tel" pattern="[0-9]+" inputmode="numeric"
               required></div>
-          <div class="field full"><label for="register-password">ContraseÃ±a (mÃ­nimo 8 caracteres)</label><input
+          <div class="field full"><label for="register-password">Contraseña (mínimo 8 caracteres)</label><input
               id="register-password" name="contrasena" type="password" minlength="8" autocomplete="new-password"
               required></div>
         </div>
         <div class="terms-checkbox-wrap">
           <label class="terms-label" for="accept-terms">
             <input type="checkbox" id="accept-terms" name="acepta_terminos" value="1" required>
-            <span>He leÃ­do y acepto los <button type="button" class="terms-link" id="open-terms">TÃ©rminos y
-                Condiciones</button> y la PolÃ­tica de Tratamiento de Datos Personales.</span>
+            <span>He leído y acepto los <button type="button" class="terms-link" id="open-terms">Términos y
+                Condiciones</button> y la Política de Tratamiento de Datos Personales.</span>
           </label>
         </div>
         <p class="form-error" id="register-error" role="alert"></p>
         <button class="primary-button auth-submit" id="register-submit" type="submit">Crear cuenta de cliente</button>
       </form>
-      <!-- Modal de TÃ©rminos y Condiciones con protecciÃ³n de datos y menores -->
+      <!-- Modal de Términos y Condiciones con protección de datos y menores -->
       <div class="terms-backdrop" id="terms-backdrop" hidden>
         <div class="terms-modal" role="dialog" aria-labelledby="terms-title" aria-modal="true">
           <div class="terms-modal-head">
             <div>
-              <h2 id="terms-title">TÃ©rminos y Condiciones</h2>
-              <p>PolÃ­tica de Privacidad y ProtecciÃ³n de Datos Personales</p>
+              <h2 id="terms-title">Términos y Condiciones</h2>
+              <p>Política de Privacidad y Protección de Datos Personales</p>
             </div>
-            <button class="close-button" id="close-terms" type="button" aria-label="Cerrar tÃ©rminos">Ã—</button>
+            <button class="close-button" id="close-terms" type="button" aria-label="Cerrar términos">×</button>
           </div>
           <div class="terms-content" id="terms-content">
             <div class="terms-scroll-indicator" id="terms-scroll-indicator">
-              <span class="terms-scroll-icon" aria-hidden="true">â†“</span> DesplÃ¡zate hasta el final para poder
+              <span class="terms-scroll-icon" aria-hidden="true">↓</span> Desplázate hasta el final para poder
               aceptar
             </div>
 
-            <h3>1. InformaciÃ³n General</h3>
-            <p>Los presentes TÃ©rminos y Condiciones regulan el uso del sistema web <strong>BARBER X</strong> (en
-              adelante, "la Plataforma"), operado como herramienta de gestiÃ³n y agendamiento de citas para servicios de
-              barberÃ­a. Al crear una cuenta, el usuario declara que ha leÃ­do, comprendido y aceptado la totalidad de
-              estos tÃ©rminos.</p>
+            <h3>1. Información General</h3>
+            <p>Los presentes Términos y Condiciones regulan el uso del sistema web <strong>BARBER X</strong> (en
+              adelante, "la Plataforma"), operado como herramienta de gestión y agendamiento de citas para servicios de
+              barbería. Al crear una cuenta, el usuario declara que ha leído, comprendido y aceptado la totalidad de
+              estos términos.</p>
 
-            <h3>2. ProtecciÃ³n de Datos Personales</h3>
-            <p>En cumplimiento de la <strong>Ley 1581 de 2012</strong> (Ley Estatutaria de ProtecciÃ³n de Datos
-              Personales de Colombia), el <strong>Decreto 1377 de 2013</strong> y demÃ¡s normas concordantes, BARBER X
+            <h3>2. Protección de Datos Personales</h3>
+            <p>En cumplimiento de la <strong>Ley 1581 de 2012</strong> (Ley Estatutaria de Protección de Datos
+              Personales de Colombia), el <strong>Decreto 1377 de 2013</strong> y demás normas concordantes, BARBER X
               se
               compromete a proteger la privacidad y los datos personales de todos sus usuarios.</p>
 
             <h4>2.1. Responsable del tratamiento</h4>
             <p>El responsable del tratamiento de datos personales es <strong>BARBER X</strong>, con domicilio en la
-              ciudad donde opera el establecimiento. Para ejercer sus derechos puede comunicarse al correo electrÃ³nico
+              ciudad donde opera el establecimiento. Para ejercer sus derechos puede comunicarse al correo electrónico
               del administrador del sistema.</p>
 
             <h4>2.2. Datos que recopilamos</h4>
             <p>Al registrarse y utilizar la Plataforma, se recopilan los siguientes datos personales:</p>
             <ul>
               <li><strong>Nombre y apellido:</strong> para identificar al usuario dentro del sistema.</li>
-              <li><strong>Correo electrÃ³nico:</strong> utilizado como identificador Ãºnico de la cuenta y medio de
-                comunicaciÃ³n.</li>
-              <li><strong>NÃºmero de telÃ©fono:</strong> para contacto relacionado con las citas agendadas.</li>
-              <li><strong>ContraseÃ±a:</strong> almacenada de forma cifrada (hash seguro) para proteger el acceso a la
+              <li><strong>Correo electrónico:</strong> utilizado como identificador único de la cuenta y medio de
+                comunicación.</li>
+              <li><strong>Número de teléfono:</strong> para contacto relacionado con las citas agendadas.</li>
+              <li><strong>Contraseña:</strong> almacenada de forma cifrada (hash seguro) para proteger el acceso a la
                 cuenta.</li>
-              <li><strong>Fecha de registro:</strong> para fines estadÃ­sticos y de administraciÃ³n interna.</li>
+              <li><strong>Fecha de registro:</strong> para fines estadísticos y de administración interna.</li>
               <li><strong>Historial de citas:</strong> servicios solicitados, fechas, barbero asignado y estado de las
                 reservas.</li>
             </ul>
@@ -119,9 +133,9 @@
             <p>Los datos personales se utilizan exclusivamente para:</p>
             <ul>
               <li>Crear y administrar la cuenta del usuario en la Plataforma.</li>
-              <li>Gestionar el agendamiento, modificaciÃ³n y cancelaciÃ³n de citas.</li>
-              <li>Comunicar informaciÃ³n relevante sobre los servicios solicitados.</li>
-              <li>Generar reportes estadÃ­sticos internos de la barberÃ­a (de forma agregada y anÃ³nima cuando sea
+              <li>Gestionar el agendamiento, modificación y cancelación de citas.</li>
+              <li>Comunicar información relevante sobre los servicios solicitados.</li>
+              <li>Generar reportes estadísticos internos de la barbería (de forma agregada y anónima cuando sea
                 posible).</li>
               <li>Mejorar la experiencia del usuario y la calidad del servicio.</li>
             </ul>
@@ -130,73 +144,73 @@
             <p>De acuerdo con la Ley 1581 de 2012, el usuario tiene derecho a:</p>
             <ul>
               <li><strong>Conocer, actualizar y rectificar</strong> sus datos personales.</li>
-              <li><strong>Solicitar prueba</strong> de la autorizaciÃ³n otorgada para el tratamiento de datos.</li>
+              <li><strong>Solicitar prueba</strong> de la autorización otorgada para el tratamiento de datos.</li>
               <li><strong>Ser informado</strong> sobre el uso que se ha dado a sus datos personales.</li>
               <li><strong>Presentar quejas</strong> ante la Superintendencia de Industria y Comercio (SIC) por
                 infracciones a la ley.</li>
-              <li><strong>Revocar la autorizaciÃ³n</strong> y/o solicitar la supresiÃ³n de los datos cuando no se
+              <li><strong>Revocar la autorización</strong> y/o solicitar la supresión de los datos cuando no se
                 respeten
-                los principios, derechos y garantÃ­as constitucionales y legales.</li>
+                los principios, derechos y garantías constitucionales y legales.</li>
               <li><strong>Acceder de forma gratuita</strong> a sus datos personales que hayan sido objeto de
                 tratamiento.</li>
             </ul>
 
-            <h4>2.5. Seguridad de la informaciÃ³n</h4>
-            <p>BARBER X implementa medidas de seguridad tÃ©cnicas, administrativas y fÃ­sicas para proteger los datos
-              personales contra acceso no autorizado, alteraciÃ³n, divulgaciÃ³n o destrucciÃ³n. Las contraseÃ±as se
-              almacenan mediante algoritmos de hash criptogrÃ¡fico y nunca en texto plano. Las consultas a la base de
-              datos utilizan parÃ¡metros preparados para prevenir inyecciones SQL.</p>
+            <h4>2.5. Seguridad de la información</h4>
+            <p>BARBER X implementa medidas de seguridad técnicas, administrativas y físicas para proteger los datos
+              personales contra acceso no autorizado, alteración, divulgación o destrucción. Las contraseñas se
+              almacenan mediante algoritmos de hash criptográfico y nunca en texto plano. Las consultas a la base de
+              datos utilizan parámetros preparados para prevenir inyecciones SQL.</p>
 
             <h4>2.6. Transferencia de datos</h4>
             <p>BARBER X <strong>no vende, alquila ni comparte</strong> los datos personales de los usuarios con
               terceros, salvo que sea requerido por una autoridad competente mediante orden judicial o administrativa
               debidamente motivada.</p>
 
-            <h3>3. ProtecciÃ³n de Menores de Edad</h3>
-            <p>En cumplimiento del <strong>ArtÃ­culo 7 de la Ley 1581 de 2012</strong> y el <strong>CÃ³digo de la
+            <h3>3. Protección de Menores de Edad</h3>
+            <p>En cumplimiento del <strong>Artículo 7 de la Ley 1581 de 2012</strong> y el <strong>Código de la
                 Infancia
                 y la Adolescencia (Ley 1098 de 2006)</strong>, BARBER X establece las siguientes disposiciones:</p>
 
             <h4>3.1. Registro de menores de edad</h4>
             <ul>
-              <li>Los menores de <strong>14 aÃ±os</strong> no pueden crear una cuenta por sÃ­ mismos. Su registro solo
-                podrÃ¡ realizarse a travÃ©s de sus padres, representantes legales o tutores, quienes deberÃ¡n
+              <li>Los menores de <strong>14 años</strong> no pueden crear una cuenta por sí mismos. Su registro solo
+                podrá realizarse a través de sus padres, representantes legales o tutores, quienes deberán
                 proporcionar
-                su propia informaciÃ³n de contacto.</li>
-              <li>Los adolescentes entre <strong>14 y 17 aÃ±os</strong> podrÃ¡n crear una cuenta Ãºnicamente con la
-                <strong>autorizaciÃ³n verificable</strong> de su padre, madre, representante legal o tutor. Al
+                su propia información de contacto.</li>
+              <li>Los adolescentes entre <strong>14 y 17 años</strong> podrán crear una cuenta únicamente con la
+                <strong>autorización verificable</strong> de su padre, madre, representante legal o tutor. Al
                 registrarse, el adulto responsable declara que ha autorizado el uso de la Plataforma y el tratamiento de
                 los datos del menor.
               </li>
             </ul>
 
             <h4>3.2. Tratamiento de datos de menores</h4>
-            <p>El tratamiento de datos personales de niÃ±os, niÃ±as y adolescentes:</p>
+            <p>El tratamiento de datos personales de niños, niñas y adolescentes:</p>
             <ul>
-              <li>RespetarÃ¡ siempre el <strong>interÃ©s superior</strong> del menor y sus derechos fundamentales.</li>
-              <li>Se realizarÃ¡ de manera <strong>proporcionada</strong> y solo cuando sea estrictamente necesario para
-                la prestaciÃ³n del servicio.</li>
-              <li>El padre, madre o representante legal podrÃ¡ ejercer en cualquier momento los derechos de acceso,
-                correcciÃ³n y supresiÃ³n de los datos del menor.</li>
+              <li>Respetará siempre el <strong>interés superior</strong> del menor y sus derechos fundamentales.</li>
+              <li>Se realizará de manera <strong>proporcionada</strong> y solo cuando sea estrictamente necesario para
+                la prestación del servicio.</li>
+              <li>El padre, madre o representante legal podrá ejercer en cualquier momento los derechos de acceso,
+                corrección y supresión de los datos del menor.</li>
             </ul>
 
-            <h4>3.3. DeclaraciÃ³n del usuario</h4>
+            <h4>3.3. Declaración del usuario</h4>
             <p>Al crear una cuenta en BARBER X, el usuario declara bajo la gravedad de juramento que:</p>
             <ul>
-              <li>Es <strong>mayor de 18 aÃ±os</strong>, o</li>
-              <li>Tiene entre <strong>14 y 17 aÃ±os</strong> y cuenta con la autorizaciÃ³n expresa de su padre, madre o
+              <li>Es <strong>mayor de 18 años</strong>, o</li>
+              <li>Tiene entre <strong>14 y 17 años</strong> y cuenta con la autorización expresa de su padre, madre o
                 representante legal, o</li>
               <li>Es el <strong>padre, madre o representante legal</strong> que registra la cuenta en nombre de un menor
-                de 14 aÃ±os bajo su responsabilidad.</li>
+                de 14 años bajo su responsabilidad.</li>
             </ul>
 
             <h3>4. Uso de la Plataforma</h3>
             <h4>4.1. Obligaciones del usuario</h4>
             <ul>
-              <li>Proporcionar informaciÃ³n <strong>veraz, completa y actualizada</strong> al momento del registro.</li>
-              <li>Mantener la <strong>confidencialidad</strong> de sus credenciales de acceso (correo y contraseÃ±a).
+              <li>Proporcionar información <strong>veraz, completa y actualizada</strong> al momento del registro.</li>
+              <li>Mantener la <strong>confidencialidad</strong> de sus credenciales de acceso (correo y contraseña).
               </li>
-              <li>Usar la Plataforma de manera <strong>lÃ­cita y de buena fe</strong>, sin perjudicar a otros usuarios
+              <li>Usar la Plataforma de manera <strong>lícita y de buena fe</strong>, sin perjudicar a otros usuarios
                 ni
                 al establecimiento.</li>
               <li>No intentar acceder a cuentas o datos de otros usuarios.</li>
@@ -206,150 +220,150 @@
             <h4>4.2. Responsabilidad de BARBER X</h4>
             <ul>
               <li>BARBER X se compromete a <strong>mantener disponible</strong> la Plataforma en la medida de lo
-                posible, pero no garantiza operaciÃ³n ininterrumpida por tratarse de un proyecto acadÃ©mico.</li>
-              <li>BARBER X no serÃ¡ responsable por daÃ±os derivados de la interrupciÃ³n del servicio, pÃ©rdida de datos
+                posible, pero no garantiza operación ininterrumpida por tratarse de un proyecto académico.</li>
+              <li>BARBER X no será responsable por daños derivados de la interrupción del servicio, pérdida de datos
                 por
                 causas de fuerza mayor, o uso indebido de la cuenta por parte del usuario.</li>
             </ul>
 
-            <h3>5. CancelaciÃ³n de Cuenta</h3>
-            <p>El usuario puede solicitar la eliminaciÃ³n de su cuenta y la supresiÃ³n de sus datos personales en
-              cualquier momento, contactando al administrador del sistema. La solicitud serÃ¡ atendida en un plazo
-              mÃ¡ximo
-              de <strong>quince (15) dÃ­as hÃ¡biles</strong>, conforme a lo establecido por la ley.</p>
+            <h3>5. Cancelación de Cuenta</h3>
+            <p>El usuario puede solicitar la eliminación de su cuenta y la supresión de sus datos personales en
+              cualquier momento, contactando al administrador del sistema. La solicitud será atendida en un plazo
+              máximo
+              de <strong>quince (15) días hábiles</strong>, conforme a lo establecido por la ley.</p>
 
             <h3>6. Cookies y Sesiones</h3>
-            <p>La Plataforma utiliza <strong>cookies de sesiÃ³n</strong> estrictamente necesarias para mantener la
-              autenticaciÃ³n del usuario. Estas cookies:</p>
+            <p>La Plataforma utiliza <strong>cookies de sesión</strong> estrictamente necesarias para mantener la
+              autenticación del usuario. Estas cookies:</p>
             <ul>
-              <li>No recopilan informaciÃ³n personal adicional.</li>
-              <li>Se eliminan al cerrar sesiÃ³n o al expirar.</li>
+              <li>No recopilan información personal adicional.</li>
+              <li>Se eliminan al cerrar sesión o al expirar.</li>
               <li>Son configuradas con atributos de seguridad (<code>HttpOnly</code>, <code>SameSite</code>) para
-                proteger la integridad de la sesiÃ³n.</li>
+                proteger la integridad de la sesión.</li>
             </ul>
 
             <h3>7. Modificaciones</h3>
-            <p>BARBER X se reserva el derecho de modificar estos TÃ©rminos y Condiciones en cualquier momento. Los
-              cambios serÃ¡n informados a los usuarios a travÃ©s de la Plataforma. El uso continuado despuÃ©s de las
-              modificaciones constituye la aceptaciÃ³n de los nuevos tÃ©rminos.</p>
+            <p>BARBER X se reserva el derecho de modificar estos Términos y Condiciones en cualquier momento. Los
+              cambios serán informados a los usuarios a través de la Plataforma. El uso continuado después de las
+              modificaciones constituye la aceptación de los nuevos términos.</p>
 
-            <h3>8. LegislaciÃ³n Aplicable</h3>
-            <p>Estos TÃ©rminos y Condiciones se rigen por la legislaciÃ³n de la <strong>RepÃºblica de Colombia</strong>,
+            <h3>8. Legislación Aplicable</h3>
+            <p>Estos Términos y Condiciones se rigen por la legislación de la <strong>República de Colombia</strong>,
               en
               particular:</p>
             <ul>
-              <li><strong>ConstituciÃ³n PolÃ­tica de Colombia</strong> â€” ArtÃ­culo 15 (Derecho a la intimidad y al
+              <li><strong>Constitución Política de Colombia</strong> — Artículo 15 (Derecho a la intimidad y al
                 habeas
                 data).</li>
-              <li><strong>Ley 1581 de 2012</strong> â€” ProtecciÃ³n de datos personales.</li>
-              <li><strong>Decreto 1377 de 2013</strong> â€” Reglamentario de la Ley 1581.</li>
-              <li><strong>Ley 1098 de 2006</strong> â€” CÃ³digo de la Infancia y la Adolescencia.</li>
-              <li><strong>Ley 1266 de 2008</strong> â€” Habeas data financiero (en lo aplicable).</li>
+              <li><strong>Ley 1581 de 2012</strong> — Protección de datos personales.</li>
+              <li><strong>Decreto 1377 de 2013</strong> — Reglamentario de la Ley 1581.</li>
+              <li><strong>Ley 1098 de 2006</strong> — Código de la Infancia y la Adolescencia.</li>
+              <li><strong>Ley 1266 de 2008</strong> — Habeas data financiero (en lo aplicable).</li>
             </ul>
 
             <h3>9. Contacto</h3>
             <p>Para ejercer sus derechos como titular de datos personales, presentar consultas o reclamos, puede
-              comunicarse con el administrador de BARBER X a travÃ©s de los canales habilitados en el establecimiento o
-              mediante el correo electrÃ³nico registrado por la administraciÃ³n.</p>
+              comunicarse con el administrador de BARBER X a través de los canales habilitados en el establecimiento o
+              mediante el correo electrónico registrado por la administración.</p>
 
-            <p class="terms-updated"><strong>Ãšltima actualizaciÃ³n:</strong> Noviembre de 2026.</p>
+            <p class="terms-updated"><strong>Última actualización:</strong> Noviembre de 2026.</p>
           </div>
           <div class="terms-modal-footer">
             <p class="terms-read-notice" id="terms-read-notice" hidden>
-              <span class="terms-check-icon" aria-hidden="true">âœ“</span> Has leÃ­do los tÃ©rminos completos
+              <span class="terms-check-icon" aria-hidden="true">✓</span> Has leído los términos completos
             </p>
-            <button class="primary-button" id="accept-terms-btn" type="button" disabled>LeÃ­do y aceptado</button>
+            <button class="primary-button" id="accept-terms-btn" type="button" disabled>Leído y aceptado</button>
           </div>
         </div>
       </div>
-      <p class="auth-switch" id="auth-switch">Â¿AÃºn no tienes cuenta? <button type="button"
-          id="show-register">RegÃ­strate
-          aquÃ­</button></p>
+      <p class="auth-switch" id="auth-switch">¿Aún no tienes cuenta? <button type="button"
+          id="show-register">Regístrate
+          aquí</button></p>
     </section>
   </div>
 
-  <!-- Contiene el panel privado de administraciÃ³n y sus mÃ³dulos de gestiÃ³n. -->
+  <!-- Contiene el panel privado de administración y sus módulos de gestión. -->
   <div class="app-shell" id="admin-app" hidden>
-    <!-- Muestra la marca del negocio y los accesos para cambiar de mÃ³dulo administrativo. -->
-    <!-- Bloque aside: contiene la secciÃ³n de interfaz identificada como sidebar. -->
-    <aside class="sidebar" aria-label="NavegaciÃ³n principal">
+    <!-- Muestra la marca del negocio y los accesos para cambiar de módulo administrativo. -->
+    <!-- Bloque aside: contiene la sección de interfaz identificada como sidebar. -->
+    <aside class="sidebar" aria-label="Navegación principal">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">B</div>
         <div class="brand-name">BARBER <span>X</span></div>
       </div>
-      <p class="section-label">MenÃº principal</p>
-      <!-- Bloque nav: contiene la secciÃ³n de interfaz identificada como nav. -->
+      <p class="section-label">Menú principal</p>
+      <!-- Bloque nav: contiene la sección de interfaz identificada como nav. -->
       <nav>
         <button class="nav-item active" type="button" data-module="inicio" aria-current="page"><span class="nav-icon"
-            aria-hidden="true">âŒ‚</span><span class="nav-text">Inicio</span></button>
+            aria-hidden="true">⌂</span><span class="nav-text">Inicio</span></button>
         <button class="nav-item" type="button" data-type="clientes"><span class="nav-icon"
-            aria-hidden="true">â™™</span><span class="nav-text">Clientes</span></button>
+            aria-hidden="true">♙</span><span class="nav-text">Clientes</span></button>
         <button class="nav-item" type="button" data-type="barberos"><span class="nav-icon"
-            aria-hidden="true">âœ‚</span><span class="nav-text">Barberos</span></button>
+            aria-hidden="true">✂</span><span class="nav-text">Barberos</span></button>
         <button class="nav-item" type="button" data-module="citas"><span class="nav-icon"
-            aria-hidden="true">â—·</span><span class="nav-text">Citas</span></button>
+            aria-hidden="true">◷</span><span class="nav-text">Citas</span></button>
         <button class="nav-item" type="button" data-module="servicios"><span class="nav-icon"
-            aria-hidden="true">âœ¦</span><span class="nav-text">Servicios</span></button>
+            aria-hidden="true">✦</span><span class="nav-text">Servicios</span></button>
         <button class="nav-item" type="button" data-module="reportes"><span class="nav-icon"
-            aria-hidden="true">â–¤</span><span class="nav-text">Reportes</span></button>
+            aria-hidden="true">▤</span><span class="nav-text">Reportes</span></button>
         <button class="nav-item" type="button" data-module="anexos"><span class="nav-icon"
-            aria-hidden="true">â–§</span><span class="nav-text">Anexos</span></button>
+            aria-hidden="true">▧</span><span class="nav-text">Anexos</span></button>
         <button class="nav-item" type="button" data-module="video"><span class="nav-icon"
-            aria-hidden="true">â–¶</span><span class="nav-text">Video explicativo</span></button>
+            aria-hidden="true">▶</span><span class="nav-text">Video explicativo</span></button>
         <button class="nav-item" type="button" data-module="manual"><span class="nav-icon"
-            aria-hidden="true">â–§</span><span class="nav-text">Manual</span></button>
+            aria-hidden="true">▧</span><span class="nav-text">Manual</span></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="shop-card"><strong>BARBER X</strong><span>Panel de administraciÃ³n</span></div>
+        <div class="shop-card"><strong>BARBER X</strong><span>Panel de administración</span></div>
       </div>
     </aside>
 
     <!-- Agrupa la barra superior y las vistas que puede abrir el administrador. -->
-    <!-- Bloque main: contiene la secciÃ³n de interfaz identificada como main. -->
+    <!-- Bloque main: contiene la sección de interfaz identificada como main. -->
     <main>
-      <!-- Bloque header: contiene la secciÃ³n de interfaz identificada como topbar. -->
+      <!-- Bloque header: contiene la sección de interfaz identificada como topbar. -->
       <header class="topbar">
         <div class="breadcrumb">Panel <span aria-hidden="true"> / </span> <strong
             id="breadcrumb-title">Clientes</strong></div>
         <div class="profile">
           <div class="profile-copy"><strong id="admin-name">Administrador</strong><span>BARBER x</span></div>
-          <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesiÃ³n</button>
+          <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesión</button>
         </div>
       </header>
-      <!-- Resume la actividad del negocio con indicadores, tendencias y prÃ³ximas citas. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-dashboard. -->
+      <!-- Resume la actividad del negocio con indicadores, tendencias y próximas citas. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-dashboard. -->
       <section class="content admin-dashboard module-panel" id="admin-dashboard" hidden>
-        <!-- Presenta el saludo y las acciones para actualizar los indicadores del dÃ­a. -->
+        <!-- Presenta el saludo y las acciones para actualizar los indicadores del día. -->
         <div class="dashboard-welcome">
           <div>
-            <p class="eyebrow">BARBER x Â· Panel de control</p>
+            <p class="eyebrow">BARBER x · Panel de control</p>
             <h1 id="dashboard-greeting">Bienvenido</h1>
-            <p class="subtitle">Este es el resumen de actividad de tu barberÃ­a.</p>
+            <p class="subtitle">Este es el resumen de actividad de tu barbería.</p>
           </div>
           <div class="dashboard-welcome-actions">
             <span class="dashboard-date" id="dashboard-date"></span>
-            <button class="secondary-button" id="refresh-dashboard" type="button">â†» Actualizar</button>
+            <button class="secondary-button" id="refresh-dashboard" type="button">↻ Actualizar</button>
           </div>
         </div>
         <p class="api-error" id="dashboard-error" role="alert" hidden></p>
         <!-- Muestra los totales resumidos de citas y clientes del negocio. -->
-        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como stats. -->
-        <section class="stats dashboard-stats" aria-label="Indicadores de la barberÃ­a">
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
+        <section class="stats dashboard-stats" aria-label="Indicadores de la barbería">
           <article class="stat-card dashboard-stat">
             <div>
               <div class="stat-label">Citas registradas</div>
-              <div class="stat-value" id="dashboard-total">0</div><span class="dashboard-stat-note">HistÃ³rico
+              <div class="stat-value" id="dashboard-total">0</div><span class="dashboard-stat-note">Histórico
                 total</span>
             </div>
-            <div class="stat-icon">â—·</div>
+            <div class="stat-icon">◷</div>
           </article>
           <article class="stat-card dashboard-stat">
             <div>
-              <div class="stat-label">PrÃ³ximas citas</div>
+              <div class="stat-label">Próximas citas</div>
               <div class="stat-value" id="dashboard-upcoming">0</div><span class="dashboard-stat-note">Reservas
                 pendientes</span>
             </div>
-            <div class="stat-icon">âŒš</div>
+            <div class="stat-icon">⌚</div>
           </article>
           <article class="stat-card dashboard-stat">
             <div>
@@ -357,7 +371,7 @@
               <div class="stat-value" id="dashboard-cancelled">0</div><span class="dashboard-stat-note"
                 id="dashboard-cancellation-rate">0% del total</span>
             </div>
-            <div class="stat-icon">Ã—</div>
+            <div class="stat-icon">×</div>
           </article>
           <article class="stat-card dashboard-stat">
             <div>
@@ -365,10 +379,10 @@
               <div class="stat-value" id="dashboard-clients">0</div><span class="dashboard-stat-note">Comunidad BARBER
                 x</span>
             </div>
-            <div class="stat-icon">â™™</div>
+            <div class="stat-icon">♙</div>
           </article>
         </section>
-        <!-- Agrupa grÃ¡ficos de actividad, servicios, agenda prÃ³xima y estados de citas. -->
+        <!-- Agrupa gráficos de actividad, servicios, agenda próxima y estados de citas. -->
         <div class="dashboard-grid">
           <article class="dashboard-card dashboard-trend-card">
             <div class="dashboard-card-heading">
@@ -376,18 +390,18 @@
                 <p class="eyebrow">Ritmo de trabajo</p>
                 <h2>Actividad de citas</h2>
                 <p>Agendamientos y cancelaciones por mes</p>
-              </div><span class="chart-badge">Ãšltimos 6 meses</span>
+              </div><span class="chart-badge">Últimos 6 meses</span>
             </div>
             <div id="dashboard-trend-chart" class="dashboard-chart" aria-live="polite"></div>
           </article>
           <article class="dashboard-card dashboard-services-card">
             <div class="dashboard-card-heading">
               <div>
-                <p class="eyebrow">Lo que mÃ¡s eligen</p>
-                <h2>Servicios mÃ¡s solicitados</h2>
+                <p class="eyebrow">Lo que más eligen</p>
+                <h2>Servicios más solicitados</h2>
                 <p>Por cantidad de citas registradas</p>
               </div><button class="chart-link" type="button" data-open-module="servicios">Ver servicios <span
-                  aria-hidden="true">â€º</span></button>
+                  aria-hidden="true">›</span></button>
             </div>
             <div id="dashboard-services-chart" class="popular-services-chart" aria-live="polite"></div>
           </article>
@@ -395,10 +409,10 @@
             <div class="dashboard-card-heading">
               <div>
                 <p class="eyebrow">Agenda</p>
-                <h2>PrÃ³ximas citas</h2>
+                <h2>Próximas citas</h2>
                 <p>Las siguientes visitas programadas</p>
               </div><button class="chart-link" type="button" data-open-module="citas">Ver agenda <span
-                  aria-hidden="true">â€º</span></button>
+                  aria-hidden="true">›</span></button>
             </div>
             <div id="dashboard-upcoming-list" class="dashboard-upcoming-list" aria-live="polite"></div>
           </article>
@@ -407,22 +421,22 @@
               <div>
                 <p class="eyebrow">Seguimiento</p>
                 <h2>Estado de las citas</h2>
-                <p>DistribuciÃ³n de todas las reservas</p>
+                <p>Distribución de todas las reservas</p>
               </div><button class="chart-link" type="button" data-open-module="reportes">Ver reportes <span
-                  aria-hidden="true">â€º</span></button>
+                  aria-hidden="true">›</span></button>
             </div>
             <div id="dashboard-status-chart" class="dashboard-status-chart" aria-live="polite"></div>
           </article>
         </div>
       </section>
       <!-- Permite consultar, buscar, crear, editar y eliminar clientes o barberos. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como people-panel. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como people-panel. -->
       <section class="content" id="people-panel">
         <div class="page-heading">
           <div>
-            <p class="eyebrow">BARBER x Â· AdministraciÃ³n</p>
+            <p class="eyebrow">BARBER x · Administración</p>
             <h1 id="page-title">Clientes</h1>
-            <p class="subtitle" id="page-subtitle">Administra los clientes de tu barberÃ­a.</p>
+            <p class="subtitle" id="page-subtitle">Administra los clientes de tu barbería.</p>
           </div>
           <div class="add-actions">
             <button class="primary-button" type="button" data-add-type="barberos"><span aria-hidden="true">ï¼‹</span>
@@ -430,37 +444,37 @@
           </div>
         </div>
 
-        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como stats. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
         <section class="stats" aria-label="Resumen de registros">
           <article class="stat-card">
             <div>
               <div class="stat-label" id="total-label">Clientes registrados</div>
               <div class="stat-value" id="total-count">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">â™™</div>
+            <div class="stat-icon" aria-hidden="true">♙</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label" id="active-label">Con correo</div>
               <div class="stat-value" id="active-count">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">âœ“</div>
+            <div class="stat-icon" aria-hidden="true">✓</div>
           </article>
           <article class="stat-card">
             <div>
-              <div class="stat-label" id="extra-label">Con telÃ©fono</div>
+              <div class="stat-label" id="extra-label">Con teléfono</div>
               <div class="stat-value" id="extra-count">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">âœ‚</div>
+            <div class="stat-icon" aria-hidden="true">✂</div>
           </article>
         </section>
-        <!-- Resume cuÃ¡ntos clientes se registraron durante la semana o el mes elegido. -->
+        <!-- Resume cuántos clientes se registraron durante la semana o el mes elegido. -->
         <article class="dashboard-card client-registrations-card" id="client-registrations-card" hidden>
           <div class="dashboard-card-heading">
             <div>
               <p class="eyebrow">Nuevos clientes</p>
               <h2>Registros de clientes</h2>
-              <p id="client-registrations-caption">Altas durante los Ãºltimos 7 dÃ­as</p>
+              <p id="client-registrations-caption">Altas durante los últimos 7 días</p>
             </div>
             <div class="client-chart-controls" role="group" aria-label="Periodo de registros de clientes"><button
                 class="client-chart-period active" type="button" data-client-period="semana"
@@ -477,7 +491,7 @@
         <div class="toolbar">
           <h2 id="list-title">Lista de clientes</h2>
           <label class="search-wrap">
-            <span class="search-icon" aria-hidden="true">âŒ•</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
             <input class="search" id="search" type="search" placeholder="Buscar por nombre o correo..."
               aria-label="Buscar registros">
           </label>
@@ -488,63 +502,63 @@
             <thead id="table-head"></thead>
             <tbody id="person-list"></tbody>
           </table>
-          <div class="empty-state" id="empty-state" hidden>No encontramos registros. Prueba otra bÃºsqueda o agrega uno
+          <div class="empty-state" id="empty-state" hidden>No encontramos registros. Prueba otra búsqueda o agrega uno
             nuevo.</div>
-          <div class="table-footer"><span id="result-count">0 clientes</span><span>BARBER x Â· <span
+          <div class="table-footer"><span id="result-count">0 clientes</span><span>BARBER x · <span
                 id="footer-category">Clientes</span></span></div>
         </div>
       </section>
       <!-- Permite revisar, filtrar y actualizar el estado de las citas registradas. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-appointments. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-appointments. -->
       <section class="content module-panel" id="admin-appointments" hidden>
         <div class="page-heading">
           <div>
-            <p class="eyebrow">BARBER x Â· AdministraciÃ³n</p>
+            <p class="eyebrow">BARBER x · Administración</p>
             <h1>Citas</h1>
-            <p class="subtitle">Encuentra una cita rÃ¡pido y cambia su estado en pocos pasos.</p>
+            <p class="subtitle">Encuentra una cita rápido y cambia su estado en pocos pasos.</p>
           </div><button class="secondary-button" id="refresh-appointments" type="button">Actualizar citas</button>
         </div>
         <p class="api-error" id="appointments-error" role="alert" hidden></p>
-        <!-- Resume la cantidad de citas en cada estado para la administraciÃ³n. -->
-        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como stats. -->
+        <!-- Resume la cantidad de citas en cada estado para la administración. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
         <section class="stats appointment-stats" aria-label="Resumen de citas">
           <article class="stat-card">
             <div>
               <div class="stat-label">Todas</div>
               <div class="stat-value" id="appointments-total">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">â—·</div>
+            <div class="stat-icon" aria-hidden="true">◷</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label">Pendientes</div>
               <div class="stat-value" id="appointments-pending">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">â€¦</div>
+            <div class="stat-icon" aria-hidden="true">…</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label">Completadas</div>
               <div class="stat-value" id="appointments-completed">0</div>
             </div>
-            <div class="stat-icon appointment-icon-completed" aria-hidden="true">âœ“</div>
+            <div class="stat-icon appointment-icon-completed" aria-hidden="true">✓</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label">Canceladas</div>
               <div class="stat-value" id="appointments-cancelled">0</div>
             </div>
-            <div class="stat-icon appointment-icon-cancelled" aria-hidden="true">Ã—</div>
+            <div class="stat-icon appointment-icon-cancelled" aria-hidden="true">×</div>
           </article>
         </section>
-        <!-- Facilita revisar de un vistazo estados y prÃ³ximas reservas. -->
+        <!-- Facilita revisar de un vistazo estados y próximas reservas. -->
         <div class="appointment-insights">
           <article class="dashboard-card">
             <div class="dashboard-card-heading">
               <div>
                 <p class="eyebrow">Panorama</p>
                 <h2>Estado de las citas</h2>
-                <p>DistribuciÃ³n actual de la agenda</p>
+                <p>Distribución actual de la agenda</p>
               </div>
             </div>
             <div id="appointments-status-chart" class="dashboard-status-chart" aria-live="polite"></div>
@@ -553,18 +567,18 @@
             <div class="dashboard-card-heading">
               <div>
                 <p class="eyebrow">Seguimiento</p>
-                <h2>PrÃ³ximas citas</h2>
+                <h2>Próximas citas</h2>
                 <p>Reservas pendientes</p>
               </div>
             </div>
             <div id="appointments-upcoming-list" class="dashboard-upcoming-list" aria-live="polite"></div>
           </article>
         </div>
-        <!-- Combina la bÃºsqueda por texto y el filtro por estado de la cita. -->
+        <!-- Combina la búsqueda por texto y el filtro por estado de la cita. -->
         <div class="toolbar appointment-toolbar">
           <h2>Agenda de clientes</h2>
           <div class="appointment-filters">
-            <label class="search-wrap"><span class="search-icon" aria-hidden="true">âŒ•</span><input class="search"
+            <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input class="search"
                 id="appointment-search" type="search" placeholder="Cliente, servicio o barbero..."
                 aria-label="Buscar citas"></label>
             <label class="filter-label" for="appointment-filter">Estado</label>
@@ -580,7 +594,7 @@
           <table class="data-table appointments-table">
             <thead>
               <tr>
-                <th>N.Âº</th>
+                <th>N.º</th>
                 <th>Cliente</th>
                 <th>Servicio y notas</th>
                 <th>Barbero</th>
@@ -595,12 +609,12 @@
           <div class="empty-state" id="admin-appointments-empty" hidden>No hay citas registradas.</div>
         </div>
       </section>
-      <!-- Administra el catÃ¡logo de servicios, sus precios, duraciÃ³n y disponibilidad. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-services. -->
+      <!-- Administra el catálogo de servicios, sus precios, duración y disponibilidad. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-services. -->
       <section class="content module-panel" id="admin-services" hidden>
         <div class="page-heading">
           <div>
-            <p class="eyebrow">BARBER x Â· AdministraciÃ³n</p>
+            <p class="eyebrow">BARBER x · Administración</p>
             <h1>Servicios</h1>
             <p class="subtitle">Crea y actualiza los servicios. Los cambios se guardan en la base de datos y se reflejan
               al instante en la vista del cliente.</p>
@@ -612,7 +626,7 @@
           <div class="dashboard-card-heading">
             <div>
               <p class="eyebrow">Preferencias de clientes</p>
-              <h2>Servicios mÃ¡s solicitados</h2>
+              <h2>Servicios más solicitados</h2>
               <p>Comparativo de citas registradas por servicio</p>
             </div><span class="chart-badge">Demanda</span>
           </div>
@@ -620,12 +634,12 @@
           <div id="services-popularity-chart" class="popular-services-chart" aria-live="polite"></div>
         </article>
         <!-- Recibe los datos necesarios para crear o actualizar un servicio. -->
-        <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como service-form. -->
+        <!-- Bloque form: contiene la sección de interfaz identificada como service-form. -->
         <form id="service-form" class="service-editor">
           <div class="service-editor-heading">
             <div>
               <h2 id="service-form-title">Agregar servicio</h2>
-              <p>Completa los datos bÃ¡sicos y guarda.</p>
+              <p>Completa los datos básicos y guarda.</p>
             </div>
           </div>
           <div class="service-fields">
@@ -633,24 +647,24 @@
                 maxlength="100" required></div>
             <div class="field"><label for="service-price">Precio (COP)</label><input id="service-price" name="precio"
                 type="number" min="0" max="99999999.99" step="0.01" required></div>
-            <div class="field"><label for="service-duration">DuraciÃ³n (minutos)</label><input id="service-duration"
+            <div class="field"><label for="service-duration">Duración (minutos)</label><input id="service-duration"
                 name="duracion" type="number" min="5" max="720" step="5" value="30" required></div>
             <div class="field"><label for="service-active">Disponibilidad</label><select id="service-active"
                 name="activo">
                 <option value="1">Disponible</option>
                 <option value="0">Pausado</option>
               </select></div>
-            <div class="field service-description"><label for="service-description">DescripciÃ³n</label><textarea
+            <div class="field service-description"><label for="service-description">Descripción</label><textarea
                 id="service-description" name="descripcion" maxlength="2000" rows="2"
-                placeholder="Describe brevemente quÃ© incluye"></textarea></div>
+                placeholder="Describe brevemente qué incluye"></textarea></div>
           </div>
           <div class="service-form-actions"><button class="primary-button" id="save-service" type="submit">Guardar
               servicio</button><button class="secondary-button" id="cancel-service-edit" type="button" hidden>Cancelar
-              ediciÃ³n</button></div>
+              edición</button></div>
         </form>
-        <!-- Presenta el catÃ¡logo existente y permite refrescar los datos desde el servidor. -->
+        <!-- Presenta el catálogo existente y permite refrescar los datos desde el servidor. -->
         <div class="toolbar">
-          <h2>CatÃ¡logo de servicios</h2><button class="secondary-button" id="refresh-services" type="button">Actualizar
+          <h2>Catálogo de servicios</h2><button class="secondary-button" id="refresh-services" type="button">Actualizar
             lista</button>
         </div>
         <div class="table-wrap">
@@ -658,9 +672,9 @@
             <thead>
               <tr>
                 <th>Servicio</th>
-                <th>DescripciÃ³n</th>
+                <th>Descripción</th>
                 <th>Precio</th>
-                <th>DuraciÃ³n</th>
+                <th>Duración</th>
                 <th>Disponibilidad</th>
                 <th>Acciones</th>
               </tr>
@@ -671,12 +685,12 @@
             el formulario.</div>
         </div>
       </section>
-      <!-- Presenta estadÃ­sticas e historial, y permite generar reportes descargables. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-reports. -->
+      <!-- Presenta estadísticas e historial, y permite generar reportes descargables. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-reports. -->
       <section class="content module-panel" id="admin-reports" hidden>
         <div class="page-heading">
           <div>
-            <p class="eyebrow">BARBER x Â· AdministraciÃ³n</p>
+            <p class="eyebrow">BARBER x · Administración</p>
             <h1>Reportes</h1>
             <p class="subtitle">Genera reportes, consulta su historial y descarga cada informe organizado en Excel.</p>
           </div>
@@ -686,42 +700,42 @@
         </div>
         <p class="api-error" id="reports-error" role="alert" hidden></p>
         <!-- Muestra totales generales y los ingresos de citas completadas. -->
-        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como stats. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
         <section class="stats report-stats" aria-label="Resumen de reportes">
           <article class="stat-card">
             <div>
               <div class="stat-label">Citas totales</div>
               <div class="stat-value" id="report-total">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">â—·</div>
+            <div class="stat-icon" aria-hidden="true">◷</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label">Pendientes</div>
               <div class="stat-value" id="report-pending">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">â€¦</div>
+            <div class="stat-icon" aria-hidden="true">…</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label">Completadas</div>
               <div class="stat-value" id="report-completed">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">âœ“</div>
+            <div class="stat-icon" aria-hidden="true">✓</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label">Canceladas</div>
               <div class="stat-value" id="report-cancelled">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">Ã—</div>
+            <div class="stat-icon" aria-hidden="true">×</div>
           </article>
           <article class="stat-card">
             <div>
               <div class="stat-label">Clientes</div>
               <div class="stat-value" id="report-clients">0</div>
             </div>
-            <div class="stat-icon" aria-hidden="true">â™™</div>
+            <div class="stat-icon" aria-hidden="true">♙</div>
           </article>
           <article class="stat-card">
             <div>
@@ -731,14 +745,14 @@
             <div class="stat-icon" aria-hidden="true">$</div>
           </article>
         </section>
-        <!-- Compara las tendencias de citas y los servicios mÃ¡s solicitados. -->
+        <!-- Compara las tendencias de citas y los servicios más solicitados. -->
         <div class="report-chart-grid">
           <article class="dashboard-card">
             <div class="dashboard-card-heading">
               <div>
                 <p class="eyebrow">Tendencia</p>
                 <h2>Agendamientos y cancelaciones</h2>
-                <p>Actividad mensual de los Ãºltimos seis meses</p>
+                <p>Actividad mensual de los últimos seis meses</p>
               </div>
             </div>
             <div id="report-trend-chart" class="dashboard-chart" aria-live="polite"></div>
@@ -747,7 +761,7 @@
             <div class="dashboard-card-heading">
               <div>
                 <p class="eyebrow">Preferencias</p>
-                <h2>Servicios mÃ¡s solicitados</h2>
+                <h2>Servicios más solicitados</h2>
                 <p>Citas registradas por servicio</p>
               </div>
             </div>
@@ -780,7 +794,7 @@
           <table class="data-table report-history-table">
             <thead>
               <tr>
-                <th>N.Âº</th>
+                <th>N.º</th>
                 <th>Fecha y hora</th>
                 <th>Generado por</th>
                 <th>Citas</th>
@@ -791,41 +805,41 @@
             </thead>
             <tbody id="report-history-list"></tbody>
           </table>
-          <div class="empty-state" id="report-history-empty" hidden>AÃºn no se han generado reportes. Pulsa â€œGenerar y
-            descargar Excelâ€ para crear el primero.</div>
+          <div class="empty-state" id="report-history-empty" hidden>Aún no se han generado reportes. Pulsa “Generar y
+            descargar Excel” para crear el primero.</div>
         </div>
       </section>
-      <!-- ReÃºne documentos, instrumentos de calidad y registros de errores y sugerencias. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-annexes. -->
-      <script>document.write(loadHtmlPartial("Frontend/partials/admin-annexes.html"));</script>
+      <!-- Reúne documentos, instrumentos de calidad y registros de errores y sugerencias. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-annexes. -->
+      <script>document.write(loadHtmlPartial("partials/admin-annexes.html"));</script>
       <!-- Permite al administrador publicar, modificar o eliminar el video explicativo. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-video. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-video. -->
       <section class="content module-panel" id="admin-video" hidden>
         <div class="page-heading">
           <div>
-            <p class="eyebrow">BARBER x Â· AdministraciÃ³n</p>
+            <p class="eyebrow">BARBER x · Administración</p>
             <h1>Video explicativo</h1>
-            <p class="subtitle">Comparte un video para que clientes y equipo aprendan a usar la pÃ¡gina.</p>
+            <p class="subtitle">Comparte un video para que clientes y equipo aprendan a usar la página.</p>
           </div>
         </div>
         <p class="api-error" id="video-admin-error" role="alert" hidden></p>
-        <!-- Reproduce el video vigente y muestra su tÃ­tulo y descripciÃ³n. -->
-        <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como video-viewer. -->
+        <!-- Reproduce el video vigente y muestra su título y descripción. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como video-viewer. -->
         <section class="video-viewer">
           <div class="video-heading">
             <h2 id="admin-video-title">Video explicativo</h2>
             <p id="admin-video-description"></p>
           </div>
           <video id="admin-video-player" controls preload="metadata" hidden></video>
-          <p class="empty-state" id="admin-video-empty" hidden>AÃºn no hay un video. Puedes agregarlo aquÃ­ abajo.</p>
+          <p class="empty-state" id="admin-video-empty" hidden>Aún no hay un video. Puedes agregarlo aquí abajo.</p>
         </section>
-        <!-- Recibe el tÃ­tulo, descripciÃ³n y archivo del video de ayuda. -->
-        <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como video-form. -->
+        <!-- Recibe el título, descripción y archivo del video de ayuda. -->
+        <!-- Bloque form: contiene la sección de interfaz identificada como video-form. -->
         <form id="video-form" class="video-editor">
           <h2>Editar video</h2>
-          <div class="field"><label for="video-title">TÃ­tulo</label><input id="video-title" name="titulo"
+          <div class="field"><label for="video-title">Título</label><input id="video-title" name="titulo"
               maxlength="120" required></div>
-          <div class="field"><label for="video-description">DescripciÃ³n</label><textarea id="video-description"
+          <div class="field"><label for="video-description">Descripción</label><textarea id="video-description"
               name="descripcion" maxlength="2000" rows="3"></textarea></div>
           <div class="field"><label for="video-file">Video MP4 (opcional si solo editas el texto)</label><input
               id="video-file" name="video" type="file" accept="video/mp4,.mp4"><span class="field-hint">Puedes subir un
@@ -836,20 +850,20 @@
         </form>
       </section>
       <!-- Permite editar o retirar el manual de usuario visible para los clientes. -->
-      <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como admin-manual. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-manual. -->
       <section class="content module-panel" id="admin-manual" hidden>
         <div class="page-heading">
           <div>
-            <p class="eyebrow">BARBER x Â· AdministraciÃ³n</p>
+            <p class="eyebrow">BARBER x · Administración</p>
             <h1>Manual de usuario</h1>
-            <p class="subtitle">Edita la guÃ­a que pueden consultar los clientes y el equipo.</p>
+            <p class="subtitle">Edita la guía que pueden consultar los clientes y el equipo.</p>
           </div>
         </div>
         <p class="api-error" id="manual-admin-error" role="alert" hidden></p>
         <!-- Permite actualizar el contenido del manual que consultan los clientes. -->
-        <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como manual-form. -->
+        <!-- Bloque form: contiene la sección de interfaz identificada como manual-form. -->
         <form id="manual-form" class="manual-editor">
-          <div class="field"><label for="manual-title">TÃ­tulo</label><input id="manual-title" name="titulo"
+          <div class="field"><label for="manual-title">Título</label><input id="manual-title" name="titulo"
               maxlength="120" required></div>
           <div class="field"><label for="manual-content">Contenido</label><textarea id="manual-content" name="contenido"
               maxlength="100000" rows="14" required></textarea></div>
@@ -860,14 +874,14 @@
     </main>
   </div>
 
-  <!-- ReÃºne las funciones del cliente: catÃ¡logo, reservas, historial y ayuda. -->
-  <script>document.write(loadHtmlPartial("Frontend/partials/client-barber-views.html"));</script>
+  <!-- Reúne las funciones del cliente: catálogo, reservas, historial y ayuda. -->
+  <script>document.write(loadHtmlPartial("partials/client-barber-views.html"));</script>
 
-  <!-- Informa el resultado de una reserva y solicita confirmaciÃ³n al reprogramar. -->
+  <!-- Informa el resultado de una reserva y solicita confirmación al reprogramar. -->
   <div class="booking-message-backdrop" id="booking-message-backdrop" hidden>
     <section class="booking-message" id="booking-message" role="alertdialog" aria-modal="true"
       aria-labelledby="booking-message-title" aria-describedby="booking-message-text">
-      <div class="booking-message-icon" id="booking-message-icon" aria-hidden="true">âœ“</div>
+      <div class="booking-message-icon" id="booking-message-icon" aria-hidden="true">✓</div>
       <h2 id="booking-message-title">Cita agendada</h2>
       <p id="booking-message-text"></p>
       <div class="booking-message-actions">
@@ -880,32 +894,32 @@
 
   <!-- Contiene el formulario emergente para agregar o modificar usuarios. -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
-    <!-- Bloque section: contiene la secciÃ³n de interfaz identificada como modal. -->
+    <!-- Bloque section: contiene la sección de interfaz identificada como modal. -->
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-head">
         <div>
           <h2 id="modal-title">Crear cliente</h2>
           <p id="modal-description">Completa los datos del cliente.</p>
         </div>
-        <button class="close-button" id="close-modal" type="button" aria-label="Cerrar">Ã—</button>
+        <button class="close-button" id="close-modal" type="button" aria-label="Cerrar">×</button>
       </div>
       <!-- Este formulario reutilizable se completa para crear o editar un registro. -->
-      <!-- Bloque form: contiene la secciÃ³n de interfaz identificada como user-form. -->
+      <!-- Bloque form: contiene la sección de interfaz identificada como user-form. -->
       <form id="user-form">
         <div class="form-grid">
           <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text"
               maxlength="50" autocomplete="given-name" required></div>
           <div class="field"><label for="apellido">Apellido</label><input id="apellido" name="apellido" type="text"
               maxlength="50" autocomplete="family-name" required></div>
-          <div class="field full"><label for="email">Correo electrÃ³nico</label><input id="email" name="email"
+          <div class="field full"><label for="email">Correo electrónico</label><input id="email" name="email"
               type="email" maxlength="100" autocomplete="email" required></div>
-          <div class="field full"><label for="telefono">TelÃ©fono</label><input id="telefono" name="telefono" type="tel"
+          <div class="field full"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel"
               maxlength="20" autocomplete="tel" required></div>
           <div class="field full" id="specialty-field" hidden><label for="especialidad">Especialidad del
               barbero</label><input id="especialidad" name="especialidad" type="text" maxlength="100"
-              placeholder="Ej. Cortes clÃ¡sicos y degradados"></div>
-          <div class="field full" id="barber-password-field" hidden><label for="barber-password">ContraseÃ±a de acceso
-              (mÃ­nimo 8 caracteres)</label><input id="barber-password" name="contrasena" type="password" minlength="8"
+              placeholder="Ej. Cortes clásicos y degradados"></div>
+          <div class="field full" id="barber-password-field" hidden><label for="barber-password">Contraseña de acceso
+              (mínimo 8 caracteres)</label><input id="barber-password" name="contrasena" type="password" minlength="8"
               autocomplete="new-password"><span class="field-hint" id="barber-password-hint"></span></div>
           <div class="field full" id="status-field" hidden><label for="activo">Estado</label><select id="activo"
               name="activo">
@@ -922,8 +936,8 @@
     </section>
   </div>
 
-  <!-- Controla la interacciÃ³n de los mÃ³dulos y la comunicaciÃ³n con las API PHP. -->
-  <!-- Los mÃ³dulos se cargan primero; common.js instala al final los eventos compartidos. -->
+  <!-- Controla la interacción de los módulos y la comunicación con las API PHP. -->
+  <!-- Los módulos se cargan primero; common.js instala al final los eventos compartidos. -->
   <script src="js/people.js?v=1"></script>
   <script src="js/session.js?v=1"></script>
   <script src="js/manual.js?v=1"></script>
@@ -933,8 +947,8 @@
   <script src="js/services.js?v=1"></script>
   <script src="js/appointments.js?v=1"></script>
   <script src="js/video.js?v=1"></script>
-  <script src="js/api.js?v=1"></script>
-  <script src="js/common.js?v=1"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/common.js?v=2"></script>
 </body>
 
 </html>

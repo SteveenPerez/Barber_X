@@ -1,4 +1,5 @@
 <?php
+// Expone utilidades para registrar errores. POO: no implementa pilares; delega en CalidadLogger (lineas 11 y 17).
 
 declare(strict_types=1);
 

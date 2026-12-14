@@ -1,4 +1,5 @@
 <?php
+// Convierte errores en respuestas HTTP JSON. POO: herencia en ApiResponseException, que extiende RuntimeException (linea 6).
 // Capa: controlador PHP que recibe solicitudes HTTP y delega al servicio.
 
 // Clase ApiResponseException utilizada por BARBER X para organizar esta responsabilidad.

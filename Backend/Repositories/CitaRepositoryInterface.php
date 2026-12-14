@@ -1,4 +1,5 @@
 <?php
+// Define las operaciones de acceso a citas. POO: abstraccion mediante el contrato (interfaz linea 9, metodo linea 12).
 
 declare(strict_types=1);
 

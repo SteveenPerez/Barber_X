@@ -1,4 +1,5 @@
 <?php
+// Carga clases del backend cuando se necesitan. POO: no aplica un pilar; el registro esta en la linea 9.
 
 declare(strict_types=1);
 

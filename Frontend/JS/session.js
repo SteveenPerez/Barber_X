@@ -1,4 +1,4 @@
-// Rol: navegación entre espacios según el rol y presentación de formularios de autenticación.
+// Rol: navegación entre espacios según el rol y presentación de formularios de autenticación. POO: no aplica; usa funciones, como setAdminModule (línea 7).
 // Relación: delega las cargas de datos a los demás módulos y actualiza la sesión/interfaz compartida.
 // Muestra el módulo administrativo elegido y dispara su carga correspondiente.
 // Entradas: module: clave del módulo; null devuelve a la lista de personas.

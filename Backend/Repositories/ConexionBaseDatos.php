@@ -1,4 +1,5 @@
 <?php
+// Abre la conexion PDO y ejecuta consultas. POO: encapsulamiento de la conexion (lineas 8 y 11) y de sentencias preparadas (lineas 91 y 93).
 // Capa: repositorio PHP que encapsula PDO y las sentencias SQL.
 
 require_once __DIR__ . '/../Config/EnvLoader.php';

@@ -1,4 +1,5 @@
 <?php
+// Guarda y consulta reportes de calidad. POO: abstraccion y polimorfismo en la interfaz (linea 12); encapsulamiento con conexion privada (linea 14).
 
 declare(strict_types=1);
 
