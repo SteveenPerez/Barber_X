@@ -87,6 +87,7 @@ async function loadManual(admin) {
     if (admin) {
       document.querySelector("#manual-title").value = manual.titulo || "Manual de usuario";
       document.querySelector("#manual-content").value = manual.contenido || "";
+      if (typeof refreshCharCounters === "function") refreshCharCounters(document.querySelector("#manual-form"));
     // Presenta el contenido en modo de lectura para el cliente.
     } else {
       document.querySelector("#client-manual-title").textContent = manual.titulo || "Manual de usuario";

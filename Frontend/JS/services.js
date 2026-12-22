@@ -68,7 +68,9 @@ function renderAdminServices() {
 // Uso: Al guardar o cancelar una edición.
 function resetServiceForm() {
   editingServiceId = null;
-  document.querySelector("#service-form").reset();
+  const serviceForm = document.querySelector("#service-form");
+  serviceForm.reset();
+  if (typeof clearFormValidation === "function") clearFormValidation(serviceForm);
   document.querySelector("#service-duration").value = "30";
   document.querySelector("#service-active").value = "1";
   document.querySelector("#service-form-title").textContent = "Agregar servicio";

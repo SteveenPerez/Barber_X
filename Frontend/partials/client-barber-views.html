@@ -1,4 +1,4 @@
-﻿  <!-- Contiene las pantallas de clientes y barberos. POO: no aplica; es estructura HTML (contenedor en linea 2). -->
+  <!-- Contiene las pantallas de clientes y barberos. POO: no aplica; es estructura HTML (contenedor en linea 2). -->
   <div class="client-app" id="client-app" hidden>
     <!-- El menú cambia entre catálogo, citas, ayuda y sugerencias del cliente. -->
     <!-- Bloque header: contiene la sección de interfaz identificada como client-header. -->
@@ -182,7 +182,7 @@
           revisarlo.</p>
         <p class="api-error" id="suggestion-error" role="alert" hidden></p>
         <!-- Bloque form: contiene la sección de interfaz identificada como suggestion-form. -->
-        <form id="suggestion-form" class="suggestion-form">
+        <form id="suggestion-form" class="suggestion-form" novalidate>
           <div class="quality-form-intro"><span class="quality-form-icon" aria-hidden="true">✦</span>
             <div>
               <h3>Cuéntanos qué pasó</h3>
@@ -196,9 +196,9 @@
                 <option value="error">Quiero reportar un error</option>
               </select></div>
             <div class="field"><label for="suggestion-title">Asunto</label><input id="suggestion-title" name="titulo"
-                maxlength="120" placeholder="Resume tu mensaje" required></div>
+                minlength="4" maxlength="120" placeholder="Resume tu mensaje" required></div>
             <div class="field quality-field-wide"><label for="suggestion-detail">Detalles</label><textarea
-                id="suggestion-detail" name="detalle" maxlength="2000" rows="5"
+                id="suggestion-detail" name="detalle" minlength="10" maxlength="2000" rows="5"
                 placeholder="Describe tu sugerencia o los pasos para reproducir el error..." required></textarea><span
                 class="field-hint">No incluyas contraseñas ni información confidencial.</span></div>
           </div>

@@ -1,4 +1,4 @@
-﻿      <!-- Reune documentos y reportes del administrador. POO: no aplica; es estructura HTML (seccion en linea 2). -->
+      <!-- Reune documentos y reportes del administrador. POO: no aplica; es estructura HTML (seccion en linea 2). -->
       <section class="content module-panel" id="admin-annexes" hidden>
         <div class="page-heading">
           <div>
@@ -355,7 +355,7 @@
           </section>
           <!-- Permite al administrador registrar una incidencia o sugerencia manual. -->
           <!-- Bloque form: contiene la sección de interfaz identificada como quality-admin-form. -->
-          <form id="quality-admin-form" class="quality-editor">
+          <form id="quality-admin-form" class="quality-editor" novalidate>
             <div class="quality-form-intro"><span class="quality-form-icon" aria-hidden="true">✦</span>
               <div>
                 <p class="eyebrow">Registro administrativo</p>
@@ -376,9 +376,9 @@
                   <option value="critica">Crítica</option>
                 </select></div>
               <div class="field quality-field-wide"><label for="quality-title">Título</label><input id="quality-title"
-                  name="titulo" maxlength="120" placeholder="Resume el error o la sugerencia" required></div>
+                  name="titulo" minlength="4" maxlength="120" placeholder="Resume el error o la sugerencia" required></div>
               <div class="field quality-field-wide"><label for="quality-detail">Detalle</label><textarea
-                  id="quality-detail" name="detalle" maxlength="2000" rows="4"
+                  id="quality-detail" name="detalle" minlength="10" maxlength="2000" rows="4"
                   placeholder="Agrega el contexto necesario para dar seguimiento..." required></textarea><span
                   class="field-hint">Máximo 2.000 caracteres. No incluyas contraseñas ni datos confidenciales.</span>
               </div>

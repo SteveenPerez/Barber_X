@@ -115,6 +115,7 @@ function openModal(person) {
   editingId = person ? person.id : null;
   const config = types[currentType];
   form.reset();
+  if (typeof clearFormValidation === "function") clearFormValidation(form);
   document.querySelector("#modal-title").textContent = person
     ? `Editar ${config.singular}`
     : currentType === "clientes" ? "Crear cliente" : `Agregar ${config.singular}`;
@@ -157,5 +158,6 @@ function openModal(person) {
 function closeModal() {
   backdrop.hidden = true;
   editingId = null;
+  if (typeof clearFormValidation === "function") clearFormValidation(form);
 }
 

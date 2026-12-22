@@ -99,6 +99,10 @@ function showLogin(message = "") {
 function showRegisterForm() {
   loginForm.hidden = true;
   registerForm.hidden = false;
+  if (typeof clearFormValidation === "function") {
+    clearFormValidation(loginForm);
+    clearFormValidation(registerForm);
+  }
   document.querySelector("#auth-title").textContent = "Crea tu cuenta";
   document.querySelector("#auth-subtitle").textContent = "Regístrate como cliente para conocer nuestros servicios.";
   document.querySelector("#auth-switch").innerHTML = "¿Ya tienes cuenta? <button type=\"button\" id=\"show-login\">Inicia sesión</button>";
@@ -165,6 +169,10 @@ function acceptTermsFromModal() {
 function showLoginForm() {
   registerForm.hidden = true;
   loginForm.hidden = false;
+  if (typeof clearFormValidation === "function") {
+    clearFormValidation(loginForm);
+    clearFormValidation(registerForm);
+  }
   document.querySelector("#auth-title").textContent = "Inicia sesión";
   document.querySelector("#auth-subtitle").textContent = "Ingresa para continuar a tu espacio.";
   document.querySelector("#auth-switch").innerHTML = "¿Aún no tienes cuenta? <button type=\"button\" id=\"show-register\">Regístrate aquí</button>";

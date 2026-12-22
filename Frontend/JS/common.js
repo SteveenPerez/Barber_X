@@ -334,10 +334,7 @@ search.addEventListener("input", render);
 
 // Regresa desde el registro al formulario para iniciar sesión.
 
-// Bloquea la entrada de caracteres no numéricos en el campo de teléfono del registro.
-document.querySelector("#register-phone").addEventListener("input", event => {
-  event.target.value = event.target.value.replace(/\D/g, "");
-});
+// La sanitización de teléfonos ahora se gestiona en validation.js (#register-phone y #telefono).
 // Atiende el evento de clic en el control #show-register.
 document.querySelector("#show-register").addEventListener("click", showRegisterForm);
 // Atiende el evento de clic en el enlace para abrir los terminos y condiciones.
@@ -364,6 +361,7 @@ document.querySelector("#refresh-barber-dashboard").addEventListener("click", lo
 // Atiende el evento de envio en el formulario de acceso.
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
+  if (!validateLoginForm()) return;
   const error = document.querySelector("#login-error");
   const button = loginForm.querySelector("button[type='submit']");
   button.disabled = true;
@@ -371,6 +369,7 @@ loginForm.addEventListener("submit", async event => {
   // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
   try {
     const data = Object.fromEntries(new FormData(loginForm));
+    data.identificador = String(data.identificador || "").trim();
     // POST ../backend/controllers/sesion.php; JSON con accion=login y credenciales del formulario. Respuesta: el JSON devuelve usuario/rol para actualizar el espacio o confirmar la accion de sesion.
     const result = await requestSession({ accion: "login", ...data });
     showWorkspace(result.usuario);
@@ -389,17 +388,16 @@ registerForm.addEventListener("submit", async event => {
   event.preventDefault();
   const error = document.querySelector("#register-error");
   const button = registerForm.querySelector("button[type='submit']");
-  // Valida que el usuario haya aceptado los terminos y condiciones antes de enviar.
-  const termsCheckbox = document.querySelector("#accept-terms");
-  if (!termsCheckbox.checked) {
-    error.textContent = "Debes leer y aceptar los Términos y Condiciones para crear tu cuenta.";
-    return;
-  }
-  button.disabled = true;
   error.textContent = "";
+  if (!validateRegisterForm()) return;
+  button.disabled = true;
   // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
   try {
     const data = Object.fromEntries(new FormData(registerForm));
+    data.nombre = String(data.nombre || "").trim().replace(/\s+/g, " ");
+    data.apellido = String(data.apellido || "").trim().replace(/\s+/g, " ");
+    data.email = String(data.email || "").trim();
+    data.telefono = String(data.telefono || "").trim();
     data.acepta_terminos = "1";
     // POST ../backend/controllers/sesion.php; JSON con accion=registro y datos del nuevo cliente. Respuesta: el JSON devuelve usuario/rol para actualizar el espacio o confirmar la accion de sesion.
     const result = await requestSession({ accion: "registro", ...data });
@@ -438,10 +436,11 @@ document.querySelectorAll("[data-logout]").forEach(button => {
 // Atiende el evento de envio en el formulario de personas.
 form.addEventListener("submit", async event => {
   event.preventDefault();
+  if (!validateUserModalForm(currentType)) return;
   const formData = new FormData(form);
   const data = {
-    nombre: String(formData.get("nombre")).trim(),
-    apellido: String(formData.get("apellido")).trim(),
+    nombre: String(formData.get("nombre")).trim().replace(/\s+/g, " "),
+    apellido: String(formData.get("apellido")).trim().replace(/\s+/g, " "),
     email: String(formData.get("email")).trim(),
     telefono: String(formData.get("telefono")).trim()
   };
@@ -657,10 +656,13 @@ document.querySelector("#refresh-services").addEventListener("click", loadAdminS
 // Atiende el evento de envio en el control #service-form.
 document.querySelector("#service-form").addEventListener("submit", async event => {
   event.preventDefault();
+  if (!validateServiceForm()) return;
   const formElement = event.currentTarget;
   const error = document.querySelector("#services-admin-error");
   const button = document.querySelector("#save-service");
   const payload = Object.fromEntries(new FormData(formElement));
+  payload.nombre = String(payload.nombre || "").trim();
+  payload.descripcion = String(payload.descripcion || "").trim();
   error.hidden = true;
   error.classList.remove("success");
   button.disabled = true;
@@ -708,6 +710,9 @@ document.querySelector("#admin-services-list").addEventListener("click", async e
     document.querySelector("#service-active").value = String(service.activo);
     document.querySelector("#save-service").textContent = "Guardar cambios";
     document.querySelector("#cancel-service-edit").hidden = false;
+    const serviceForm = document.querySelector("#service-form");
+    clearFormValidation(serviceForm);
+    refreshCharCounters(serviceForm);
     document.querySelector("#service-name").focus();
     return;
   }
@@ -747,22 +752,49 @@ document.querySelector("#admin-services-list").addEventListener("click", async e
 // Atiende el evento de envio en el control #video-form.
 document.querySelector("#video-form").addEventListener("submit", async event => {
   event.preventDefault();
+  if (!validateVideoForm()) return;
   const videoForm = event.currentTarget;
   const error = document.querySelector("#video-admin-error");
   const button = document.querySelector("#save-video");
+  const hasFile = videoForm.elements.video.files && videoForm.elements.video.files.length > 0;
   error.hidden = true;
   error.classList.remove("success");
   button.disabled = true;
+  button.textContent = hasFile ? "Subiendo... 0%" : "Guardando...";
   // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
   try {
-    // POST ../backend/controllers/video.php; FormData del formulario con el archivo y metadatos del video. Respuesta: se valida el JSON y luego se recarga el reproductor.
-    const response = await fetch("../backend/controllers/video.php", {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: new FormData(videoForm)
+    await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "../backend/controllers/video.php", true);
+      xhr.setRequestHeader("Accept", "application/json");
+      if (csrfToken) xhr.setRequestHeader("X-CSRF-Token", csrfToken);
+      if (hasFile) {
+        xhr.upload.addEventListener("progress", progressEvent => {
+          if (progressEvent.lengthComputable) {
+            const pct = Math.min(100, Math.round((progressEvent.loaded / progressEvent.total) * 100));
+            button.textContent = pct < 100 ? `Subiendo... ${pct}%` : "Procesando...";
+          }
+        });
+      }
+      xhr.addEventListener("load", () => {
+        let result;
+        try {
+          result = JSON.parse(xhr.responseText);
+        } catch {
+          reject(new Error(`El servidor respondió con un formato inesperado (HTTP ${xhr.status}). Revisa la configuración de PHP.`));
+          return;
+        }
+        if (xhr.status < 200 || xhr.status >= 300) {
+          reject(new Error(result.error || "No se pudo guardar el video."));
+          return;
+        }
+        resolve(result);
+      });
+      xhr.addEventListener("error", () => reject(new Error("No se pudo conectar con el servidor al subir el video.")));
+      xhr.send(new FormData(videoForm));
     });
-    await readJsonResponse(response);
     videoForm.elements.video.value = "";
+    clearFormValidation(videoForm);
     await loadVideo(true);
     // Conserva el error de la recarga sin reemplazarlo por un mensaje de exito.
     if (!error.hidden) return;
@@ -776,6 +808,7 @@ document.querySelector("#video-form").addEventListener("submit", async event => 
   // Restablece el estado transitorio tanto si la operación termina bien como si falla.
   } finally {
     button.disabled = false;
+    button.textContent = "Guardar video";
   }
 });
 
@@ -806,17 +839,22 @@ document.querySelector("#delete-video").addEventListener("click", async () => {
 // Atiende el evento de envio en el control #quality-admin-form.
 document.querySelector("#quality-admin-form").addEventListener("submit", async event => {
   event.preventDefault();
+  if (!validateQualityForm()) return;
   const formElement = event.currentTarget;
   const error = document.querySelector("#quality-admin-error");
   const button = document.querySelector("#quality-save");
+  const payload = Object.fromEntries(new FormData(formElement));
+  payload.titulo = String(payload.titulo || "").trim();
+  payload.detalle = String(payload.detalle || "").trim();
   error.hidden = true;
   error.classList.remove("success");
   button.disabled = true;
   // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
   try {
     // POST ../backend/controllers/calidad.php; JSON formado con los campos del formulario. Respuesta: el estado HTTP confirma el registro y la interfaz muestra el resultado.
-    await requestJson("../backend/controllers/calidad.php", "POST", Object.fromEntries(new FormData(formElement)));
+    await requestJson("../backend/controllers/calidad.php", "POST", payload);
     formElement.reset();
+    clearFormValidation(formElement);
     await loadQuality();
     // Conserva el error de la recarga sin reemplazarlo por un mensaje de exito.
     if (!error.hidden) return;
@@ -861,18 +899,23 @@ document.querySelector("#refresh-quality").addEventListener("click", loadQuality
 // Atiende el evento de envio en el control #suggestion-form.
 document.querySelector("#suggestion-form").addEventListener("submit", async event => {
   event.preventDefault();
+  if (!validateSuggestionForm()) return;
   const formElement = event.currentTarget;
   const error = document.querySelector("#suggestion-error");
   const button = document.querySelector("#suggestion-submit");
   const tipo = document.querySelector("#suggestion-type").value;
+  const payload = Object.fromEntries(new FormData(formElement));
+  payload.titulo = String(payload.titulo || "").trim();
+  payload.detalle = String(payload.detalle || "").trim();
   error.hidden = true;
   error.classList.remove("success");
   button.disabled = true;
   // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
   try {
     // POST ../backend/controllers/calidad.php; JSON formado con los campos del formulario. Respuesta: el estado HTTP confirma el registro y la interfaz muestra el resultado.
-    await requestJson("../backend/controllers/calidad.php", "POST", Object.fromEntries(new FormData(formElement)));
+    await requestJson("../backend/controllers/calidad.php", "POST", payload);
     formElement.reset();
+    clearFormValidation(formElement);
     error.textContent = tipo === "error"
       ? "Gracias por reportarlo. El equipo de BARBER X revisará el problema."
       : "Gracias por tu idea. El equipo de BARBER X la recibió para revisión.";
@@ -892,13 +935,20 @@ document.querySelector("#suggestion-form").addEventListener("submit", async even
 // Atiende el evento de envio en el control #manual-form.
 document.querySelector("#manual-form").addEventListener("submit", async event => {
   event.preventDefault();
+  if (!validateManualForm()) return;
+  const formElement = event.currentTarget;
+  const submitButton = formElement.querySelector("button[type='submit']");
   const error = document.querySelector("#manual-admin-error");
+  const payload = Object.fromEntries(new FormData(formElement));
+  payload.titulo = String(payload.titulo || "").trim();
+  payload.contenido = String(payload.contenido || "").trim();
   error.hidden = true;
   error.classList.remove("success");
+  if (submitButton) submitButton.disabled = true;
   // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
   try {
     // PUT ../backend/controllers/manual.php; JSON formado con los campos del formulario. Respuesta: el estado HTTP confirma el cambio del manual.
-    await requestJson("../backend/controllers/manual.php", "PUT", Object.fromEntries(new FormData(event.currentTarget)));
+    await requestJson("../backend/controllers/manual.php", "PUT", payload);
     error.textContent = "Manual guardado correctamente.";
     error.classList.add("success");
     error.hidden = false;
@@ -906,6 +956,9 @@ document.querySelector("#manual-form").addEventListener("submit", async event =>
   } catch (requestError) {
     error.textContent = requestError.message;
     error.hidden = false;
+  // Restablece el estado transitorio tanto si la operación termina bien como si falla.
+  } finally {
+    if (submitButton) submitButton.disabled = false;
   }
 });
 

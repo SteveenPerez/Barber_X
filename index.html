@@ -26,10 +26,10 @@
   <title>BARBER X</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=barber-x-1">
   <!-- Carga los estilos base, componentes, módulos y ajustes responsivos en ese orden. -->
-  <link rel="stylesheet" href="css/styles.css?v=neon-17">
-  <link rel="stylesheet" href="css/components.css?v=neon-11">
-  <link rel="stylesheet" href="css/modules.css?v=neon-12">
-  <link rel="stylesheet" href="css/responsive.css?v=neon-11">
+  <link rel="stylesheet" href="css/styles.css?v=neon-18">
+  <link rel="stylesheet" href="css/components.css?v=neon-18">
+  <link rel="stylesheet" href="css/modules.css?v=neon-18">
+  <link rel="stylesheet" href="css/responsive.css?v=neon-18">
 </head>
 
 <body>
@@ -85,7 +85,7 @@
       <p class="subtitle" id="auth-subtitle">Ingresa para continuar a tu espacio.</p>
       <!-- El formulario de acceso envía el identificador y la contraseña al módulo de sesión. -->
       <!-- Bloque form: contiene la sección de interfaz identificada como login-form. -->
-      <form id="login-form" method="post">
+      <form id="login-form" method="post" novalidate>
         <div class="field"><label for="login-identifier">Usuario o correo electrónico</label><input
             id="login-identifier" name="identificador" type="text" autocomplete="username" required></div>
         <div class="field"><label for="login-password">Contraseña</label><input id="login-password" name="contrasena"
@@ -95,20 +95,27 @@
       </form>
       <!-- El registro recoge los datos básicos y la contraseña de una cuenta de cliente. -->
       <!-- Bloque form: contiene la sección de interfaz identificada como register-form. -->
-      <form id="register-form" hidden>
+      <form id="register-form" hidden novalidate>
         <div class="form-grid">
           <div class="field"><label for="register-name">Nombre</label><input id="register-name" name="nombre"
-              type="text" maxlength="50" autocomplete="given-name" required></div>
+              type="text" minlength="2" maxlength="50" autocomplete="given-name" required></div>
           <div class="field"><label for="register-lastname">Apellido</label><input id="register-lastname"
-              name="apellido" type="text" maxlength="50" autocomplete="family-name" required></div>
+              name="apellido" type="text" minlength="2" maxlength="50" autocomplete="family-name" required></div>
           <div class="field full"><label for="register-email">Correo electrónico</label><input id="register-email"
               name="email" type="email" maxlength="100" autocomplete="email" required></div>
           <div class="field full"><label for="register-phone">Teléfono</label><input id="register-phone"
-              name="telefono" type="tel" maxlength="20" autocomplete="tel" pattern="[0-9]+" inputmode="numeric"
-              required></div>
+              name="telefono" type="tel" minlength="7" maxlength="15" autocomplete="tel" pattern="[0-9]{7,15}"
+              inputmode="numeric" required></div>
           <div class="field full"><label for="register-password">Contraseña (mínimo 8 caracteres)</label><input
               id="register-password" name="contrasena" type="password" minlength="8" autocomplete="new-password"
-              required></div>
+              required>
+            <div class="password-strength" id="register-password-strength" hidden aria-live="polite">
+              <div class="password-strength-track"><span id="register-password-bar"></span></div>
+              <span class="password-strength-label" id="register-password-label"></span>
+            </div>
+          </div>
+          <div class="field full"><label for="register-password-confirm">Confirmar contraseña</label><input
+              id="register-password-confirm" type="password" minlength="8" autocomplete="new-password" required></div>
         </div>
         <div class="terms-checkbox-wrap">
           <label class="terms-label" for="accept-terms">
@@ -673,7 +680,7 @@
         </article>
         <!-- Recibe los datos necesarios para crear o actualizar un servicio. -->
         <!-- Bloque form: contiene la sección de interfaz identificada como service-form. -->
-        <form id="service-form" class="service-editor">
+        <form id="service-form" class="service-editor" novalidate>
           <div class="service-editor-heading">
             <div>
               <h2 id="service-form-title">Agregar servicio</h2>
@@ -682,9 +689,9 @@
           </div>
           <div class="service-fields">
             <div class="field"><label for="service-name">Nombre</label><input id="service-name" name="nombre"
-                maxlength="100" required></div>
+                minlength="3" maxlength="100" required></div>
             <div class="field"><label for="service-price">Precio (COP)</label><input id="service-price" name="precio"
-                type="number" min="0" max="99999999.99" step="0.01" required></div>
+                type="number" min="1000" max="99999999" step="1" required></div>
             <div class="field"><label for="service-duration">Duración (minutos)</label><input id="service-duration"
                 name="duracion" type="number" min="5" max="720" step="5" value="30" required></div>
             <div class="field"><label for="service-active">Disponibilidad</label><select id="service-active"
@@ -873,10 +880,10 @@
         </section>
         <!-- Recibe el título, descripción y archivo del video de ayuda. -->
         <!-- Bloque form: contiene la sección de interfaz identificada como video-form. -->
-        <form id="video-form" class="video-editor">
+        <form id="video-form" class="video-editor" novalidate>
           <h2>Editar video</h2>
           <div class="field"><label for="video-title">Título</label><input id="video-title" name="titulo"
-              maxlength="120" required></div>
+              minlength="3" maxlength="120" required></div>
           <div class="field"><label for="video-description">Descripción</label><textarea id="video-description"
               name="descripcion" maxlength="2000" rows="3"></textarea></div>
           <div class="field"><label for="video-file">Video MP4 (opcional si solo editas el texto)</label><input
@@ -900,11 +907,11 @@
         <p class="api-error" id="manual-admin-error" role="alert" hidden></p>
         <!-- Permite actualizar el contenido del manual que consultan los clientes. -->
         <!-- Bloque form: contiene la sección de interfaz identificada como manual-form. -->
-        <form id="manual-form" class="manual-editor">
+        <form id="manual-form" class="manual-editor" novalidate>
           <div class="field"><label for="manual-title">Título</label><input id="manual-title" name="titulo"
-              maxlength="120" required></div>
+              minlength="3" maxlength="120" required></div>
           <div class="field"><label for="manual-content">Contenido</label><textarea id="manual-content" name="contenido"
-              maxlength="100000" rows="14" required></textarea></div>
+              minlength="15" maxlength="100000" rows="14" required></textarea></div>
           <div class="manual-actions"><button class="primary-button" type="submit">Guardar manual</button><button
               class="secondary-button" id="delete-manual" type="button">Eliminar manual</button></div>
         </form>
@@ -943,18 +950,18 @@
       </div>
       <!-- Este formulario reutilizable se completa para crear o editar un registro. -->
       <!-- Bloque form: contiene la sección de interfaz identificada como user-form. -->
-      <form id="user-form">
+      <form id="user-form" novalidate>
         <div class="form-grid">
           <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text"
-              maxlength="50" autocomplete="given-name" required></div>
+              minlength="2" maxlength="50" autocomplete="given-name" required></div>
           <div class="field"><label for="apellido">Apellido</label><input id="apellido" name="apellido" type="text"
-              maxlength="50" autocomplete="family-name" required></div>
+              minlength="2" maxlength="50" autocomplete="family-name" required></div>
           <div class="field full"><label for="email">Correo electrónico</label><input id="email" name="email"
               type="email" maxlength="100" autocomplete="email" required></div>
           <div class="field full"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel"
-              maxlength="20" autocomplete="tel" required></div>
+              minlength="7" maxlength="15" pattern="[0-9]{7,15}" inputmode="numeric" autocomplete="tel" required></div>
           <div class="field full" id="specialty-field" hidden><label for="especialidad">Especialidad del
-              barbero</label><input id="especialidad" name="especialidad" type="text" maxlength="100"
+              barbero</label><input id="especialidad" name="especialidad" type="text" minlength="3" maxlength="100"
               placeholder="Ej. Cortes clásicos y degradados"></div>
           <div class="field full" id="barber-password-field" hidden><label for="barber-password">Contraseña de acceso
               (mínimo 8 caracteres)</label><input id="barber-password" name="contrasena" type="password" minlength="8"
@@ -976,17 +983,18 @@
 
   <!-- Controla la interacción de los módulos y la comunicación con las API PHP. -->
   <!-- Los módulos se cargan primero; common.js instala al final los eventos compartidos. -->
-  <script src="js/people.js?v=neon-9"></script>
-  <script src="js/session.js?v=1"></script>
-  <script src="js/manual.js?v=1"></script>
+  <script src="js/people.js?v=neon-18"></script>
+  <script src="js/session.js?v=neon-18"></script>
+  <script src="js/manual.js?v=neon-18"></script>
   <script src="js/reports.js?v=neon-9"></script>
   <script src="js/quality.js?v=1"></script>
   <script src="js/barbers.js?v=1"></script>
-  <script src="js/services.js?v=neon-9"></script>
+  <script src="js/services.js?v=neon-18"></script>
   <script src="js/appointments.js?v=neon-9"></script>
-  <script src="js/video.js?v=1"></script>
+  <script src="js/video.js?v=neon-18"></script>
   <script src="js/api.js?v=2"></script>
-  <script src="js/common.js?v=neon-16"></script>
+  <script src="js/validation.js?v=neon-18"></script>
+  <script src="js/common.js?v=neon-18"></script>
 </body>
 
 </html>

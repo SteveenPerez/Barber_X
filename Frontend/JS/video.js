@@ -20,6 +20,7 @@ async function loadVideo(admin) {
     if (admin) {
       document.querySelector("#video-title").value = video.titulo || "";
       document.querySelector("#video-description").value = video.descripcion || "";
+      if (typeof refreshCharCounters === "function") refreshCharCounters(document.querySelector("#video-form"));
     }
     const available = Boolean(video.video_url);
     player.hidden = !available;
