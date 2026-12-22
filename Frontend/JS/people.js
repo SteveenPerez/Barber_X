@@ -37,6 +37,7 @@ function render() {
         <button class="icon-button delete" type="button" data-action="delete" data-id="${escapeHtml(person.id)}" aria-label="Eliminar a ${escapeHtml(person.name)}" title="Eliminar">⌫</button>
       </div></td>
     </tr>`).join("");
+  applyTablePagination(list, 10);
   const config = types[currentType];
   const activeCount = people.filter(person => person.status === "active").length;
   document.querySelector("#empty-state").hidden = visiblePeople.length > 0;

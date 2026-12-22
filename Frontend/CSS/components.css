@@ -1,4 +1,4 @@
-﻿/* Reune los estilos de componentes. POO: no aplica; .table-wrap (linea 8) es un selector CSS, no una clase de objeto. */
+/* Reune los estilos de componentes. POO: no aplica; .table-wrap (linea 8) es un selector CSS, no una clase de objeto. */
 @import url("./components-modals.css");
 
 /* Componentes compartidos del área de gestión: tablas, formularios, diálogos y catálogo cliente.
@@ -505,17 +505,200 @@ tbody tr:hover {
   min-height: 100vh;
   place-items: center;
   padding: 24px;
-  background: radial-gradient(ellipse at 50% 0%, #302719 0, var(--bg) 52%);
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo decorativo temático de barbería con postes neón y siluetas animadas. */
+.barber-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 224, 27, 0.025) 0 1px,
+    transparent 1px 28px
+  );
+}
+
+.barber-pole {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 240px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 27, 0.45);
+  background: #141411;
+  overflow: hidden;
+  box-shadow: 0 0 28px rgba(255, 224, 27, 0.28), inset 0 0 10px rgba(255, 224, 27, 0.18);
+}
+
+.barber-pole::before,
+.barber-pole::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 12px;
+  background: linear-gradient(90deg, #1b1b17, var(--gold), #1b1b17);
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(255, 224, 27, 0.4);
+}
+
+.barber-pole::before {
+  top: 0;
+  border-radius: 999px 999px 4px 4px;
+}
+
+.barber-pole::after {
+  bottom: 0;
+  border-radius: 4px 4px 999px 999px;
+}
+
+.barber-pole span {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -80px;
+  bottom: -80px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffe01b 0 12px,
+    #141411 12px 24px,
+    #fff275 24px 28px,
+    #141411 28px 40px
+  );
+  animation: barberPoleSpin 2.6s linear infinite;
+}
+
+.barber-pole.pole-left {
+  left: max(4%, 28px);
+}
+
+.barber-pole.pole-right {
+  right: max(4%, 28px);
+}
+
+.barber-pole.pole-right span {
+  animation-direction: reverse;
+}
+
+.barber-motif {
+  position: absolute;
+  stroke: var(--gold);
+  opacity: 0.15;
+  filter: drop-shadow(0 0 12px rgba(255, 224, 27, 0.35));
+  animation: motifFloat 6s ease-in-out infinite;
+}
+
+.motif-scissors {
+  top: 10%;
+  left: 11%;
+  width: clamp(96px, 12vw, 156px);
+  height: auto;
+}
+
+.motif-razor {
+  bottom: 9%;
+  right: 11%;
+  width: clamp(92px, 11vw, 148px);
+  height: auto;
+  animation-delay: -3s;
+}
+
+@keyframes barberPoleSpin {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(56.56px);
+  }
+}
+
+@keyframes motifFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Bloque de estilos para .login-card: aplica su presentación visual. */
 .login-card {
+  position: relative;
+  z-index: 1;
   width: min(100%, 440px);
   padding: 34px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 224, 27, 0.24);
   border-radius: 15px;
-  background: #191917;
-  box-shadow: 0 25px 90px #0007;
+  background: rgba(21, 21, 18, 0.84);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 224, 27, 0.08);
+  overflow: hidden;
+  animation: loginCardIn 0.45s ease-out both;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  box-shadow: 0 0 16px var(--gold);
+  transition: left 0.32s ease, right 0.32s ease, box-shadow 0.32s ease;
+}
+
+.login-card:hover,
+.login-card:focus-within {
+  transform: translateY(-4px) scale(1.018);
+  border-color: rgba(255, 224, 27, 0.58);
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.8), 0 0 56px rgba(255, 224, 27, 0.24), inset 0 0 22px rgba(255, 224, 27, 0.06);
+}
+
+.login-card:hover::before,
+.login-card:focus-within::before {
+  left: 6%;
+  right: 6%;
+  box-shadow: 0 0 24px var(--gold), 0 0 42px rgba(255, 224, 27, 0.45);
+}
+
+@media (max-width: 720px) {
+  .barber-pole {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barber-pole span,
+  .barber-motif,
+  .login-card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .login-card:hover,
+  .login-card:focus-within {
+    transform: none !important;
+  }
 }
 
 /* Bloque de estilos para .login-brand: aplica su presentación visual. */

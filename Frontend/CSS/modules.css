@@ -977,3 +977,306 @@
   scroll-margin-top: 20px;
 }
 
+/* Realce visual neón, glassmorphism y animaciones para los paneles internos (admin, cliente y barbero). */
+.stat-card,
+.quality-stat,
+.dashboard-stat,
+.dashboard-card,
+.dashboard-cancellations-card,
+.dashboard-services-card,
+.dashboard-status-chart,
+.dashboard-trend-card,
+.dashboard-upcoming-card,
+.client-registrations-card,
+.services-popularity-card,
+.upcoming-item,
+.shop-card,
+.service-card,
+.service-editor,
+.video-viewer,
+.video-editor,
+.manual-editor,
+.booking-form,
+.booking-calendar,
+.booking-message,
+.annex-card,
+.annex-panel,
+.annex-tab,
+.annex-diagram,
+.annex-diagram-card,
+.annex-sql-preview,
+.annex-doc-preview,
+.appointment-filter,
+.quality-editor,
+.suggestion-form,
+.table-wrap,
+.barber-schedule,
+.pac-section,
+.manual-content,
+.quality-records-section {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.stat-card:hover,
+.quality-stat:hover,
+.dashboard-stat:hover,
+.dashboard-card:hover,
+.dashboard-cancellations-card:hover,
+.dashboard-services-card:hover,
+.dashboard-status-chart:hover,
+.dashboard-trend-card:hover,
+.dashboard-upcoming-card:hover,
+.client-registrations-card:hover,
+.services-popularity-card:hover,
+.upcoming-item:hover,
+.shop-card:hover,
+.service-card:hover,
+.service-card:focus-within,
+.service-editor:hover,
+.service-editor:focus-within,
+.video-editor:hover,
+.video-editor:focus-within,
+.manual-editor:hover,
+.manual-editor:focus-within,
+.booking-form:hover,
+.booking-form:focus-within,
+.booking-calendar:hover,
+.booking-message:hover,
+.annex-card:hover,
+.annex-tab:hover,
+.annex-diagram:hover,
+.annex-diagram-card:hover,
+.annex-sql-preview:hover,
+.annex-doc-preview:hover,
+.appointment-filter:hover,
+.quality-editor:hover,
+.quality-editor:focus-within,
+.suggestion-form:hover,
+.suggestion-form:focus-within {
+  transform: translateY(-3px) scale(1.014);
+  border-color: rgba(255, 224, 27, 0.65);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 224, 27, 0.24), inset 0 0 18px rgba(255, 224, 27, 0.05);
+}
+
+.table-wrap:hover,
+.barber-schedule:hover,
+.pac-section:hover,
+.manual-content:hover,
+.quality-records-section:hover,
+.video-viewer:hover,
+.annex-panel:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: rgba(255, 224, 27, 0.65);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 224, 27, 0.24), inset 0 0 18px rgba(255, 224, 27, 0.05);
+}
+
+.nav-item {
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-item:hover {
+  transform: translateX(4px);
+  color: var(--gold-light);
+  background: rgba(255, 224, 27, 0.08);
+}
+
+.nav-item.active {
+  box-shadow: inset 3px 0 0 var(--gold), 0 0 18px rgba(255, 224, 27, 0.14);
+}
+
+.client-tab {
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.client-tab:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 224, 27, 0.48);
+  color: var(--gold-light);
+  box-shadow: 0 0 14px rgba(255, 224, 27, 0.16);
+}
+
+.client-tab.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(255, 224, 27, 0.22);
+}
+
+.secondary-button,
+.icon-button {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.secondary-button:hover,
+.icon-button:hover {
+  transform: translateY(-1px) scale(1.02);
+  border-color: rgba(255, 224, 27, 0.55);
+  box-shadow: 0 0 16px rgba(255, 224, 27, 0.2);
+}
+
+.modal,
+.terms-modal {
+  background: rgba(21, 21, 18, 0.9);
+  backdrop-filter: blur(18px);
+  border-color: rgba(255, 224, 27, 0.28);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78), 0 0 42px rgba(255, 224, 27, 0.12);
+}
+
+tbody tr {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 224, 27, 0.08);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+/* Paginación de tablas (10 registros por página) */
+.table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  background: rgba(17, 17, 15, 0.65);
+}
+
+.pagination-info {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-btn {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel-soft);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 14px rgba(255, 224, 27, 0.22);
+}
+
+.pagination-btn.active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #19150e;
+  box-shadow: 0 0 16px rgba(255, 224, 27, 0.38);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .quality-stat,
+  .dashboard-stat,
+  .dashboard-card,
+  .dashboard-cancellations-card,
+  .dashboard-services-card,
+  .dashboard-status-chart,
+  .dashboard-trend-card,
+  .dashboard-upcoming-card,
+  .client-registrations-card,
+  .services-popularity-card,
+  .upcoming-item,
+  .shop-card,
+  .service-card,
+  .service-editor,
+  .video-viewer,
+  .video-editor,
+  .manual-editor,
+  .booking-form,
+  .booking-calendar,
+  .booking-message,
+  .annex-card,
+  .annex-panel,
+  .annex-tab,
+  .annex-diagram,
+  .annex-diagram-card,
+  .annex-sql-preview,
+  .annex-doc-preview,
+  .appointment-filter,
+  .quality-editor,
+  .suggestion-form,
+  .table-wrap,
+  .barber-schedule,
+  .pac-section,
+  .manual-content,
+  .quality-records-section,
+  .nav-item,
+  .client-tab,
+  .secondary-button,
+  .icon-button,
+  tbody tr {
+    transition: none !important;
+  }
+  .stat-card:hover,
+  .quality-stat:hover,
+  .dashboard-stat:hover,
+  .dashboard-card:hover,
+  .dashboard-cancellations-card:hover,
+  .dashboard-services-card:hover,
+  .dashboard-status-chart:hover,
+  .dashboard-trend-card:hover,
+  .dashboard-upcoming-card:hover,
+  .client-registrations-card:hover,
+  .services-popularity-card:hover,
+  .upcoming-item:hover,
+  .shop-card:hover,
+  .service-card:hover,
+  .service-card:focus-within,
+  .service-editor:hover,
+  .service-editor:focus-within,
+  .video-editor:hover,
+  .video-editor:focus-within,
+  .manual-editor:hover,
+  .manual-editor:focus-within,
+  .booking-form:hover,
+  .booking-form:focus-within,
+  .booking-calendar:hover,
+  .booking-message:hover,
+  .annex-card:hover,
+  .annex-tab:hover,
+  .annex-diagram:hover,
+  .annex-diagram-card:hover,
+  .annex-sql-preview:hover,
+  .annex-doc-preview:hover,
+  .appointment-filter:hover,
+  .quality-editor:hover,
+  .quality-editor:focus-within,
+  .suggestion-form:hover,
+  .suggestion-form:focus-within,
+  .table-wrap:hover,
+  .barber-schedule:hover,
+  .pac-section:hover,
+  .manual-content:hover,
+  .quality-records-section:hover,
+  .video-viewer:hover,
+  .annex-panel:hover,
+  .nav-item:hover,
+  .client-tab:hover,
+  .secondary-button:hover,
+  .icon-button:hover {
+    transform: none !important;
+  }
+}
+

@@ -259,6 +259,7 @@ function renderAppointments(appointments, admin) {
       return `<tr><td class="appointment-id">#${escapeHtml(appointment.id)}</td><td>${escapeHtml(appointment.servicio)}</td><td>${escapeHtml(appointment.barbero)}</td><td>${escapeHtml(formatDate(appointment.fecha_hora))}</td><td>${currency(appointment.precio)}</td><td><span class="status ${statusClass(appointment.estado)}">${escapeHtml(normalizeAppointmentStatus(appointment.estado))}</span></td><td>${actions}</td></tr>`;
     }).join("");
   }
+  applyTablePagination(body, 10);
   empty.hidden = appointments.length > 0;
 }
 

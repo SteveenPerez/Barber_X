@@ -26,21 +26,46 @@
   <title>BARBER X</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=barber-x-1">
   <!-- Carga los estilos base, componentes, módulos y ajustes responsivos en ese orden. -->
-  <link rel="stylesheet" href="css/styles.css?v=barber-docs-1">
-  <link rel="stylesheet" href="css/components.css?v=1">
-  <link rel="stylesheet" href="css/modules.css?v=1">
-  <link rel="stylesheet" href="css/responsive.css?v=1">
+  <link rel="stylesheet" href="css/styles.css?v=neon-9">
+  <link rel="stylesheet" href="css/components.css?v=neon-9">
+  <link rel="stylesheet" href="css/modules.css?v=neon-9">
+  <link rel="stylesheet" href="css/responsive.css?v=neon-9">
 </head>
 
 <body>
   <!-- Presenta los formularios para iniciar sesión o crear una cuenta de cliente. -->
   <script>function loadHtmlPartial(u) { var x = new XMLHttpRequest(); x.open("GET", u, false); x.send(null); return x.status === 200 || x.status === 0 ? x.responseText : ""; }</script>
-  <div class="login-screen" id="login-screen">
+  <div class="splash-screen" id="splash-screen" role="button" tabindex="0" aria-label="Omitir animación de inicio">
+    <div class="splash-content">
+      <div class="splash-emblem" aria-hidden="true">B</div>
+      <div class="splash-title">BARBER <span>X</span></div>
+      <div class="splash-bar" aria-hidden="true"><span></span></div>
+      <p class="splash-hint">Haz clic para omitir</p>
+    </div>
+  </div>
+  <div class="login-screen" id="login-screen" hidden>
+    <div class="barber-bg" aria-hidden="true">
+      <div class="barber-pole pole-left"><span></span></div>
+      <div class="barber-pole pole-right"><span></span></div>
+      <svg class="barber-motif motif-scissors" viewBox="0 0 120 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="34" cy="34" r="14"/>
+        <circle cx="34" cy="86" r="14"/>
+        <line x1="45" y1="43" x2="104" y2="88"/>
+        <line x1="45" y1="77" x2="104" y2="32"/>
+        <circle cx="67" cy="60" r="3"/>
+      </svg>
+      <svg class="barber-motif motif-razor" viewBox="0 0 120 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 82 L68 32 L92 56 L42 106 Z"/>
+        <line x1="28" y1="92" x2="78" y2="42"/>
+        <path d="M68 32 L82 18 C88 12 98 12 104 18 L108 22"/>
+        <circle cx="72" cy="36" r="3"/>
+      </svg>
+    </div>
     <!-- Bloque section: contiene la sección de interfaz identificada como login-card. -->
     <section class="login-card">
       <div class="login-brand">
         <div class="brand-mark" aria-hidden="true">B</div>
-        <div class="brand-name">BARBER X <span>X</span></div>
+        <div class="brand-name">BARBER <span>X</span></div>
       </div>
       <p class="eyebrow">Bienvenido a BARBER x</p>
       <h1 id="auth-title">Inicia sesión</h1>
@@ -938,17 +963,17 @@
 
   <!-- Controla la interacción de los módulos y la comunicación con las API PHP. -->
   <!-- Los módulos se cargan primero; common.js instala al final los eventos compartidos. -->
-  <script src="js/people.js?v=1"></script>
+  <script src="js/people.js?v=neon-9"></script>
   <script src="js/session.js?v=1"></script>
   <script src="js/manual.js?v=1"></script>
-  <script src="js/reports.js?v=1"></script>
+  <script src="js/reports.js?v=neon-9"></script>
   <script src="js/quality.js?v=1"></script>
   <script src="js/barbers.js?v=1"></script>
-  <script src="js/services.js?v=1"></script>
-  <script src="js/appointments.js?v=1"></script>
+  <script src="js/services.js?v=neon-9"></script>
+  <script src="js/appointments.js?v=neon-9"></script>
   <script src="js/video.js?v=1"></script>
   <script src="js/api.js?v=2"></script>
-  <script src="js/common.js?v=2"></script>
+  <script src="js/common.js?v=neon-9"></script>
 </body>
 
 </html>

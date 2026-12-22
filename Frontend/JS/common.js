@@ -931,16 +931,61 @@ document.querySelector("#delete-manual").addEventListener("click", async () => {
   }
 });
 
+// Coordina la pantalla de inicio animada con la verificación de sesión activa.
+const splashScreen = document.querySelector("#splash-screen");
+let sessionResolved = false;
+let sessionUser = null;
+let sessionError = "";
+let splashDone = !splashScreen;
+let revealed = false;
+
+function revealApp() {
+  if (!sessionResolved || !splashDone || revealed) return;
+  revealed = true;
+  if (sessionUser) showWorkspace(sessionUser);
+  else showLogin(sessionError);
+}
+
+if (splashScreen) {
+  let splashClosing = false;
+  const finishSplash = () => {
+    if (splashDone) return;
+    splashDone = true;
+    splashScreen.hidden = true;
+    revealApp();
+  };
+  const closeSplash = (immediate = false) => {
+    if (splashDone || (splashClosing && !immediate)) return;
+    clearTimeout(splashTimer);
+    if (immediate) {
+      finishSplash();
+      return;
+    }
+    splashClosing = true;
+    splashScreen.classList.add("is-leaving");
+    setTimeout(finishSplash, 280);
+  };
+  const splashTimer = setTimeout(() => closeSplash(false), 1600);
+  splashScreen.addEventListener("click", () => closeSplash(true));
+  splashScreen.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
+      event.preventDefault();
+      closeSplash(true);
+    }
+  });
+}
+
 // Verifica si ya existe una sesión activa y abre el espacio correspondiente.
 // GET sin data consulta la sesion; POST con data envia JSON al controlador de sesion. La respuesta JSON se valida y se devuelve al modulo.
 requestSession().then(result => {
-  // Abre el espacio de la sesion o muestra el acceso si no hay usuario.
-  if (result.usuario) showWorkspace(result.usuario);
-  // Muestra el acceso cuando el servidor no devuelve una sesión activa.
-  else showLogin();
+  sessionUser = result.usuario || null;
+  sessionResolved = true;
+  revealApp();
 }).catch(error => {
   console.error("No se pudo verificar la sesión.", error);
-  showLogin("No fue posible conectar con el servidor. Recarga la página e inténtalo de nuevo.");
+  sessionError = "No fue posible conectar con el servidor. Recarga la página e inténtalo de nuevo.";
+  sessionResolved = true;
+  revealApp();
 });
 // Lee y valida una respuesta HTTP JSON, convirtiendo errores del servidor en excepciones legibles.
 // Entradas: response: objeto Response de fetch.
@@ -1034,5 +1079,73 @@ function escapeHtml(value) {
 // Uso: Al renderizar filas de personas.
 function initials(name) {
   return name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase();
+}
+
+// Estado de paginación en cliente por tabla (10 filas por página).
+const tablePaginationState = {};
+
+// Pagina las filas de un <tbody> en bloques de pageSize elementos y muestra controles en .table-wrap.
+function applyTablePagination(tbody, pageSize = 10) {
+  if (!tbody) return;
+  const rows = Array.from(tbody.querySelectorAll(":scope > tr"));
+  const key = tbody.id || "default-table";
+  const wrap = tbody.closest(".table-wrap");
+  if (!tablePaginationState[key] || tablePaginationState[key].count !== rows.length) {
+    tablePaginationState[key] = { page: 1, count: rows.length };
+  }
+  const state = tablePaginationState[key];
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+  if (state.page > totalPages) state.page = totalPages;
+  if (state.page < 1) state.page = 1;
+
+  const updateView = () => {
+    const start = (state.page - 1) * pageSize;
+    const end = start + pageSize;
+    rows.forEach((row, index) => {
+      row.hidden = index < start || index >= end;
+    });
+    if (!wrap) return;
+    let bar = wrap.querySelector(`.table-pagination[data-for="${key}"]`);
+    if (rows.length <= pageSize) {
+      if (bar) {
+        bar.hidden = true;
+        bar.innerHTML = "";
+      }
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "table-pagination";
+      bar.dataset.for = key;
+      const footer = wrap.querySelector(".table-footer");
+      if (footer) wrap.insertBefore(bar, footer);
+      else wrap.appendChild(bar);
+    }
+    bar.hidden = false;
+    const showingFrom = start + 1;
+    const showingTo = Math.min(end, rows.length);
+    const pageButtons = Array.from({ length: totalPages }, (_, i) => {
+      const pageNum = i + 1;
+      const isActive = pageNum === state.page;
+      return `<button class="pagination-btn${isActive ? " active" : ""}" type="button" data-page="${pageNum}"${isActive ? ' aria-current="page"' : ""}>${pageNum}</button>`;
+    }).join("");
+    bar.innerHTML = `
+      <span class="pagination-info">Mostrando ${showingFrom}–${showingTo} de ${rows.length}</span>
+      <div class="pagination-controls" role="navigation" aria-label="Paginación">
+        <button class="pagination-btn" type="button" data-page="${state.page - 1}"${state.page === 1 ? " disabled" : ""}>Anterior</button>
+        ${pageButtons}
+        <button class="pagination-btn" type="button" data-page="${state.page + 1}"${state.page === totalPages ? " disabled" : ""}>Siguiente</button>
+      </div>`;
+    bar.querySelectorAll(".pagination-btn[data-page]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextPage = Number(btn.dataset.page);
+        if (nextPage < 1 || nextPage > totalPages || nextPage === state.page) return;
+        state.page = nextPage;
+        updateView();
+      });
+    });
+  };
+
+  updateView();
 }
 

@@ -493,7 +493,7 @@
   border: 1px solid var(--line);
   border-radius: 11px;
   background:
-    radial-gradient(ellipse at top left, rgb(215 174 99 / 7%), transparent 48%),
+    radial-gradient(ellipse at top left, rgb(255 224 27 / 7%), transparent 48%),
     var(--panel);
   box-shadow: 0 16px 36px rgb(0 0 0 / 14%);
 }
@@ -649,7 +649,7 @@
   border: 1px solid #3a372e;
   border-radius: 15px;
   background:
-    radial-gradient(ellipse at top left, rgb(215 174 99 / 8%), transparent 50%),
+    radial-gradient(ellipse at top left, rgb(255 224 27 / 8%), transparent 50%),
     linear-gradient(145deg, #1d1d19, #171715);
   box-shadow: 0 20px 50px rgb(0 0 0 / 18%), inset 0 1px 0 rgb(255 255 255 / 3%);
 }
@@ -698,8 +698,8 @@
 .suggestion-form textarea:focus,
 /* Bloque de estilos para .quality-editor textarea:focus: aplica su presentación visual. */
 .quality-editor textarea:focus {
-  border-color: #9e8049;
-  box-shadow: 0 0 0 3px #d7ae6318;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 224, 27, 0.16);
 }
 
 /* Estos ajustes adicionales compactan los indicadores de calidad en ventanas medianas. */

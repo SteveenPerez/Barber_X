@@ -19,6 +19,7 @@ function renderReportHistory(reports) {
       <td><a class="secondary-button report-download" href="../backend/controllers/reportes.php?id=${encodeURIComponent(report.id)}">Descargar Excel</a></td>
     </tr>`;
   }).join("");
+  applyTablePagination(body, 10);
   document.querySelector("#report-history-empty").hidden = reports.length > 0;
 }
 

@@ -10,8 +10,9 @@
   --line: #30302b;
   --text: #f4f2ec;
   --muted: #92918a;
-  --gold: #d7ae63;
-  --gold-light: #edcf91;
+  --gold: #ffe01b;
+  --gold-light: #fff275;
+  --gold-glow: rgba(255, 224, 27, 0.45);
   --green: #79c49a;
   --red: #e58b7e;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -33,6 +34,45 @@ body {
   min-height: 100vh;
   color: var(--text);
   background: var(--bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Resplandor ambiental neón difuminado en toda la página (sin bandas de gradiente). */
+body::before {
+  content: "";
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  width: 680px;
+  height: 520px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(255, 224, 27, 0.11);
+  filter: blur(160px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Capa de dithering ultrafino para eliminar el banding (trazos/escalones) de 8 bits en transiciones oscuras. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+#admin-app,
+#client-app,
+#barber-app,
+.login-screen {
+  position: relative;
+  z-index: 1;
 }
 
 button,
@@ -300,6 +340,8 @@ h1 {
 
 /* Bloque de estilos para .primary-button: aplica su presentación visual. */
 .primary-button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   min-height: 42px;
   align-items: center;
@@ -312,13 +354,41 @@ h1 {
   background: var(--gold);
   font-size: 12px;
   font-weight: 700;
-  transition: background .18s, transform .18s;
+  box-shadow: 0 0 18px rgba(255, 224, 27, 0.24);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.48s ease;
+  pointer-events: none;
 }
 
 /* Bloque de estilos para .primary-button:hover: aplica su presentación visual. */
 .primary-button:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   background: var(--gold-light);
+  box-shadow: 0 0 28px rgba(255, 224, 27, 0.52), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.primary-button:hover::after {
+  left: 140%;
+}
+
+.primary-button:active {
+  transform: translateY(0) scale(0.985);
 }
 
 /* Bloque de estilos para .stats: aplica su presentación visual. */
@@ -1084,13 +1154,30 @@ h1 {
   font-size: 12px;
 }
 
+.search,
+.field input,
+.field select,
+.field textarea {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.search:hover,
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  transform: translateY(-1px) scale(1.012);
+  border-color: rgba(255, 224, 27, 0.55);
+  box-shadow: 0 0 0 2px rgba(255, 224, 27, 0.12), 0 0 14px rgba(255, 224, 27, 0.16);
+}
+
 .search:focus,
 .field input:focus,
 .field select:focus,
 /* Bloque de estilos para .field textarea:focus: aplica su presentación visual. */
 .field textarea:focus {
-  border-color: #9e8049;
-  box-shadow: 0 0 0 3px #d7ae6318;
+  transform: translateY(-1px) scale(1.016);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 224, 27, 0.2), 0 0 22px rgba(255, 224, 27, 0.28);
 }
 
 /* Bloque de estilos para .api-error: aplica su presentación visual. */
@@ -1110,5 +1197,180 @@ h1 {
   border-color: #355b43;
   color: #9dd9b2;
   background: #19271e;
+}
+
+/* Pantalla de inicio animada (splash) con el símbolo de Barber X. */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.splash-screen::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(255, 224, 27, 0.24);
+  filter: blur(120px);
+  pointer-events: none;
+  animation: splashGlowDrift 2.2s ease-in-out infinite alternate;
+}
+
+.splash-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.splash-screen.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  animation: splashFadeUp 0.55s ease-out both;
+}
+
+.splash-emblem {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  border: 2px solid var(--gold);
+  background: #151513;
+  color: var(--gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  text-shadow: 0 0 18px var(--gold-glow);
+  box-shadow: 0 0 28px var(--gold-glow), inset 0 0 14px rgba(255, 224, 27, 0.14);
+  animation: splashPulse 1.6s ease-in-out infinite;
+}
+
+.splash-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--text);
+}
+
+.splash-title span {
+  color: var(--gold);
+  text-shadow: 0 0 14px var(--gold-glow);
+}
+
+.splash-bar {
+  width: 120px;
+  height: 2px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.splash-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  transform-origin: left center;
+  animation: splashProgress 1.6s linear forwards;
+}
+
+.splash-hint {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashGlowDrift {
+  from {
+    transform: translate(-18px, -12px) scale(0.92);
+    opacity: 0.75;
+  }
+  to {
+    transform: translate(18px, 12px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes splashPulse {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(255, 224, 27, 0.34), inset 0 0 12px rgba(255, 224, 27, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(255, 224, 27, 0.62), inset 0 0 18px rgba(255, 224, 27, 0.22);
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-screen,
+  .splash-screen::before,
+  .splash-content,
+  .splash-emblem,
+  .splash-bar span,
+  .search,
+  .field input,
+  .field select,
+  .field textarea {
+    animation: none !important;
+    transition: none !important;
+  }
+  .search:hover,
+  .search:focus,
+  .field input:hover,
+  .field input:focus,
+  .field select:hover,
+  .field select:focus,
+  .field textarea:hover,
+  .field textarea:focus {
+    transform: none !important;
+  }
 }
 

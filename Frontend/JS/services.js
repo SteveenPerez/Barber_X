@@ -58,6 +58,7 @@ function renderAdminServices() {
         <button class="icon-button" type="button" data-service-action="toggle" data-service-id="${escapeHtml(service.id)}" aria-label="${Number(service.activo) === 1 ? "Pausar" : "Activar"} ${escapeHtml(service.nombre)}" title="${Number(service.activo) === 1 ? "Pausar" : "Activar"}">${Number(service.activo) === 1 ? "Ⅱ" : "▶"}</button>
       </div></td>
     </tr>`).join("");
+  applyTablePagination(body, 10);
   document.querySelector("#admin-services-empty").hidden = adminServices.length > 0;
 }
 
