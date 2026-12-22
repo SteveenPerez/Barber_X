@@ -1221,25 +1221,6 @@ h1 {
   transition: opacity 0.28s ease, visibility 0.28s ease;
 }
 
-.splash-screen::before,
-.splash-screen::after {
-  content: "";
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 224, 27, 0.45);
-  box-shadow: 0 0 18px rgba(255, 224, 27, 0.28);
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform, opacity;
-  animation: splashRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.splash-screen::after {
-  animation-delay: 0.8s;
-}
-
 .splash-screen.is-leaving {
   opacity: 0;
   visibility: hidden;
@@ -1263,6 +1244,24 @@ h1 {
   height: 112px;
   display: grid;
   place-items: center;
+}
+
+.splash-stage::before,
+.splash-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 27, 0.45);
+  box-shadow: 0 0 18px rgba(255, 224, 27, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+  animation: splashRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.splash-stage::after {
+  animation-delay: 0.8s;
 }
 
 .splash-ring {
@@ -1358,11 +1357,11 @@ h1 {
 
 @keyframes splashRipple {
   from {
-    transform: scale(0.85);
+    transform: scale(1);
     opacity: 0.75;
   }
   to {
-    transform: scale(2.35);
+    transform: scale(2.4);
     opacity: 0;
   }
 }
@@ -1414,8 +1413,8 @@ h1 {
     display: none !important;
   }
   .splash-screen,
-  .splash-screen::before,
-  .splash-screen::after,
+  .splash-stage::before,
+  .splash-stage::after,
   .splash-content,
   .splash-ring,
   .scissor-blade-top,
