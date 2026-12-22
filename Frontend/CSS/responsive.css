@@ -740,3 +740,406 @@
     flex-direction: column;
   }
 }
+
+/* ==========================================================================
+   Bloque 2 — Diseño responsive completo (drawer móvil, pestañas deslizables,
+   tablas en tarjetas, paginación truncada, modales seguros y soporte táctil)
+   ========================================================================== */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mobile-menu-btn,
+.sidebar-close-btn {
+  display: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 200ms ease-out, color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out;
+}
+
+.mobile-menu-btn:hover,
+.mobile-menu-btn:focus-visible,
+.sidebar-close-btn:hover,
+.sidebar-close-btn:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 14px rgba(255, 224, 27, 0.25);
+  outline: none;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.sidebar-backdrop[hidden] {
+  display: none !important;
+}
+
+/* Capas y altura segura en modales para pantallas bajas u horizontales. */
+.modal-backdrop {
+  z-index: 200;
+}
+
+.booking-message-backdrop {
+  z-index: 210;
+}
+
+.terms-backdrop {
+  z-index: 220;
+}
+
+.modal,
+.booking-message,
+.terms-modal {
+  max-height: min(90vh, 90dvh);
+}
+
+.modal,
+.booking-message {
+  overflow-y: auto;
+}
+
+.pagination-ellipsis {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  user-select: none;
+}
+
+/* Evita estados :hover pegados y escalas molestas en pantallas táctiles. */
+@media (hover: none), (pointer: coarse) {
+  .stat-card:hover,
+  .quality-stat:hover,
+  .dashboard-stat:hover,
+  .dashboard-card:hover,
+  .dashboard-cancellations-card:hover,
+  .dashboard-services-card:hover,
+  .dashboard-status-chart:hover,
+  .dashboard-trend-card:hover,
+  .dashboard-upcoming-card:hover,
+  .client-registrations-card:hover,
+  .services-popularity-card:hover,
+  .upcoming-item:hover,
+  .shop-card:hover,
+  .service-card:hover,
+  .service-editor:hover,
+  .video-viewer:hover,
+  .video-editor:hover,
+  .manual-editor:hover,
+  .booking-form:hover,
+  .booking-calendar:hover,
+  .booking-message:hover,
+  .annex-card:hover,
+  .annex-panel:hover,
+  .annex-diagram:hover,
+  .annex-diagram-card:hover,
+  .annex-sql-preview:hover,
+  .annex-doc-preview:hover,
+  .quality-editor:hover,
+  .quality-records-section:hover,
+  .suggestion-form:hover,
+  .table-wrap:hover,
+  .barber-schedule:hover,
+  .pac-section:hover,
+  .manual-content:hover,
+  .login-card:hover,
+  .primary-button:hover,
+  .secondary-button:hover,
+  .icon-button:hover,
+  .close-button:hover,
+  .pagination-btn:hover,
+  .nav-item:hover,
+  .client-tab:hover,
+  .annex-tab:hover,
+  .appointment-filter:hover {
+    transform: none !important;
+  }
+
+  .primary-button:active,
+  .secondary-button:active,
+  .icon-button:active,
+  .pagination-btn:active,
+  .nav-item:active,
+  .client-tab:active,
+  .annex-tab:active {
+    transform: scale(0.98) !important;
+  }
+}
+
+/* Breakpoint intermedio para tablets y laptops compactas. */
+@media (max-width: 1120px) {
+  .report-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-stats,
+  .appointment-stats,
+  .barber-stats,
+  .quality-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid,
+  .appointment-insights,
+  .report-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Menú lateral desplegable (drawer) para admin y pestañas deslizables para cliente. */
+@media (max-width: 768px) {
+  .app-shell {
+    display: block;
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .sidebar-close-btn {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  #admin-app .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    z-index: 120;
+    display: flex;
+    width: min(84vw, 290px);
+    height: 100dvh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 22px 16px;
+    border-top: 0;
+    border-right: 1px solid rgba(255, 224, 27, 0.28);
+    background: #151513;
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.78);
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 220ms ease-out;
+  }
+
+  #admin-app.is-drawer-open .sidebar {
+    transform: translateX(0);
+  }
+
+  #admin-app .sidebar .brand {
+    display: flex;
+    width: 100%;
+    padding: 2px 4px 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+
+  #admin-app .sidebar .brand-name,
+  #admin-app .sidebar .section-label,
+  #admin-app .sidebar .nav-text,
+  #admin-app .sidebar .sidebar-bottom,
+  #admin-app .sidebar .shop-card {
+    display: block;
+  }
+
+  #admin-app .sidebar nav {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    gap: 5px;
+  }
+
+  #admin-app .sidebar .nav-item {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  #admin-app .sidebar .nav-icon {
+    width: 22px;
+  }
+
+  #admin-app .sidebar .sidebar-bottom {
+    margin-top: auto;
+    padding: 16px 4px 0;
+    text-align: left;
+  }
+
+  .topbar {
+    min-height: 64px;
+    padding: 0 16px;
+  }
+
+  .client-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .client-nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .client-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .client-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 12px;
+    scroll-snap-align: center;
+  }
+}
+
+/* Tablas convertidas en tarjetas apiladas y paginación centrada en teléfonos. */
+@media (max-width: 640px) {
+  .report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-pagination {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .pagination-controls {
+    justify-content: center;
+  }
+
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  .pac-section .table-wrap {
+    overflow-x: auto;
+  }
+
+  .table-wrap table:not(.pac-test-table),
+  .table-wrap table:not(.pac-test-table) thead,
+  .table-wrap table:not(.pac-test-table) tbody,
+  .table-wrap table:not(.pac-test-table) tr,
+  .table-wrap table:not(.pac-test-table) td {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  .table-wrap table:not(.pac-test-table) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table-wrap table:not(.pac-test-table) tbody {
+    display: grid;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .table-wrap table:not(.pac-test-table) tbody > tr {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel-soft);
+    overflow: hidden;
+  }
+
+  .table-wrap table:not(.pac-test-table) tbody > tr[hidden] {
+    display: none !important;
+  }
+
+  .table-wrap table:not(.pac-test-table) tbody > tr > td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(48, 48, 43, 0.7);
+    text-align: right;
+  }
+
+  .table-wrap table:not(.pac-test-table) tbody > tr > td:last-child {
+    border-bottom: 0;
+  }
+
+  .table-wrap table:not(.pac-test-table) tbody > tr > td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .table-wrap table:not(.pac-test-table) .user-cell {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .table-wrap table:not(.pac-test-table) .user-details {
+    text-align: right;
+  }
+
+  .table-wrap table:not(.pac-test-table) .actions,
+  .table-wrap table:not(.pac-test-table) .client-appointment-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .table-wrap table:not(.pac-test-table) .appointment-status {
+    max-width: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #admin-app .sidebar {
+    transition: none !important;
+  }
+}

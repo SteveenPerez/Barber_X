@@ -288,7 +288,12 @@ document.querySelectorAll("[data-annex-tab]").forEach((button, index, buttons) =
 });
 document.querySelectorAll(".client-tab").forEach(button => {
   // Atiende el evento de clic en cada boton de su grupo.
-  button.addEventListener("click", () => setClientTab(button.dataset.clientTab));
+  button.addEventListener("click", () => {
+    setClientTab(button.dataset.clientTab);
+    if (typeof button.scrollIntoView === "function") {
+      button.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  });
 });
 // Atiende el evento de clic en el control #services-list.
 document.querySelector("#services-list").addEventListener("click", event => {
@@ -320,12 +325,15 @@ backdrop.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   // Limita el manejador global a la tecla Escape.
   if (event.key !== "Escape") return;
+  const adminApp = document.querySelector("#admin-app");
   // Da prioridad al modal de terminos si esta visible.
   if (!document.querySelector("#terms-backdrop").hidden) closeTermsModal();
   // Da prioridad al dialogo de reserva si esta visible.
   else if (!document.querySelector("#booking-message-backdrop").hidden) closeBookingMessage();
   // Cierra el modal de personas si no hay un diálogo de reserva visible.
   else if (!backdrop.hidden) closeModal();
+  // Cierra el menú lateral móvil si está desplegado.
+  else if (adminApp && adminApp.classList.contains("is-drawer-open")) closeMobileSidebar();
 });
 // Atiende el evento de entrada de texto en el campo de busqueda.
 search.addEventListener("input", render);
@@ -420,6 +428,7 @@ document.querySelectorAll("[data-logout]").forEach(button => {
     try {
       // POST ../backend/controllers/sesion.php; JSON con accion=logout. Respuesta: el JSON devuelve usuario/rol para actualizar el espacio o confirmar la accion de sesion.
       await requestSession({ accion: "logout" });
+      closeMobileSidebar();
       showLogin();
     // Si la operación falla, muestra o conserva el error según el contexto de la función.
     } catch (error) {
@@ -1175,10 +1184,26 @@ function applyTablePagination(tbody, pageSize = 10) {
     bar.hidden = false;
     const showingFrom = start + 1;
     const showingTo = Math.min(end, rows.length);
-    const pageButtons = Array.from({ length: totalPages }, (_, i) => {
-      const pageNum = i + 1;
-      const isActive = pageNum === state.page;
-      return `<button class="pagination-btn${isActive ? " active" : ""}" type="button" data-page="${pageNum}"${isActive ? ' aria-current="page"' : ""}>${pageNum}</button>`;
+    let pageItems;
+    if (totalPages <= 7) {
+      pageItems = Array.from({ length: totalPages }, (_, i) => i + 1);
+    } else {
+      let left = Math.max(2, state.page - 1);
+      let right = Math.min(totalPages - 1, state.page + 1);
+      if (state.page <= 3) right = 4;
+      if (state.page >= totalPages - 2) left = totalPages - 3;
+      pageItems = [1];
+      if (left > 2) pageItems.push("…");
+      for (let p = left; p <= right; p++) pageItems.push(p);
+      if (right < totalPages - 1) pageItems.push("…");
+      pageItems.push(totalPages);
+    }
+    const pageButtons = pageItems.map(item => {
+      if (item === "…") {
+        return `<span class="pagination-ellipsis" aria-hidden="true">…</span>`;
+      }
+      const isActive = item === state.page;
+      return `<button class="pagination-btn${isActive ? " active" : ""}" type="button" data-page="${item}"${isActive ? ' aria-current="page"' : ""}>${item}</button>`;
     }).join("");
     bar.innerHTML = `
       <span class="pagination-info">Mostrando ${showingFrom}–${showingTo} de ${rows.length}</span>
@@ -1213,4 +1238,73 @@ document.addEventListener("pointerdown", event => {
   ripple.addEventListener("animationend", remove, { once: true });
   setTimeout(remove, 700);
 });
+
+// Control del menú lateral desplegable (drawer) en dispositivos móviles y tablets.
+function openMobileSidebar() {
+  const adminApp = document.querySelector("#admin-app");
+  const sidebarBackdrop = document.querySelector("#sidebar-backdrop");
+  const menuBtn = document.querySelector("#mobile-menu-btn");
+  if (!adminApp || !sidebarBackdrop || !menuBtn) return;
+  adminApp.classList.add("is-drawer-open");
+  sidebarBackdrop.hidden = false;
+  menuBtn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+
+function closeMobileSidebar() {
+  const adminApp = document.querySelector("#admin-app");
+  const sidebarBackdrop = document.querySelector("#sidebar-backdrop");
+  const menuBtn = document.querySelector("#mobile-menu-btn");
+  if (!adminApp || !adminApp.classList.contains("is-drawer-open")) return;
+  adminApp.classList.remove("is-drawer-open");
+  if (sidebarBackdrop) sidebarBackdrop.hidden = true;
+  if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  const modalOpen = !backdrop.hidden
+    || !document.querySelector("#terms-backdrop").hidden
+    || !document.querySelector("#booking-message-backdrop").hidden;
+  if (!modalOpen) document.body.style.overflow = "";
+}
+
+const mobileMenuBtn = document.querySelector("#mobile-menu-btn");
+const sidebarCloseBtn = document.querySelector("#sidebar-close-btn");
+const sidebarBackdropEl = document.querySelector("#sidebar-backdrop");
+if (mobileMenuBtn) {
+  mobileMenuBtn.addEventListener("click", () => {
+    const adminApp = document.querySelector("#admin-app");
+    if (adminApp && adminApp.classList.contains("is-drawer-open")) closeMobileSidebar();
+    else openMobileSidebar();
+  });
+}
+if (sidebarCloseBtn) sidebarCloseBtn.addEventListener("click", closeMobileSidebar);
+if (sidebarBackdropEl) sidebarBackdropEl.addEventListener("click", closeMobileSidebar);
+document.querySelectorAll("#admin-sidebar .nav-item").forEach(btn => {
+  btn.addEventListener("click", closeMobileSidebar);
+});
+window.matchMedia("(min-width: 769px)").addEventListener("change", event => {
+  if (event.matches) closeMobileSidebar();
+});
+
+// Sincroniza automáticamente data-label en cada celda de las tablas para la vista de tarjetas en móvil.
+function syncTableDataLabels(table) {
+  if (!table) return;
+  const headers = Array.from(table.querySelectorAll("thead th")).map(th => th.textContent.trim());
+  if (!headers.length) return;
+  table.querySelectorAll("tbody > tr").forEach(row => {
+    Array.from(row.children).forEach((cell, index) => {
+      if (cell.tagName !== "TD") return;
+      const label = headers[index] || "";
+      if (cell.dataset.label !== label) cell.dataset.label = label;
+    });
+  });
+}
+
+function initResponsiveTables() {
+  document.querySelectorAll("table").forEach(table => {
+    syncTableDataLabels(table);
+    const observer = new MutationObserver(() => syncTableDataLabels(table));
+    observer.observe(table, { childList: true, subtree: true });
+  });
+}
+
+initResponsiveTables();
 

@@ -26,10 +26,10 @@
   <title>BARBER X</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=barber-x-1">
   <!-- Carga los estilos base, componentes, módulos y ajustes responsivos en ese orden. -->
-  <link rel="stylesheet" href="css/styles.css?v=neon-18">
-  <link rel="stylesheet" href="css/components.css?v=neon-18">
-  <link rel="stylesheet" href="css/modules.css?v=neon-18">
-  <link rel="stylesheet" href="css/responsive.css?v=neon-18">
+  <link rel="stylesheet" href="css/styles.css?v=neon-19">
+  <link rel="stylesheet" href="css/components.css?v=neon-19">
+  <link rel="stylesheet" href="css/modules.css?v=neon-19">
+  <link rel="stylesheet" href="css/responsive.css?v=neon-19">
 </head>
 
 <body>
@@ -329,12 +329,14 @@
 
   <!-- Contiene el panel privado de administración y sus módulos de gestión. -->
   <div class="app-shell" id="admin-app" hidden>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
     <!-- Muestra la marca del negocio y los accesos para cambiar de módulo administrativo. -->
     <!-- Bloque aside: contiene la sección de interfaz identificada como sidebar. -->
-    <aside class="sidebar" aria-label="Navegación principal">
+    <aside class="sidebar" id="admin-sidebar" aria-label="Navegación principal">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">B</div>
         <div class="brand-name">BARBER <span>X</span></div>
+        <button class="sidebar-close-btn" id="sidebar-close-btn" type="button" aria-label="Cerrar menú">×</button>
       </div>
       <p class="section-label">Menú principal</p>
       <!-- Bloque nav: contiene la sección de interfaz identificada como nav. -->
@@ -368,8 +370,12 @@
     <main>
       <!-- Bloque header: contiene la sección de interfaz identificada como topbar. -->
       <header class="topbar">
-        <div class="breadcrumb">Panel <span aria-hidden="true"> / </span> <strong
-            id="breadcrumb-title">Clientes</strong></div>
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación"
+            aria-expanded="false" aria-controls="admin-sidebar">☰</button>
+          <div class="breadcrumb">Panel <span aria-hidden="true"> / </span> <strong
+              id="breadcrumb-title">Clientes</strong></div>
+        </div>
         <div class="profile">
           <div class="profile-copy"><strong id="admin-name">Administrador</strong><span>BARBER x</span></div>
           <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesión</button>
@@ -994,7 +1000,7 @@
   <script src="js/video.js?v=neon-18"></script>
   <script src="js/api.js?v=2"></script>
   <script src="js/validation.js?v=neon-18"></script>
-  <script src="js/common.js?v=neon-18"></script>
+  <script src="js/common.js?v=neon-19"></script>
 </body>
 
 </html>
