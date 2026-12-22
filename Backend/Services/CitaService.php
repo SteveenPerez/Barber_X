@@ -46,6 +46,7 @@ final class CitaService
             }
 
             if ($metodo === 'GET') {
+                $this->repository->completarCitasVencidas();
                 $this->manejarListado($usuarioSesion);
             }
 

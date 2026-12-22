@@ -1358,3 +1358,22 @@ function showToast(message, type = "info") {
   setTimeout(dismiss, 3400);
 }
 
+// Actualiza citas automáticamente cada 60 segundos en segundo plano mientras la pestaña está visible.
+setInterval(() => {
+  if (document.hidden || !signedInUser) return;
+  if (signedInUser.rol === "admin") {
+    const dashboard = document.querySelector("#admin-dashboard");
+    if (dashboard && !dashboard.hidden) {
+      loadAppointments(true);
+      loadDashboard();
+    }
+  } else if (signedInUser.rol === "barbero") {
+    loadBarberDashboard();
+  } else if (signedInUser.rol === "cliente") {
+    const appointmentsPanel = document.querySelector("#client-appointments-panel");
+    if (appointmentsPanel && !appointmentsPanel.hidden) {
+      loadClientAppointments();
+    }
+  }
+}, 60000);
+

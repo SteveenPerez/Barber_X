@@ -9,8 +9,10 @@ function handleReportesService(): void
 require_once __DIR__ . "/calidad_logger.php";
 require_once __DIR__ . "/ReporteService.php";
 require_once __DIR__ . "/../repositories/ConexionBaseDatos.php";
+require_once __DIR__ . "/../repositories/CitaRepository.php";
 
 (new ReporteService())->validarAccesoAdmin($_SESSION["usuario"] ?? null);
+(new CitaRepository())->completarCitasVencidas();
 
 // Envía una respuesta JSON y termina la ejecución del endpoint.
 function responderReportes(int $estado, array $datos, array $headers = []): void

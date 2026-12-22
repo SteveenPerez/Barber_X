@@ -223,6 +223,25 @@ final class CitaRepository implements CitaRepositoryInterface
         return $stmt->rowCount() > 0;
     }
 
+    // Método completarCitasVencidas: Marca automáticamente como completadas las citas cuya duración ya finalizó.
+    public function completarCitasVencidas(): int
+    {
+        $stmt = $this->conexion->prepare(
+            "UPDATE cita c
+             LEFT JOIN (
+                 SELECT cs.id_cita, SUM(COALESCE(s.duracion, 45)) AS duracion_total
+                 FROM cita_servicio cs
+                 LEFT JOIN servicio s ON s.id_serv = cs.id_serv
+                 GROUP BY cs.id_cita
+             ) d ON d.id_cita = c.id_cita
+             SET c.estado = 'Completada'
+             WHERE LOWER(c.estado) IN ('pendiente', 'confirmada')
+               AND DATE_ADD(c.fecha_hora, INTERVAL COALESCE(d.duracion_total, 45) MINUTE) <= NOW()"
+        );
+        $stmt->execute();
+        return $stmt->rowCount();
+    }
+
     // Método existeCita: Comprueba si existe un registro que cumpla la condición.
     public function existeCita(int $idCita): bool
     {

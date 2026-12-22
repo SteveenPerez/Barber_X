@@ -56,6 +56,9 @@ interface CitaRepositoryInterface
     // Método actualizarEstadoAdmin: Actualiza un registro existente con los datos proporcionados.
     public function actualizarEstadoAdmin(int $idCita, string $estadoDb): bool;
 
+    // Método completarCitasVencidas: Marca automáticamente como completadas las citas cuya duración ya finalizó.
+    public function completarCitasVencidas(): int;
+
     // Método existeCita: Comprueba si existe un registro que cumpla la condición.
     public function existeCita(int $idCita): bool;
 
