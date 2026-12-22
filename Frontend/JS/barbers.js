@@ -58,6 +58,7 @@ function renderBarberSchedule() {
       <td><span class="status ${status === "cancelada" ? "inactive" : ""}">${escapeHtml(statusLabel)}</span></td>
     </tr>`;
   }).join("");
+  if (typeof applyTablePagination === "function") applyTablePagination(body, 10);
   document.querySelector("#barber-schedule-empty").hidden = schedule.length > 0;
   document.querySelector("#barber-schedule-caption").textContent = barberSchedulePeriod === "today" ? "Tus citas para hoy" : "Tus citas de lunes a domingo";
   document.querySelectorAll("[data-barber-period]").forEach(button => {

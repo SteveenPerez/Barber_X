@@ -1460,3 +1460,81 @@ tbody tr:hover {
   }
 }
 
+/* Notificaciones Toast neón y spinner de carga en botones primarios. */
+.toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 300;
+  display: grid;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 224, 27, 0.45);
+  border-radius: 10px;
+  background: rgba(21, 21, 18, 0.94);
+  backdrop-filter: blur(14px);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 224, 27, 0.16);
+  animation: toastIn 220ms ease-out both;
+}
+
+.toast-success {
+  border-color: rgba(121, 196, 154, 0.7);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(121, 196, 154, 0.22);
+}
+
+.toast-error {
+  border-color: rgba(229, 139, 126, 0.75);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(229, 139, 126, 0.22);
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.primary-button:disabled:not(#accept-terms-btn)::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(25, 21, 14, 0.28);
+  border-top-color: #19150e;
+  border-radius: 50%;
+  animation: btnSpin 0.7s linear infinite;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .primary-button:disabled:not(#accept-terms-btn)::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

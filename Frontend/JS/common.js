@@ -433,7 +433,7 @@ document.querySelectorAll("[data-logout]").forEach(button => {
     // Si la operación falla, muestra o conserva el error según el contexto de la función.
     } catch (error) {
       console.error("No se pudo cerrar la sesión.", error);
-      alert(error.message);
+      showToast(error.message, "error");
     // Restablece el estado transitorio tanto si la operación termina bien como si falla.
     } finally {
       button.disabled = false;
@@ -479,6 +479,7 @@ form.addEventListener("submit", async event => {
     }
     render();
     closeModal();
+    showToast(editingId ? "Registro actualizado correctamente." : "Registro creado correctamente.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (error) {
     console.error(`No se pudo guardar el registro en ${types[currentType].plural}.`, error);
@@ -502,7 +503,13 @@ list.addEventListener("click", async event => {
   if (button.dataset.action === "edit") {
     openModal(person);
   // Elimina la persona solo si se eligio esa accion y se confirmo el dialogo.
-  } else if (button.dataset.action === "delete" && confirm(`¿Seguro que quieres eliminar a ${person.name}?`)) {
+  } else if (button.dataset.action === "delete") {
+    const confirmed = await showBookingConfirmation(
+      "¿Eliminar registro?",
+      `¿Seguro que quieres eliminar a ${person.name}? Esta acción no se puede deshacer.`,
+      "Sí, eliminar"
+    );
+    if (!confirmed) return;
     button.disabled = true;
     // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
     try {
@@ -510,10 +517,11 @@ list.addEventListener("click", async event => {
       await requestApi("DELETE", undefined, person.id);
       people = people.filter(item => item.id !== person.id);
       render();
+      showToast(`${person.name} fue eliminado.`, "success");
     // Si la operación falla, muestra o conserva el error según el contexto de la función.
     } catch (error) {
       console.error(`No se pudo eliminar el registro de ${types[currentType].plural}.`, error);
-      alert(error.message);
+      showToast(error.message, "error");
       button.disabled = false;
     }
   }
@@ -639,9 +647,10 @@ document.querySelector("#admin-appointments-list").addEventListener("change", as
     // PUT ../backend/controllers/citas.php; JSON con estado e id del registro en la URL. Respuesta: el estado HTTP confirma el cambio; despues se refresca la agenda.
     await requestJson("../backend/controllers/citas.php", "PUT", { estado: select.value }, select.dataset.appointmentId);
     await loadAppointments(true);
+    showToast("Estado de la cita actualizado.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
-    alert(requestError.message);
+    showToast(requestError.message, "error");
     await loadAppointments(true);
   }
 });
@@ -824,7 +833,12 @@ document.querySelector("#video-form").addEventListener("submit", async event => 
 // Atiende el evento de clic en el control #delete-video.
 document.querySelector("#delete-video").addEventListener("click", async () => {
   // Pide confirmacion antes de eliminar el video; si se cancela, conserva el archivo.
-  if (!confirm("¿Seguro que deseas eliminar el video explicativo?")) return;
+  const confirmed = await showBookingConfirmation(
+    "¿Eliminar video?",
+    "¿Seguro que deseas eliminar el video explicativo?",
+    "Sí, eliminar"
+  );
+  if (!confirmed) return;
   const error = document.querySelector("#video-admin-error");
   error.hidden = true;
   error.classList.remove("success");
@@ -974,7 +988,12 @@ document.querySelector("#manual-form").addEventListener("submit", async event =>
 // Atiende el evento de clic en el control #delete-manual.
 document.querySelector("#delete-manual").addEventListener("click", async () => {
   // Pide confirmacion antes de borrar el manual; si se cancela, conserva su contenido.
-  if (!confirm("¿Seguro que deseas eliminar el manual? Los clientes dejarán de verlo.")) return;
+  const confirmed = await showBookingConfirmation(
+    "¿Eliminar manual?",
+    "¿Seguro que deseas eliminar el manual? Los clientes dejarán de verlo.",
+    "Sí, eliminar"
+  );
+  if (!confirmed) return;
   const error = document.querySelector("#manual-admin-error");
   error.hidden = true;
   error.classList.remove("success");
@@ -1307,4 +1326,29 @@ function initResponsiveTables() {
 }
 
 initResponsiveTables();
+
+// Muestra notificaciones flotantes (Toasts) estilizadas en reemplazo de alert().
+function showToast(message, type = "info") {
+  let container = document.querySelector("#toast-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "toast-container";
+    container.className = "toast-container";
+    container.setAttribute("aria-live", "polite");
+    container.setAttribute("aria-atomic", "true");
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement("div");
+  toast.className = `toast toast-${type}`;
+  toast.setAttribute("role", "status");
+  toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+  const dismiss = () => {
+    if (toast.classList.contains("is-leaving")) return;
+    toast.classList.add("is-leaving");
+    setTimeout(() => toast.remove(), 220);
+  };
+  toast.addEventListener("click", dismiss);
+  container.appendChild(toast);
+  setTimeout(dismiss, 3400);
+}
 
