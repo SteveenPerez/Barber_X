@@ -1117,9 +1117,7 @@ function applyTablePagination(tbody, pageSize = 10) {
       bar = document.createElement("div");
       bar.className = "table-pagination";
       bar.dataset.for = key;
-      const footer = wrap.querySelector(".table-footer");
-      if (footer) wrap.insertBefore(bar, footer);
-      else wrap.appendChild(bar);
+      wrap.prepend(bar);
     }
     bar.hidden = false;
     const showingFrom = start + 1;

@@ -1137,7 +1137,7 @@ tbody tr:hover {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   background: rgba(17, 17, 15, 0.65);
 }
 
