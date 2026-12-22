@@ -59,16 +59,24 @@ final class SesionService
     private function manejarGet(): void
     {
         $usuario = $_SESSION['usuario'] ?? null;
-        if (is_array($usuario) && ($usuario['rol'] ?? '') === 'barbero') {
+        if (is_array($usuario) && in_array($usuario['rol'] ?? '', ['cliente', 'barbero'], true)) {
             try {
-                if (!$this->repository->esBarberoAutorizado((int)$usuario['id'])) {
+                if (($usuario['rol'] ?? '') === 'barbero' && !$this->repository->esBarberoAutorizado((int)$usuario['id'])) {
                     unset($_SESSION['usuario']);
                     $usuario = null;
+                } else {
+                    $versionActual = $this->repository->obtenerSessionVersion((string)$usuario['rol'], (int)$usuario['id']);
+                    if ($versionActual === null || $versionActual !== (int)($usuario['session_version'] ?? 1)) {
+                        unset($_SESSION['usuario']);
+                        $usuario = null;
+                    }
                 }
             } catch (PDOException $error) {
                 $conexion = method_exists($this->repository, 'getConexion') ? $this->repository->getConexion() : null;
-                CalidadLogger::registrarError($conexion, 'Verificación de cuenta de barbero', 'Error al verificar la cuenta de barbero en BARBER x: ' . $error->getMessage());
-                $this->responder(500, ['error' => 'No fue posible verificar la autorización de la cuenta.']);
+                CalidadLogger::registrarError($conexion, 'Verificación de sesión', 'Error al verificar la sesión en BARBER X: ' . $error->getMessage());
+                if (($usuario['rol'] ?? '') === 'barbero') {
+                    $this->responder(500, ['error' => 'No fue posible verificar la autorización de la cuenta.']);
+                }
             }
         }
         $this->responder(200, [
@@ -138,6 +146,7 @@ final class SesionService
                     'rol' => 'cliente',
                     'nombre' => $cliente['nombre'],
                     'apellido' => $cliente['apellido'],
+                    'session_version' => (int)($cliente['session_version'] ?? 1),
                 ]);
             }
 
@@ -162,6 +171,7 @@ final class SesionService
                 'rol' => 'barbero',
                 'nombre' => $barbero['nombre'],
                 'apellido' => $barbero['apellido'],
+                'session_version' => (int)($barbero['session_version'] ?? 1),
             ]);
         } catch (PDOException $error) {
             $conexion = method_exists($this->repository, 'getConexion') ? $this->repository->getConexion() : null;
@@ -233,6 +243,7 @@ final class SesionService
                 'rol' => 'cliente',
                 'nombre' => $nombre,
                 'apellido' => $apellido,
+                'session_version' => 1,
             ]);
         } catch (PDOException $error) {
             if ($this->repository->inTransaction()) {

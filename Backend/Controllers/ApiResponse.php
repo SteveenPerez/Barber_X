@@ -35,8 +35,40 @@ function sendApiResponse(callable $action): void
         $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
     }
 
-    // Valida token CSRF obligatorio en mutaciones autenticadas.
+    // Valida versión de sesión para cerrar sesiones abiertas tras un cambio de contraseña.
     $metodo = strtoupper((string)($_SERVER["REQUEST_METHOD"] ?? "GET"));
+    if (isset($_SESSION["usuario"]) && in_array($_SESSION["usuario"]["rol"] ?? "", ["cliente", "barbero"], true)) {
+        try {
+            require_once __DIR__ . "/../Repositories/ConexionBaseDatos.php";
+            $conexion = new ConexionBaseDatos();
+            $rolSesion = (string)$_SESSION["usuario"]["rol"];
+            $idSesion = (int)($_SESSION["usuario"]["id"] ?? 0);
+            $sqlVersion = $rolSesion === "cliente"
+                ? "SELECT session_version FROM cliente WHERE id_clte = :id LIMIT 1"
+                : "SELECT session_version FROM cuenta_barbero WHERE id_barbero = :id LIMIT 1";
+            $stmtVersion = $conexion->prepare($sqlVersion);
+            $stmtVersion->execute(["id" => $idSesion]);
+            $rowVersion = $stmtVersion->fetch();
+            $versionActual = is_array($rowVersion) ? (int)$rowVersion["session_version"] : null;
+            $versionSesion = (int)($_SESSION["usuario"]["session_version"] ?? 1);
+            if ($versionActual === null || $versionActual !== $versionSesion) {
+                unset($_SESSION["usuario"]);
+                $scriptActual = basename((string)($_SERVER["SCRIPT_NAME"] ?? ""));
+                if (!($metodo === "GET" && $scriptActual === "sesion.php")) {
+                    http_response_code(401);
+                    echo json_encode(
+                        ["error" => "Tu sesión expiró porque se actualizó la contraseña. Inicia sesión nuevamente."],
+                        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+                    );
+                    return;
+                }
+            }
+        } catch (Throwable) {
+            // Ignora si la columna session_version aún no fue migrada en el entorno.
+        }
+    }
+
+    // Valida token CSRF obligatorio en mutaciones autenticadas.
     if (in_array($metodo, ["POST", "PUT", "DELETE"], true) && isset($_SESSION["usuario"])) {
         $tokenRecibido = (string)($_SERVER["HTTP_X_CSRF_TOKEN"] ?? "");
         $tokenSesion = (string)($_SESSION["csrf_token"] ?? "");

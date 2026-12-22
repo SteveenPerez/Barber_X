@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS cliente (
   email VARCHAR(100) DEFAULT NULL,
   -- Hash seguro de acceso; puede ser NULL en registros heredados sin cuenta.
   password_hash VARCHAR(255) DEFAULT NULL,
+  -- Versión de sesión para invalidar sesiones abiertas al cambiar la contraseña.
+  session_version INT UNSIGNED NOT NULL DEFAULT 1,
   -- Fecha en que se registró la persona en el sistema.
   fecha_registro DATE DEFAULT CURRENT_DATE,
   -- Clave principal y restricción que evita repetir un correo.
@@ -53,12 +55,40 @@ CREATE TABLE IF NOT EXISTS cuenta_barbero (
   -- Hash de contraseña y autorización que debe conceder un administrador.
   password_hash VARCHAR(255) NOT NULL,
   autorizada_por_admin TINYINT(1) NOT NULL DEFAULT 0,
+  -- Versión de sesión para invalidar sesiones abiertas al cambiar la contraseña.
+  session_version INT UNSIGNED NOT NULL DEFAULT 1,
   -- Momento de creación de las credenciales.
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   -- La clave también referencia al perfil y se elimina junto con él.
   PRIMARY KEY (id_barbero),
   CONSTRAINT cuenta_barbero_barbero_fk FOREIGN KEY (id_barbero)
     REFERENCES barbero (id_barbero) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Códigos temporales de recuperación de contraseña (almacenados solo con hash seguro).
+CREATE TABLE IF NOT EXISTS recuperacion_codigo (
+  id_codigo INT NOT NULL AUTO_INCREMENT,
+  email_hash CHAR(64) NOT NULL,
+  tipo_usuario ENUM('cliente', 'barbero') NOT NULL,
+  id_usuario INT NOT NULL,
+  codigo_hash VARCHAR(255) NOT NULL,
+  intentos TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  expira_en DATETIME NOT NULL,
+  usado_en DATETIME DEFAULT NULL,
+  anulado_en DATETIME DEFAULT NULL,
+  creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_codigo),
+  KEY rec_codigo_lookup_idx (email_hash, usado_en, anulado_en, expira_en),
+  KEY rec_codigo_usuario_idx (tipo_usuario, id_usuario)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Registro de solicitudes/reenvíos para límites por correo (aplica exista o no el usuario).
+CREATE TABLE IF NOT EXISTS recuperacion_envio (
+  id_envio INT NOT NULL AUTO_INCREMENT,
+  email_hash CHAR(64) NOT NULL,
+  creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_envio),
+  KEY rec_envio_rate_idx (email_hash, creado_en)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Catálogo de servicios, precios, duración y estado de publicación.

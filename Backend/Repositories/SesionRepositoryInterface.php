@@ -24,6 +24,9 @@ interface SesionRepositoryInterface
     // Método actualizarPasswordHash: Actualiza un registro existente con los datos proporcionados.
     public function actualizarPasswordHash(string $tipo, int $id, string $hash): void;
 
+    // Método obtenerSessionVersion: Consulta la versión vigente de sesión para invalidar sesiones antiguas.
+    public function obtenerSessionVersion(string $tipo, int $id): ?int;
+
     // Método existeBarberoPorEmail: Comprueba si existe un registro que cumpla la condición.
     public function existeBarberoPorEmail(string $email): bool;
 

@@ -42,7 +42,7 @@ final class SesionRepository implements SesionRepositoryInterface
     public function buscarClientePorEmail(string $email): ?array
     {
         $stmt = $this->conexion->prepare(
-            "SELECT id_clte AS id, nombre, apellido, password_hash
+            "SELECT id_clte AS id, nombre, apellido, password_hash, session_version
              FROM cliente
              WHERE email = :email AND password_hash IS NOT NULL
              LIMIT 1"
@@ -56,7 +56,7 @@ final class SesionRepository implements SesionRepositoryInterface
     public function buscarBarberoPorEmail(string $email): ?array
     {
         $stmt = $this->conexion->prepare(
-            "SELECT b.id_barbero AS id, b.nombre, b.apellido, cb.password_hash
+            "SELECT b.id_barbero AS id, b.nombre, b.apellido, cb.password_hash, cb.session_version
              FROM barbero b
              INNER JOIN cuenta_barbero cb ON cb.id_barbero = b.id_barbero
              WHERE b.email = :email AND b.activo = 1 AND cb.autorizada_por_admin = 1
@@ -76,6 +76,19 @@ final class SesionRepository implements SesionRepositoryInterface
 
         $stmt = $this->conexion->prepare($sql);
         $stmt->execute(['password_hash' => $hash, 'id' => $id]);
+    }
+
+    // Método obtenerSessionVersion: Consulta la versión vigente de sesión para invalidar sesiones antiguas.
+    public function obtenerSessionVersion(string $tipo, int $id): ?int
+    {
+        $sql = $tipo === 'cliente'
+            ? "SELECT session_version FROM cliente WHERE id_clte = :id LIMIT 1"
+            : "SELECT session_version FROM cuenta_barbero WHERE id_barbero = :id LIMIT 1";
+
+        $stmt = $this->conexion->prepare($sql);
+        $stmt->execute(['id' => $id]);
+        $row = $stmt->fetch();
+        return is_array($row) ? (int)$row['session_version'] : null;
     }
 
     // Método existeBarberoPorEmail: Comprueba si existe un registro que cumpla la condición.
