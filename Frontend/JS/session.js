@@ -8,7 +8,6 @@ function setAdminModule(module) {
   const peoplePanel = document.querySelector("#people-panel");
   const modules = {
     inicio: document.querySelector("#admin-dashboard"),
-    citas: document.querySelector("#admin-appointments"),
     servicios: document.querySelector("#admin-services"),
     reportes: document.querySelector("#admin-reports"),
     anexos: document.querySelector("#admin-annexes"),
@@ -25,14 +24,15 @@ function setAdminModule(module) {
     // Retira aria-current de los elementos que no están activos.
     else button.removeAttribute("aria-current");
   });
-  const titles = { inicio: "Inicio", citas: "Citas", servicios: "Servicios", reportes: "Reportes", anexos: "Anexos", video: "Video explicativo", manual: "Manual de usuario" };
+  const titles = { inicio: "Inicio", servicios: "Servicios", reportes: "Reportes", anexos: "Anexos", video: "Video explicativo", manual: "Manual de usuario" };
   // Muestra el panel elegido o vuelve a Personas si no hay modulo.
   if (module) {
     document.querySelector("#breadcrumb-title").textContent = titles[module];
-    // Carga el dashboard al abrir Inicio.
-    if (module === "inicio") loadDashboard();
-    // Carga la agenda al abrir Citas.
-    if (module === "citas") loadAppointments(true);
+    // Carga el dashboard y la agenda al abrir Inicio.
+    if (module === "inicio") {
+      loadDashboard();
+      loadAppointments(true);
+    }
     // Carga el catalogo al abrir Servicios.
     if (module === "servicios") loadAdminServices();
     // Carga indicadores e historial al abrir Reportes.

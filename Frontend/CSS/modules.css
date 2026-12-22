@@ -1568,3 +1568,10 @@ tbody tr:hover {
   }
 }
 
+/* Agenda de clientes integrada de forma limpia debajo del resumen de Inicio. */
+.dashboard-agenda-section {
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+

@@ -257,6 +257,12 @@ document.querySelectorAll("[data-open-module]").forEach(button => {
   // Atiende el evento de clic en cada boton de su grupo.
   button.addEventListener("click", () => setAdminModule(button.dataset.openModule));
 });
+document.querySelectorAll("[data-scroll-target]").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = document.querySelector(button.dataset.scrollTarget);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
 document.querySelectorAll("[data-client-period]").forEach(button => {
   // Atiende el evento de clic en cada boton de su grupo.
   button.addEventListener("click", () => {
@@ -646,12 +652,12 @@ document.querySelector("#admin-appointments-list").addEventListener("change", as
   try {
     // PUT ../backend/controllers/citas.php; JSON con estado e id del registro en la URL. Respuesta: el estado HTTP confirma el cambio; despues se refresca la agenda.
     await requestJson("../backend/controllers/citas.php", "PUT", { estado: select.value }, select.dataset.appointmentId);
-    await loadAppointments(true);
+    await Promise.all([loadAppointments(true), loadDashboard()]);
     showToast("Estado de la cita actualizado.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     showToast(requestError.message, "error");
-    await loadAppointments(true);
+    await Promise.all([loadAppointments(true), loadDashboard()]);
   }
 });
 

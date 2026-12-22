@@ -28,7 +28,7 @@
   <!-- Carga los estilos base, componentes, módulos y ajustes responsivos en ese orden. -->
   <link rel="stylesheet" href="css/styles.css?v=neon-19">
   <link rel="stylesheet" href="css/components.css?v=neon-19">
-  <link rel="stylesheet" href="css/modules.css?v=neon-25">
+  <link rel="stylesheet" href="css/modules.css?v=neon-26">
   <link rel="stylesheet" href="css/responsive.css?v=neon-21">
 </head>
 
@@ -379,8 +379,6 @@
             aria-hidden="true">♙</span><span class="nav-text">Clientes</span></button>
         <button class="nav-item" type="button" data-type="barberos"><span class="nav-icon"
             aria-hidden="true">✂</span><span class="nav-text">Barberos</span></button>
-        <button class="nav-item" type="button" data-module="citas"><span class="nav-icon"
-            aria-hidden="true">◷</span><span class="nav-text">Citas</span></button>
         <button class="nav-item" type="button" data-module="servicios"><span class="nav-icon"
             aria-hidden="true">✦</span><span class="nav-text">Servicios</span></button>
         <button class="nav-item" type="button" data-module="reportes"><span class="nav-icon"
@@ -495,7 +493,7 @@
                 <p class="eyebrow">Agenda</p>
                 <h2>Próximas citas</h2>
                 <p>Las siguientes visitas programadas</p>
-              </div><button class="chart-link" type="button" data-open-module="citas">Ver agenda <span
+              </div><button class="chart-link" type="button" data-scroll-target="#dashboard-agenda-section">Ver agenda <span
                   aria-hidden="true">›</span></button>
             </div>
             <div id="dashboard-upcoming-list" class="dashboard-upcoming-list" aria-live="polite"></div>
@@ -512,6 +510,44 @@
             <div id="dashboard-status-chart" class="dashboard-status-chart" aria-live="polite"></div>
           </article>
         </div>
+        <!-- Agenda de clientes integrada directamente en Inicio para evitar duplicar el módulo Citas. -->
+        <section class="dashboard-agenda-section" id="dashboard-agenda-section" aria-label="Agenda de clientes">
+          <p class="api-error" id="appointments-error" role="alert" hidden></p>
+          <div class="toolbar appointment-toolbar">
+            <h2>Agenda de clientes</h2>
+            <div class="appointment-filters">
+              <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input class="search"
+                  id="appointment-search" type="search" placeholder="Cliente, servicio o barbero..."
+                  aria-label="Buscar citas"></label>
+              <label class="filter-label" for="appointment-filter">Estado</label>
+              <select class="appointment-filter" id="appointment-filter">
+                <option value="todas">Todas</option>
+                <option value="pendiente">Pendientes</option>
+                <option value="completada">Completadas</option>
+                <option value="cancelada">Canceladas</option>
+              </select>
+              <button class="secondary-button" id="refresh-appointments" type="button">↻ Actualizar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table appointments-table">
+              <thead>
+                <tr>
+                  <th>N.º</th>
+                  <th>Cliente</th>
+                  <th>Servicio y notas</th>
+                  <th>Barbero</th>
+                  <th>Fecha y hora</th>
+                  <th>Precio</th>
+                  <th>Estado</th>
+                  <th>Actualizar</th>
+                </tr>
+              </thead>
+              <tbody id="admin-appointments-list"></tbody>
+            </table>
+            <div class="empty-state" id="admin-appointments-empty" hidden>No hay citas registradas.</div>
+          </div>
+        </section>
       </section>
       <!-- Permite consultar, buscar, crear, editar y eliminar clientes o barberos. -->
       <!-- Bloque section: contiene la sección de interfaz identificada como people-panel. -->
@@ -590,107 +626,6 @@
             nuevo.</div>
           <div class="table-footer"><span id="result-count">0 clientes</span><span>BARBER X · <span
                 id="footer-category">Clientes</span></span></div>
-        </div>
-      </section>
-      <!-- Permite revisar, filtrar y actualizar el estado de las citas registradas. -->
-      <!-- Bloque section: contiene la sección de interfaz identificada como admin-appointments. -->
-      <section class="content module-panel" id="admin-appointments" hidden>
-        <div class="page-heading">
-          <div>
-            <p class="eyebrow">BARBER X · Administración</p>
-            <h1>Citas</h1>
-            <p class="subtitle">Encuentra una cita rápido y cambia su estado en pocos pasos.</p>
-          </div><button class="secondary-button" id="refresh-appointments" type="button">Actualizar citas</button>
-        </div>
-        <p class="api-error" id="appointments-error" role="alert" hidden></p>
-        <!-- Resume la cantidad de citas en cada estado para la administración. -->
-        <!-- Bloque section: contiene la sección de interfaz identificada como stats. -->
-        <section class="stats appointment-stats" aria-label="Resumen de citas">
-          <article class="stat-card">
-            <div>
-              <div class="stat-label">Todas</div>
-              <div class="stat-value" id="appointments-total">0</div>
-            </div>
-            <div class="stat-icon" aria-hidden="true">◷</div>
-          </article>
-          <article class="stat-card">
-            <div>
-              <div class="stat-label">Pendientes</div>
-              <div class="stat-value" id="appointments-pending">0</div>
-            </div>
-            <div class="stat-icon" aria-hidden="true">…</div>
-          </article>
-          <article class="stat-card">
-            <div>
-              <div class="stat-label">Completadas</div>
-              <div class="stat-value" id="appointments-completed">0</div>
-            </div>
-            <div class="stat-icon appointment-icon-completed" aria-hidden="true">✓</div>
-          </article>
-          <article class="stat-card">
-            <div>
-              <div class="stat-label">Canceladas</div>
-              <div class="stat-value" id="appointments-cancelled">0</div>
-            </div>
-            <div class="stat-icon appointment-icon-cancelled" aria-hidden="true">×</div>
-          </article>
-        </section>
-        <!-- Facilita revisar de un vistazo estados y próximas reservas. -->
-        <div class="appointment-insights">
-          <article class="dashboard-card">
-            <div class="dashboard-card-heading">
-              <div>
-                <p class="eyebrow">Panorama</p>
-                <h2>Estado de las citas</h2>
-                <p>Distribución actual de la agenda</p>
-              </div>
-            </div>
-            <div id="appointments-status-chart" class="dashboard-status-chart" aria-live="polite"></div>
-          </article>
-          <article class="dashboard-card">
-            <div class="dashboard-card-heading">
-              <div>
-                <p class="eyebrow">Seguimiento</p>
-                <h2>Próximas citas</h2>
-                <p>Reservas pendientes</p>
-              </div>
-            </div>
-            <div id="appointments-upcoming-list" class="dashboard-upcoming-list" aria-live="polite"></div>
-          </article>
-        </div>
-        <!-- Combina la búsqueda por texto y el filtro por estado de la cita. -->
-        <div class="toolbar appointment-toolbar">
-          <h2>Agenda de clientes</h2>
-          <div class="appointment-filters">
-            <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input class="search"
-                id="appointment-search" type="search" placeholder="Cliente, servicio o barbero..."
-                aria-label="Buscar citas"></label>
-            <label class="filter-label" for="appointment-filter">Estado</label>
-            <select class="appointment-filter" id="appointment-filter">
-              <option value="todas">Todas</option>
-              <option value="pendiente">Pendientes</option>
-              <option value="completada">Completadas</option>
-              <option value="cancelada">Canceladas</option>
-            </select>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table appointments-table">
-            <thead>
-              <tr>
-                <th>N.º</th>
-                <th>Cliente</th>
-                <th>Servicio y notas</th>
-                <th>Barbero</th>
-                <th>Fecha y hora</th>
-                <th>Precio</th>
-                <th>Estado</th>
-                <th>Actualizar</th>
-              </tr>
-            </thead>
-            <tbody id="admin-appointments-list"></tbody>
-          </table>
-          <div class="empty-state" id="admin-appointments-empty" hidden>No hay citas registradas.</div>
         </div>
       </section>
       <!-- Administra el catálogo de servicios, sus precios, duración y disponibilidad. -->
@@ -1023,17 +958,17 @@
   <!-- Controla la interacción de los módulos y la comunicación con las API PHP. -->
   <!-- Los módulos se cargan primero; common.js instala al final los eventos compartidos. -->
   <script src="js/people.js?v=neon-18"></script>
-  <script src="js/session.js?v=neon-25"></script>
+  <script src="js/session.js?v=neon-26"></script>
   <script src="js/manual.js?v=neon-18"></script>
   <script src="js/reports.js?v=neon-9"></script>
   <script src="js/quality.js?v=1"></script>
   <script src="js/barbers.js?v=neon-20"></script>
   <script src="js/services.js?v=neon-18"></script>
-  <script src="js/appointments.js?v=neon-9"></script>
+  <script src="js/appointments.js?v=neon-26"></script>
   <script src="js/video.js?v=neon-18"></script>
   <script src="js/api.js?v=2"></script>
   <script src="js/validation.js?v=neon-25"></script>
-  <script src="js/common.js?v=neon-20"></script>
+  <script src="js/common.js?v=neon-26"></script>
   <script src="js/recovery.js?v=neon-25"></script>
 </body>
 

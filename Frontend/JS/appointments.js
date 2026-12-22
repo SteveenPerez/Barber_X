@@ -271,10 +271,14 @@ function renderAdminAppointments() {
   const normalize = value => String(value || "").toLocaleLowerCase("es");
   const query = normalize(document.querySelector("#appointment-search").value.trim());
   const status = document.querySelector("#appointment-filter").value;
-  document.querySelector("#appointments-total").textContent = adminAppointments.length;
-  document.querySelector("#appointments-pending").textContent = adminAppointments.filter(item => normalizeAppointmentStatus(item.estado) === "pendiente").length;
-  document.querySelector("#appointments-completed").textContent = adminAppointments.filter(item => item.estado === "completada").length;
-  document.querySelector("#appointments-cancelled").textContent = adminAppointments.filter(item => item.estado === "cancelada").length;
+  const totalEl = document.querySelector("#appointments-total");
+  const pendingEl = document.querySelector("#appointments-pending");
+  const completedEl = document.querySelector("#appointments-completed");
+  const cancelledEl = document.querySelector("#appointments-cancelled");
+  if (totalEl) totalEl.textContent = adminAppointments.length;
+  if (pendingEl) pendingEl.textContent = adminAppointments.filter(item => normalizeAppointmentStatus(item.estado) === "pendiente").length;
+  if (completedEl) completedEl.textContent = adminAppointments.filter(item => item.estado === "completada").length;
+  if (cancelledEl) cancelledEl.textContent = adminAppointments.filter(item => item.estado === "cancelada").length;
   const filtered = adminAppointments.filter(item => {
     const searchable = normalize([
       item.id, item.cliente_nombre, item.cliente_apellido, item.cliente_email,
@@ -359,9 +363,18 @@ function renderStatusChart(targetSelector, appointmentsOrReport) {
 // Salida: Ninguno; actualiza tres paneles de resumen.
 // Uso: Al redibujar el listado administrativo.
 function renderAppointmentInsights(appointments) {
-  renderStatusChart("#appointments-status-chart", appointments);
-  renderUpcomingAppointments("#appointments-upcoming-list", appointments);
-  renderUpcomingAppointments("#dashboard-upcoming-list", appointments);
+  if (document.querySelector("#appointments-status-chart")) {
+    renderStatusChart("#appointments-status-chart", appointments);
+  }
+  if (document.querySelector("#appointments-upcoming-list")) {
+    renderUpcomingAppointments("#appointments-upcoming-list", appointments);
+  }
+  if (document.querySelector("#dashboard-status-chart")) {
+    renderStatusChart("#dashboard-status-chart", appointments);
+  }
+  if (document.querySelector("#dashboard-upcoming-list")) {
+    renderUpcomingAppointments("#dashboard-upcoming-list", appointments);
+  }
 }
 
 // Carga en paralelo resumen de reportes y citas para el dashboard administrativo.
