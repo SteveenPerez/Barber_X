@@ -44,36 +44,28 @@ body {
   overflow-x: hidden;
 }
 
-/* Anillos de pulso neón fluidos a 60fps detrás de los paneles de cliente, barbero y administrador. */
-body::before,
-body::after {
-  content: "";
+/* Anillo de pulso neón interactivo que aparece donde el usuario hace clic. */
+.click-ripple {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 220px;
-  height: 220px;
-  margin: -110px 0 0 -110px;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 224, 27, 0.22);
-  box-shadow: 0 0 18px rgba(255, 224, 27, 0.12);
+  border: 1.5px solid rgba(255, 224, 27, 0.75);
+  box-shadow: 0 0 18px rgba(255, 224, 27, 0.38);
   pointer-events: none;
-  z-index: 0;
+  z-index: 9997;
   will-change: transform, opacity;
-  animation: appBgRipple 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: clickRippleOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-body::after {
-  animation-delay: 2.1s;
-}
-
-@keyframes appBgRipple {
+@keyframes clickRippleOut {
   from {
-    transform: scale(0.9);
-    opacity: 0.55;
+    transform: scale(0.6);
+    opacity: 0.9;
   }
   to {
-    transform: scale(4.2);
+    transform: scale(5.5);
     opacity: 0;
   }
 }
@@ -1418,8 +1410,9 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after,
+  .click-ripple {
+    display: none !important;
+  }
   .splash-screen,
   .splash-screen::before,
   .splash-screen::after,

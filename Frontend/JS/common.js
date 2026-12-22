@@ -1147,3 +1147,17 @@ function applyTablePagination(tbody, pageSize = 10) {
   updateView();
 }
 
+// Genera un anillo neón fluido (60fps) en el punto exacto donde el usuario hace clic.
+document.addEventListener("pointerdown", event => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ripple = document.createElement("span");
+  ripple.className = "click-ripple";
+  ripple.setAttribute("aria-hidden", "true");
+  ripple.style.left = `${event.clientX}px`;
+  ripple.style.top = `${event.clientY}px`;
+  document.body.appendChild(ripple);
+  const remove = () => ripple.remove();
+  ripple.addEventListener("animationend", remove, { once: true });
+  setTimeout(remove, 700);
+});
+
