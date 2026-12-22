@@ -1199,42 +1199,42 @@ h1 {
   background: #19271e;
 }
 
-/* Pantalla de inicio animada (splash) con el símbolo de Barber X. */
+/* Pantalla de inicio animada (splash) fluida a 60fps con tijeras y ondas neón de Barber X. */
 .splash-screen {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: grid;
   place-items: center;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 224, 27, 0.025) 0 1px,
+    transparent 1px 26px
+  );
   overflow: hidden;
   cursor: pointer;
   opacity: 1;
   transition: opacity 0.28s ease, visibility 0.28s ease;
 }
 
-.splash-screen::before {
-  content: "";
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: rgba(255, 224, 27, 0.24);
-  filter: blur(120px);
-  pointer-events: none;
-  animation: splashGlowDrift 2.2s ease-in-out infinite alternate;
-}
-
+.splash-screen::before,
 .splash-screen::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  opacity: 0.04;
-  mix-blend-mode: overlay;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 27, 0.45);
+  box-shadow: 0 0 18px rgba(255, 224, 27, 0.28);
   pointer-events: none;
   z-index: 0;
+  will-change: transform, opacity;
+  animation: splashRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.splash-screen::after {
+  animation-delay: 0.8s;
 }
 
 .splash-screen.is-leaving {
@@ -1270,6 +1270,7 @@ h1 {
   border-top-color: var(--gold);
   border-right-color: var(--gold-light);
   box-shadow: 0 0 28px rgba(255, 224, 27, 0.25), inset 0 0 18px rgba(255, 224, 27, 0.1);
+  will-change: transform;
   animation: splashRingSpin 1.2s linear infinite;
 }
 
@@ -1284,6 +1285,7 @@ h1 {
 .scissor-blade-top,
 .scissor-blade-bottom {
   transform-origin: 62px 60px;
+  will-change: transform;
 }
 
 .scissor-blade-top {
@@ -1351,14 +1353,14 @@ h1 {
   }
 }
 
-@keyframes splashGlowDrift {
+@keyframes splashRipple {
   from {
-    transform: translate(-18px, -12px) scale(0.92);
+    transform: scale(0.85);
     opacity: 0.75;
   }
   to {
-    transform: translate(18px, 12px) scale(1.12);
-    opacity: 1;
+    transform: scale(2.35);
+    opacity: 0;
   }
 }
 
@@ -1407,6 +1409,7 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .splash-screen,
   .splash-screen::before,
+  .splash-screen::after,
   .splash-content,
   .splash-ring,
   .scissor-blade-top,
