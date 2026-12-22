@@ -996,7 +996,6 @@
 .video-viewer,
 .video-editor,
 .manual-editor,
-.booking-form,
 .booking-calendar,
 .booking-message,
 .annex-card,
@@ -1025,7 +1024,6 @@
 .video-editor,
 .manual-editor,
 .manual-content,
-.booking-form,
 .booking-calendar,
 .table-wrap,
 .barber-schedule,
@@ -1065,8 +1063,6 @@
 .video-editor:focus-within,
 .manual-editor:hover,
 .manual-editor:focus-within,
-.booking-form:hover,
-.booking-form:focus-within,
 .booking-calendar:hover,
 .booking-message:hover,
 .annex-card:hover,
@@ -1089,6 +1085,18 @@
   transform: scale(1.02);
   border-color: rgba(255, 224, 27, 0.65);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 224, 27, 0.24), inset 0 0 18px rgba(255, 224, 27, 0.05);
+}
+
+/* Evita doble escalado y sombras superpuestas cuando un recuadro vive dentro de otro recuadro. */
+.barber-schedule .table-wrap:hover,
+.pac-section .table-wrap:hover,
+.quality-records-section .table-wrap:hover,
+.annex-card .annex-diagram:hover,
+.annex-card .annex-sql-preview:hover,
+.annex-card .annex-doc-preview:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: rgba(255, 224, 27, 0.42);
 }
 
 .nav-item,
@@ -1219,7 +1227,6 @@ tbody tr:hover {
   .video-viewer,
   .video-editor,
   .manual-editor,
-  .booking-form,
   .booking-calendar,
   .booking-message,
   .annex-card,
@@ -1267,8 +1274,6 @@ tbody tr:hover {
   .video-editor:focus-within,
   .manual-editor:hover,
   .manual-editor:focus-within,
-  .booking-form:hover,
-  .booking-form:focus-within,
   .booking-calendar:hover,
   .booking-message:hover,
   .annex-card:hover,
