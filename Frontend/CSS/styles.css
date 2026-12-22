@@ -1254,21 +1254,44 @@ h1 {
   animation: splashFadeUp 0.55s ease-out both;
 }
 
-.splash-emblem {
-  width: 76px;
-  height: 76px;
-  border-radius: 22px;
-  border: 2px solid var(--gold);
-  background: #151513;
-  color: var(--gold-light);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 42px;
-  font-weight: 700;
+.splash-stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
   display: grid;
   place-items: center;
-  text-shadow: 0 0 18px var(--gold-glow);
-  box-shadow: 0 0 28px var(--gold-glow), inset 0 0 14px rgba(255, 224, 27, 0.14);
-  animation: splashPulse 1.6s ease-in-out infinite;
+}
+
+.splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 224, 27, 0.16);
+  border-top-color: var(--gold);
+  border-right-color: var(--gold-light);
+  box-shadow: 0 0 28px rgba(255, 224, 27, 0.25), inset 0 0 18px rgba(255, 224, 27, 0.1);
+  animation: splashRingSpin 1.2s linear infinite;
+}
+
+.splash-scissors {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 0 12px rgba(255, 224, 27, 0.55));
+}
+
+.scissor-blade-top,
+.scissor-blade-bottom {
+  transform-origin: 62px 60px;
+}
+
+.scissor-blade-top {
+  animation: scissorSnipTop 0.58s ease-in-out infinite alternate;
+}
+
+.scissor-blade-bottom {
+  animation: scissorSnipBottom 0.58s ease-in-out infinite alternate;
 }
 
 .splash-title {
@@ -1284,22 +1307,30 @@ h1 {
 }
 
 .splash-bar {
-  width: 120px;
-  height: 2px;
+  width: 144px;
+  height: 6px;
   background: var(--line);
   border-radius: 999px;
   overflow: hidden;
   margin-top: 4px;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6);
 }
 
 .splash-bar span {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--gold);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--gold) 0 8px,
+    #191915 8px 14px,
+    var(--gold-light) 14px 18px,
+    #191915 18px 24px
+  );
+  background-size: 34px 100%;
   box-shadow: 0 0 12px var(--gold);
   transform-origin: left center;
-  animation: splashProgress 1.6s linear forwards;
+  animation: splashProgress 1.6s linear forwards, splashBarStripe 0.5s linear infinite;
 }
 
 .splash-hint {
@@ -1331,12 +1362,36 @@ h1 {
   }
 }
 
-@keyframes splashPulse {
-  0%, 100% {
-    box-shadow: 0 0 22px rgba(255, 224, 27, 0.34), inset 0 0 12px rgba(255, 224, 27, 0.12);
+@keyframes splashRingSpin {
+  to {
+    transform: rotate(360deg);
   }
-  50% {
-    box-shadow: 0 0 42px rgba(255, 224, 27, 0.62), inset 0 0 18px rgba(255, 224, 27, 0.22);
+}
+
+@keyframes scissorSnipTop {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes scissorSnipBottom {
+  from {
+    transform: rotate(14deg);
+  }
+  to {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes splashBarStripe {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 34px 0;
   }
 }
 
@@ -1353,7 +1408,9 @@ h1 {
   .splash-screen,
   .splash-screen::before,
   .splash-content,
-  .splash-emblem,
+  .splash-ring,
+  .scissor-blade-top,
+  .scissor-blade-bottom,
   .splash-bar span,
   .search,
   .field input,

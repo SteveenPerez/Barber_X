@@ -26,7 +26,7 @@
   <title>BARBER X</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=barber-x-1">
   <!-- Carga los estilos base, componentes, módulos y ajustes responsivos en ese orden. -->
-  <link rel="stylesheet" href="css/styles.css?v=neon-11">
+  <link rel="stylesheet" href="css/styles.css?v=neon-13">
   <link rel="stylesheet" href="css/components.css?v=neon-11">
   <link rel="stylesheet" href="css/modules.css?v=neon-12">
   <link rel="stylesheet" href="css/responsive.css?v=neon-11">
@@ -37,7 +37,20 @@
   <script>function loadHtmlPartial(u) { var x = new XMLHttpRequest(); x.open("GET", u, false); x.send(null); return x.status === 200 || x.status === 0 ? x.responseText : ""; }</script>
   <div class="splash-screen" id="splash-screen" role="button" tabindex="0" aria-label="Omitir animación de inicio">
     <div class="splash-content">
-      <div class="splash-emblem" aria-hidden="true">B</div>
+      <div class="splash-stage" aria-hidden="true">
+        <div class="splash-ring"></div>
+        <svg class="splash-scissors" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g class="scissor-blade-top">
+            <circle cx="32" cy="36" r="12" stroke="var(--gold)" stroke-width="4.5"/>
+            <line x1="42" y1="44" x2="100" y2="82" stroke="var(--gold-light)" stroke-width="5"/>
+          </g>
+          <g class="scissor-blade-bottom">
+            <circle cx="32" cy="84" r="12" stroke="var(--gold)" stroke-width="4.5"/>
+            <line x1="42" y1="76" x2="100" y2="38" stroke="var(--gold-light)" stroke-width="5"/>
+          </g>
+          <circle cx="62" cy="60" r="4.5" fill="var(--bg)" stroke="var(--gold)" stroke-width="3"/>
+        </svg>
+      </div>
       <div class="splash-title">BARBER <span>X</span></div>
       <div class="splash-bar" aria-hidden="true"><span></span></div>
       <p class="splash-hint">Haz clic para omitir</p>
