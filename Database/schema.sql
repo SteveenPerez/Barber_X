@@ -65,6 +65,13 @@ CREATE TABLE IF NOT EXISTS cuenta_barbero (
     REFERENCES barbero (id_barbero) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Asegura session_version en bases existentes (compatible con MariaDB/XAMPP).
+ALTER TABLE cliente
+  ADD COLUMN IF NOT EXISTS session_version INT UNSIGNED NOT NULL DEFAULT 1;
+
+ALTER TABLE cuenta_barbero
+  ADD COLUMN IF NOT EXISTS session_version INT UNSIGNED NOT NULL DEFAULT 1;
+
 -- Códigos temporales de recuperación de contraseña (almacenados solo con hash seguro).
 CREATE TABLE IF NOT EXISTS recuperacion_codigo (
   id_codigo INT NOT NULL AUTO_INCREMENT,
