@@ -28,7 +28,7 @@
   <!-- Carga los estilos base, componentes, módulos y ajustes responsivos en ese orden. -->
   <link rel="stylesheet" href="css/styles.css?v=neon-19">
   <link rel="stylesheet" href="css/components.css?v=neon-19">
-  <link rel="stylesheet" href="css/modules.css?v=neon-24">
+  <link rel="stylesheet" href="css/modules.css?v=neon-25">
   <link rel="stylesheet" href="css/responsive.css?v=neon-21">
 </head>
 
@@ -90,6 +90,8 @@
             id="login-identifier" name="identificador" type="text" autocomplete="username" required></div>
         <div class="field"><label for="login-password">Contraseña</label><input id="login-password" name="contrasena"
             type="password" autocomplete="current-password" required></div>
+        <div class="auth-forgot-row"><button type="button" class="terms-link" id="show-recovery">¿Olvidaste tu
+            contraseña?</button></div>
         <p class="form-error" id="login-error" role="alert"></p>
         <button class="primary-button auth-submit" type="submit">Iniciar sesión</button>
       </form>
@@ -126,6 +128,36 @@
         </div>
         <p class="form-error" id="register-error" role="alert"></p>
         <button class="primary-button auth-submit" id="register-submit" type="submit">Crear cuenta de cliente</button>
+      </form>
+      <!-- Recuperación de contraseña — Pantalla 1: solicitar código -->
+      <form id="recovery-request-form" hidden novalidate>
+        <div class="field"><label for="recovery-email">Correo electrónico registrado</label><input id="recovery-email"
+            name="email" type="email" maxlength="100" autocomplete="email" placeholder="tu@correo.com" required></div>
+        <p class="form-error" id="recovery-request-error" role="alert"></p>
+        <button class="primary-button auth-submit" type="submit">Enviar código</button>
+      </form>
+      <!-- Recuperación de contraseña — Pantalla 2: verificar código de 6 dígitos -->
+      <form id="recovery-verify-form" hidden novalidate>
+        <p class="recovery-info" id="recovery-verify-info" aria-live="polite"></p>
+        <div class="field"><label for="recovery-code">Código de verificación (6 dígitos)</label><input
+            id="recovery-code" class="recovery-code-input" name="codigo" type="text" inputmode="numeric" minlength="6"
+            maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" placeholder="000000" required></div>
+        <p class="form-error" id="recovery-verify-error" role="alert"></p>
+        <button class="primary-button auth-submit" type="submit">Verificar</button>
+        <div class="recovery-actions-row">
+          <button class="secondary-button" id="recovery-resend-btn" type="button">Reenviar código</button>
+          <button class="secondary-button" id="recovery-change-email" type="button">Cambiar correo</button>
+        </div>
+      </form>
+      <!-- Recuperación de contraseña — Pantalla 3: nueva contraseña (solo tras verificar código en servidor) -->
+      <form id="recovery-reset-form" hidden novalidate>
+        <div class="field"><label for="recovery-password">Nueva contraseña (mínimo 8 caracteres)</label><input
+            id="recovery-password" name="contrasena" type="password" minlength="8" autocomplete="new-password" required>
+        </div>
+        <div class="field"><label for="recovery-password-confirm">Confirmar nueva contraseña</label><input
+            id="recovery-password-confirm" type="password" minlength="8" autocomplete="new-password" required></div>
+        <p class="form-error" id="recovery-reset-error" role="alert"></p>
+        <button class="primary-button auth-submit" type="submit">Guardar nueva contraseña</button>
       </form>
       <!-- Modal de Términos y Condiciones con protección de datos y menores -->
       <div class="terms-backdrop" id="terms-backdrop" hidden>
@@ -991,7 +1023,7 @@
   <!-- Controla la interacción de los módulos y la comunicación con las API PHP. -->
   <!-- Los módulos se cargan primero; common.js instala al final los eventos compartidos. -->
   <script src="js/people.js?v=neon-18"></script>
-  <script src="js/session.js?v=neon-18"></script>
+  <script src="js/session.js?v=neon-25"></script>
   <script src="js/manual.js?v=neon-18"></script>
   <script src="js/reports.js?v=neon-9"></script>
   <script src="js/quality.js?v=1"></script>
@@ -1000,8 +1032,9 @@
   <script src="js/appointments.js?v=neon-9"></script>
   <script src="js/video.js?v=neon-18"></script>
   <script src="js/api.js?v=2"></script>
-  <script src="js/validation.js?v=neon-18"></script>
+  <script src="js/validation.js?v=neon-25"></script>
   <script src="js/common.js?v=neon-20"></script>
+  <script src="js/recovery.js?v=neon-25"></script>
 </body>
 
 </html>

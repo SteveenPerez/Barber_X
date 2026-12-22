@@ -99,6 +99,7 @@ function showLogin(message = "") {
 function showRegisterForm() {
   loginForm.hidden = true;
   registerForm.hidden = false;
+  if (typeof hideRecoveryForms === "function") hideRecoveryForms();
   if (typeof clearFormValidation === "function") {
     clearFormValidation(loginForm);
     clearFormValidation(registerForm);
@@ -169,6 +170,7 @@ function acceptTermsFromModal() {
 function showLoginForm() {
   registerForm.hidden = true;
   loginForm.hidden = false;
+  if (typeof hideRecoveryForms === "function") hideRecoveryForms();
   if (typeof clearFormValidation === "function") {
     clearFormValidation(loginForm);
     clearFormValidation(registerForm);

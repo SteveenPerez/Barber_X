@@ -90,7 +90,7 @@ function clearFormValidation(formEl) {
 }
 
 function initPasswordToggles() {
-  const ids = ["login-password", "register-password", "register-password-confirm", "barber-password"];
+  const ids = ["login-password", "register-password", "register-password-confirm", "barber-password", "recovery-password", "recovery-password-confirm"];
   ids.forEach(id => {
     const input = document.getElementById(id);
     if (!input || input.parentElement.classList.contains("password-input-wrap")) return;
@@ -305,6 +305,24 @@ function validateSingleField(input) {
       return (trimmed.length >= 10 && trimmed.length <= 2000)
         ? setFieldValid(input)
         : setFieldError(input, "Describe el detalle con al menos 10 caracteres.");
+    case "recovery-email":
+      return (trimmed.length <= 100 && EMAIL_REGEX.test(trimmed))
+        ? setFieldValid(input)
+        : setFieldError(input, "Ingresa un correo electrónico válido (ej. nombre@dominio.com).");
+    case "recovery-code":
+      return /^\d{6}$/.test(trimmed)
+        ? setFieldValid(input)
+        : setFieldError(input, "Ingresa el código numérico de 6 dígitos.");
+    case "recovery-password":
+      return (value.length >= 8 && value.trim().length > 0)
+        ? setFieldValid(input)
+        : setFieldError(input, "La nueva contraseña debe tener al menos 8 caracteres.");
+    case "recovery-password-confirm": {
+      const pwd = document.getElementById("recovery-password");
+      return (value.length > 0 && pwd && value === pwd.value)
+        ? setFieldValid(input)
+        : setFieldError(input, "Las contraseñas no coinciden.");
+    }
     default:
       return true;
   }
@@ -373,6 +391,18 @@ function validateQualityForm() {
   return validateIds(["quality-title", "quality-detail"]);
 }
 
+function validateRecoveryRequestForm() {
+  return validateIds(["recovery-email"]);
+}
+
+function validateRecoveryVerifyForm() {
+  return validateIds(["recovery-code"]);
+}
+
+function validateRecoveryResetForm() {
+  return validateIds(["recovery-password", "recovery-password-confirm"]);
+}
+
 function initLiveValidation() {
   const watchedIds = [
     "login-identifier", "login-password",
@@ -384,6 +414,7 @@ function initLiveValidation() {
     "manual-title", "manual-content",
     "suggestion-title", "suggestion-detail",
     "quality-title", "quality-detail",
+    "recovery-email", "recovery-code", "recovery-password", "recovery-password-confirm",
   ];
 
   // Sanitiza teléfonos para aceptar únicamente dígitos (máx. 15).

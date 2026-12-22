@@ -1523,3 +1523,48 @@ tbody tr:hover {
   }
 }
 
+/* Recuperación de contraseña integrada en la tarjeta de autenticación. */
+.auth-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.login-card #recovery-request-form,
+.login-card #recovery-verify-form,
+.login-card #recovery-reset-form {
+  display: grid;
+  gap: 15px;
+}
+
+.recovery-info {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 224, 27, 0.32);
+  border-radius: 9px;
+  background: rgba(255, 224, 27, 0.06);
+  color: var(--gold-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.recovery-code-input {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  font-variant-numeric: tabular-nums;
+}
+
+.recovery-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 420px) {
+  .recovery-actions-row {
+    grid-template-columns: 1fr;
+  }
+}
+
