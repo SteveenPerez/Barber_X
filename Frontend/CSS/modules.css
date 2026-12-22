@@ -1001,12 +1001,10 @@
 .booking-message,
 .annex-card,
 .annex-panel,
-.annex-tab,
 .annex-diagram,
 .annex-diagram-card,
 .annex-sql-preview,
 .annex-doc-preview,
-.appointment-filter,
 .quality-editor,
 .suggestion-form,
 .table-wrap,
@@ -1014,7 +1012,36 @@
 .pac-section,
 .manual-content,
 .quality-records-section {
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+  position: relative;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+/* Los contenedores grandes y formularios escalan hacia abajo para no tapar títulos ni subtítulos superiores. */
+.suggestion-form,
+.quality-editor,
+.quality-records-section,
+.service-editor,
+.video-viewer,
+.video-editor,
+.manual-editor,
+.manual-content,
+.booking-form,
+.booking-calendar,
+.table-wrap,
+.barber-schedule,
+.pac-section,
+.annex-card,
+.annex-panel,
+.annex-diagram,
+.annex-diagram-card,
+.annex-sql-preview,
+.annex-doc-preview {
+  transform-origin: center top;
+}
+
+.suggestion-form,
+.quality-editor {
+  margin-top: 16px;
 }
 
 .stat-card:hover,
@@ -1043,21 +1070,14 @@
 .booking-calendar:hover,
 .booking-message:hover,
 .annex-card:hover,
-.annex-tab:hover,
 .annex-diagram:hover,
 .annex-diagram-card:hover,
 .annex-sql-preview:hover,
 .annex-doc-preview:hover,
-.appointment-filter:hover,
 .quality-editor:hover,
 .quality-editor:focus-within,
 .suggestion-form:hover,
-.suggestion-form:focus-within {
-  transform: translateY(-3px) scale(1.014);
-  border-color: rgba(255, 224, 27, 0.65);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 224, 27, 0.24), inset 0 0 18px rgba(255, 224, 27, 0.05);
-}
-
+.suggestion-form:focus-within,
 .table-wrap:hover,
 .barber-schedule:hover,
 .pac-section:hover,
@@ -1065,18 +1085,36 @@
 .quality-records-section:hover,
 .video-viewer:hover,
 .annex-panel:hover {
-  transform: translateY(-3px) scale(1.01);
+  z-index: 2;
+  transform: scale(1.02);
   border-color: rgba(255, 224, 27, 0.65);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 224, 27, 0.24), inset 0 0 18px rgba(255, 224, 27, 0.05);
 }
 
-.nav-item {
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+.nav-item,
+.client-tab,
+.annex-tab,
+.appointment-filter,
+.secondary-button,
+.icon-button,
+.close-button {
+  transition: transform 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 
-.nav-item:hover {
-  transform: translateX(4px);
+.nav-item:hover:not(:disabled),
+.client-tab:hover:not(:disabled),
+.annex-tab:hover:not(:disabled),
+.appointment-filter:hover:not(:disabled),
+.secondary-button:hover:not(:disabled),
+.icon-button:hover:not(:disabled),
+.close-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(255, 224, 27, 0.55);
   color: var(--gold-light);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 224, 27, 0.28);
+}
+
+.nav-item:hover:not(:disabled) {
   background: rgba(255, 224, 27, 0.08);
 }
 
@@ -1084,32 +1122,9 @@
   box-shadow: inset 3px 0 0 var(--gold), 0 0 18px rgba(255, 224, 27, 0.14);
 }
 
-.client-tab {
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.client-tab:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 224, 27, 0.48);
-  color: var(--gold-light);
-  box-shadow: 0 0 14px rgba(255, 224, 27, 0.16);
-}
-
 .client-tab.active {
   border-color: var(--gold);
   box-shadow: 0 0 18px rgba(255, 224, 27, 0.22);
-}
-
-.secondary-button,
-.icon-button {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.secondary-button:hover,
-.icon-button:hover {
-  transform: translateY(-1px) scale(1.02);
-  border-color: rgba(255, 224, 27, 0.55);
-  box-shadow: 0 0 16px rgba(255, 224, 27, 0.2);
 }
 
 .modal,
@@ -1121,7 +1136,7 @@
 }
 
 tbody tr {
-  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 tbody tr:hover {
@@ -1163,14 +1178,14 @@ tbody tr:hover {
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
-  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 .pagination-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   border-color: var(--gold);
   color: var(--gold-light);
-  box-shadow: 0 0 14px rgba(255, 224, 27, 0.22);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 224, 27, 0.28);
 }
 
 .pagination-btn.active {
@@ -1226,6 +1241,8 @@ tbody tr:hover {
   .client-tab,
   .secondary-button,
   .icon-button,
+  .close-button,
+  .pagination-btn,
   tbody tr {
     transition: none !important;
   }
@@ -1275,7 +1292,9 @@ tbody tr:hover {
   .nav-item:hover,
   .client-tab:hover,
   .secondary-button:hover,
-  .icon-button:hover {
+  .icon-button:hover,
+  .close-button:hover,
+  .pagination-btn:hover {
     transform: none !important;
   }
 }

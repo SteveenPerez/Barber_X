@@ -653,7 +653,7 @@ tbody tr:hover {
   overflow: hidden;
   animation: loginCardIn 0.45s ease-out both;
   will-change: transform;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 .login-card::before {
@@ -665,12 +665,12 @@ tbody tr:hover {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
   box-shadow: 0 0 16px var(--gold);
-  transition: left 0.32s ease, right 0.32s ease, box-shadow 0.32s ease;
+  transition: left 200ms ease-out, right 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 .login-card:hover,
 .login-card:focus-within {
-  transform: translateY(-4px) scale(1.018);
+  transform: scale(1.02);
   border-color: rgba(255, 224, 27, 0.58);
   box-shadow: 0 34px 100px rgba(0, 0, 0, 0.8), 0 0 56px rgba(255, 224, 27, 0.24), inset 0 0 22px rgba(255, 224, 27, 0.06);
 }

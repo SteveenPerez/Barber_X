@@ -355,7 +355,7 @@ h1 {
   font-size: 12px;
   font-weight: 700;
   box-shadow: 0 0 18px rgba(255, 224, 27, 0.24);
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background 200ms ease-out, transform 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 .primary-button::after {
@@ -380,7 +380,7 @@ h1 {
 .primary-button:hover {
   transform: translateY(-2px);
   background: var(--gold-light);
-  box-shadow: 0 0 28px rgba(255, 224, 27, 0.52), 0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), 0 0 32px rgba(255, 224, 27, 0.58);
 }
 
 .primary-button:hover::after {
