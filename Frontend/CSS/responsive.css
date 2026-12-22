@@ -786,6 +786,10 @@
   display: none !important;
 }
 
+.sidebar-logout-btn {
+  display: none;
+}
+
 /* Capas y altura segura en modales para pantallas bajas u horizontales. */
 .modal-backdrop {
   z-index: 200;
@@ -992,6 +996,20 @@
     text-align: left;
   }
 
+  #admin-app .topbar .logout-button {
+    display: none;
+  }
+
+  #admin-app .sidebar .sidebar-logout-btn {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 12px;
+    min-height: 42px;
+    border-color: rgba(229, 139, 126, 0.45);
+    color: #f4a498;
+  }
+
   .topbar {
     min-height: 64px;
     padding: 0 16px;
@@ -1001,6 +1019,25 @@
     flex-wrap: wrap;
     gap: 10px;
     padding: 12px 16px;
+  }
+
+  .client-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+  }
+
+  .client-header .brand-name {
+    display: block;
+    font-size: 15px;
+  }
+
+  .client-header .logout-button {
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 12px;
   }
 
   .client-nav {
