@@ -33,38 +33,49 @@ body {
   min-width: 320px;
   min-height: 100vh;
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 224, 27, 0.025) 0 1px,
+    transparent 1px 26px
+  );
+  background-attachment: fixed;
   position: relative;
   overflow-x: hidden;
 }
 
-/* Resplandor ambiental neón difuminado en toda la página (sin bandas de gradiente). */
-body::before {
-  content: "";
-  position: fixed;
-  top: -180px;
-  left: 50%;
-  width: 680px;
-  height: 520px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: rgba(255, 224, 27, 0.11);
-  filter: blur(160px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Capa de dithering ultrafino para eliminar el banding (trazos/escalones) de 8 bits en transiciones oscuras. */
+/* Anillos de pulso neón fluidos a 60fps detrás de los paneles de cliente, barbero y administrador. */
+body::before,
 body::after {
   content: "";
   position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  opacity: 0.04;
-  mix-blend-mode: overlay;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 27, 0.22);
+  box-shadow: 0 0 18px rgba(255, 224, 27, 0.12);
   pointer-events: none;
-  z-index: 9998;
+  z-index: 0;
+  will-change: transform, opacity;
+  animation: appBgRipple 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+body::after {
+  animation-delay: 2.1s;
+}
+
+@keyframes appBgRipple {
+  from {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(4.2);
+    opacity: 0;
+  }
 }
 
 #admin-app,
@@ -1407,6 +1418,8 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
   .splash-screen,
   .splash-screen::before,
   .splash-screen::after,
