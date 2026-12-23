@@ -65,7 +65,10 @@ function showWorkspace(user) {
     setAdminModule("inicio");
   // Inicializa el saludo y la pestana de servicios del cliente.
   } else if (user.rol === "cliente") {
+    const nombreCliente = `${user.nombre} ${user.apellido || ""}`.trim();
     document.querySelector("#client-greeting").textContent = `¡Hola, ${user.nombre}!`;
+    const sidebarName = document.querySelector("#client-sidebar-name");
+    if (sidebarName) sidebarName.textContent = nombreCliente;
     setClientTab("services");
   // Inicializa el nombre y la agenda del barbero.
   } else if (user.rol === "barbero") {

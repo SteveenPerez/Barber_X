@@ -15,6 +15,15 @@ function setClientTab(tab) {
   document.querySelector("#client-video-panel").hidden = tab !== "video";
   document.querySelector("#client-manual-panel").hidden = tab !== "manual";
   document.querySelector("#client-suggestions-panel").hidden = tab !== "suggestions";
+  const tabTitles = {
+    services: "Servicios",
+    appointments: "Agendar y mis citas",
+    video: "Video explicativo",
+    manual: "Manual de usuario",
+    suggestions: "Sugerencias"
+  };
+  const breadcrumbTitle = document.querySelector("#client-breadcrumb-title");
+  if (breadcrumbTitle && tabTitles[tab]) breadcrumbTitle.textContent = tabTitles[tab];
   // Carga el catalogo al abrir la pestana de servicios.
   if (tab === "services") loadServices();
   // Prepara historial, barberos y fecha al entrar a las reservas.
