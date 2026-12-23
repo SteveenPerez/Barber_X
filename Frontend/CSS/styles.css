@@ -304,19 +304,39 @@ main {
   flex-shrink: 0;
 }
 
-/* Bloque de estilos para .topbar: aplica su presentación visual. */
-.topbar {
+/* Bloque de estilos para .topbar: sticky de 88px que se reduce a 64px con blur tras 80px de scroll. */
+.topbar,
+#barber-app > .client-header {
   position: sticky;
   top: 0;
   z-index: 20;
   display: flex;
-  min-height: 75px;
+  min-height: 88px;
   align-items: center;
   justify-content: space-between;
   padding: 0 42px;
   border-bottom: 1px solid var(--line);
-  background: rgba(17, 17, 15, 0.9);
-  backdrop-filter: blur(12px);
+  background: rgba(17, 17, 15, 0.15);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition: min-height 220ms ease-out, background-color 220ms ease-out, backdrop-filter 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms ease-out;
+}
+
+.topbar.is-scrolled,
+#barber-app > .client-header.is-scrolled {
+  min-height: 64px;
+  background: rgba(17, 17, 15, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 224, 27, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar,
+  #barber-app > .client-header {
+    transition: none !important;
+  }
 }
 
 /* Bloque de estilos para .breadcrumb: aplica su presentación visual. */

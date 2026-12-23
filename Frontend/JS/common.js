@@ -1384,3 +1384,34 @@ setInterval(() => {
   }
 }, 60000);
 
+// Encoge el header sticky de 88px a 64px con efecto blur tras 80px de scroll.
+function initStickyHeaderScroll() {
+  const adminMain = document.querySelector("#admin-app > main");
+  const adminHeader = document.querySelector("#admin-app .topbar");
+  const clientMain = document.querySelector("#client-app > .role-main");
+  const clientHeader = document.querySelector("#client-app .role-topbar");
+  const barberHeader = document.querySelector("#barber-app > .client-header");
+
+  const syncHeader = (header, scrollTop) => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", scrollTop > 80);
+  };
+
+  if (adminMain && adminHeader) {
+    adminMain.addEventListener("scroll", () => syncHeader(adminHeader, adminMain.scrollTop), { passive: true });
+  }
+  if (clientMain && clientHeader) {
+    clientMain.addEventListener("scroll", () => syncHeader(clientHeader, clientMain.scrollTop), { passive: true });
+  }
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY || 0;
+    syncHeader(barberHeader, y);
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      syncHeader(adminHeader, y);
+      syncHeader(clientHeader, y);
+    }
+  }, { passive: true });
+}
+
+initStickyHeaderScroll();
+
