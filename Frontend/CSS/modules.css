@@ -1088,22 +1088,30 @@
 }
 
 .nav-item,
+.role-nav-item,
 .client-tab,
 .annex-tab,
 .appointment-filter,
 .secondary-button,
 .icon-button,
-.close-button {
+.close-button,
+.mobile-menu-trigger,
+.mobile-menu-close,
+.pagination-button {
   transition: transform 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 .nav-item:hover:not(:disabled),
+.role-nav-item:hover:not(:disabled),
 .client-tab:hover:not(:disabled),
 .annex-tab:hover:not(:disabled),
 .appointment-filter:hover:not(:disabled),
 .secondary-button:hover:not(:disabled),
 .icon-button:hover:not(:disabled),
-.close-button:hover:not(:disabled) {
+.close-button:hover:not(:disabled),
+.mobile-menu-trigger:hover:not(:disabled),
+.mobile-menu-close:hover:not(:disabled),
+.pagination-button:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: rgba(255, 224, 27, 0.55);
   color: var(--gold-light);
