@@ -1572,6 +1572,6 @@ tbody tr:hover {
 .dashboard-agenda-section {
   margin-top: 34px;
   padding-top: 28px;
-  border-top: 1px solid var(--line);
+  border-top: 0;
 }
 

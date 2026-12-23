@@ -1,5 +1,5 @@
 /* Reune los estilos de componentes. POO: no aplica; .table-wrap (linea 8) es un selector CSS, no una clase de objeto. */
-@import url("./components-modals.css?v=neon-35");
+@import url("./components-modals.css?v=neon-36");
 
 /* Componentes compartidos del área de gestión: tablas, formularios, diálogos y catálogo cliente.
    Se carga después de styles.css para complementar su tema y estructura usando las mismas variables;
