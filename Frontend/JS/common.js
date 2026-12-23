@@ -1393,10 +1393,16 @@ function showToast(message, type = "info") {
     container.setAttribute("aria-atomic", "true");
     document.body.appendChild(container);
   }
+  const toastIcons = {
+    success: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>`,
+    error: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9.5 9.5 5 5m0-5-5 5"/></svg>`,
+    info: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>`
+  };
+  const iconSvg = toastIcons[type] || toastIcons.info;
   const toast = document.createElement("div");
   toast.className = `toast toast-${type}`;
   toast.setAttribute("role", "status");
-  toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+  toast.innerHTML = `<span class="toast-icon" aria-hidden="true">${iconSvg}</span><span class="toast-message">${escapeHtml(message)}</span>`;
   const dismiss = () => {
     if (toast.classList.contains("is-leaving")) return;
     toast.classList.add("is-leaving");
@@ -1404,7 +1410,7 @@ function showToast(message, type = "info") {
   };
   toast.addEventListener("click", dismiss);
   container.appendChild(toast);
-  setTimeout(dismiss, 3400);
+  setTimeout(dismiss, 4000);
 }
 
 // Actualiza citas automáticamente cada 60 segundos en segundo plano mientras la pestaña está visible.
