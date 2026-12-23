@@ -1,22 +1,33 @@
   <!-- Contiene las pantallas de clientes y barberos. POO: no aplica; es estructura HTML (contenedor en linea 2). -->
-  <div class="client-app" id="client-app" hidden>
-    <!-- El menú cambia entre catálogo, citas, ayuda y sugerencias del cliente. -->
-    <!-- Bloque header: contiene la sección de interfaz identificada como client-header. -->
-    <header class="client-header">
+  <div class="client-app role-shell" id="client-app" hidden>
+    <!-- Menú lateral fijo de 260px para el espacio del cliente. -->
+    <aside class="sidebar role-sidebar" aria-label="Menú del cliente">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">B</div>
         <div class="brand-name">BARBER <span>X</span></div>
       </div>
-      <!-- Bloque nav: contiene la sección de interfaz identificada como client-nav. -->
-      <nav class="client-nav" aria-label="Mi espacio">
-        <button class="client-tab active" type="button" data-client-tab="services">Servicios</button>
-        <button class="client-tab" type="button" data-client-tab="appointments">Agendar / mis citas</button>
-        <button class="client-tab" type="button" data-client-tab="video">Video explicativo</button>
-        <button class="client-tab" type="button" data-client-tab="manual">Manual</button>
-        <button class="client-tab" type="button" data-client-tab="suggestions">Sugerencias</button>
+      <p class="section-label">Mi espacio</p>
+      <nav class="client-nav role-nav" aria-label="Mi espacio">
+        <button class="client-tab active" type="button" data-client-tab="services"><span class="nav-icon"
+            aria-hidden="true">✦</span><span class="nav-text">Servicios</span></button>
+        <button class="client-tab" type="button" data-client-tab="appointments"><span class="nav-icon"
+            aria-hidden="true">◷</span><span class="nav-text">Agendar / mis citas</span></button>
+        <button class="client-tab" type="button" data-client-tab="video"><span class="nav-icon"
+            aria-hidden="true">▶</span><span class="nav-text">Video explicativo</span></button>
+        <button class="client-tab" type="button" data-client-tab="manual"><span class="nav-icon"
+            aria-hidden="true">▤</span><span class="nav-text">Manual</span></button>
+        <button class="client-tab" type="button" data-client-tab="suggestions"><span class="nav-icon"
+            aria-hidden="true">✎</span><span class="nav-text">Sugerencias</span></button>
       </nav>
-      <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesión</button>
-    </header>
+      <div class="sidebar-bottom">
+        <div class="shop-card"><strong>BARBER X</strong><span>Espacio del cliente</span></div>
+      </div>
+    </aside>
+    <div class="role-main">
+      <header class="topbar role-topbar">
+        <div class="breadcrumb">Mi espacio <span aria-hidden="true"> / </span> <strong>BARBER X</strong></div>
+        <button class="secondary-button logout-button" type="button" data-logout>Cerrar sesión</button>
+      </header>
     <!-- Presenta la bienvenida personalizada y el contenido de cada pestaña del cliente. -->
     <!-- Bloque section: contiene la sección de interfaz identificada como client-content. -->
     <section class="client-content">
@@ -259,11 +270,11 @@
         <p class="client-footer-copy">© BARBER X · Gracias por preferirnos</p>
       </div>
     </footer>
+    </div>
   </div>
 
   <!-- Muestra al barbero sus indicadores y agenda del día o de la semana. -->
   <div class="barber-app" id="barber-app" hidden>
-    <!-- Bloque header: contiene la sección de interfaz identificada como client-header. -->
     <header class="client-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">B</div>
