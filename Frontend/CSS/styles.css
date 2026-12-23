@@ -108,10 +108,8 @@ button {
   display: flex;
   flex-direction: column;
   padding: 28px 18px;
-  border-right: 1px solid var(--line);
-  background: rgba(17, 17, 15, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border-right: 0;
+  background: transparent;
 }
 
 /* Bloque de estilos para .sidebar nav: aplica su presentación visual. */
@@ -202,7 +200,7 @@ button {
 .sidebar-bottom {
   margin-top: auto;
   padding: 18px 11px 0;
-  border-top: 1px solid var(--line);
+  border-top: 0;
 }
 
 /* Bloque de estilos para .shop-card: aplica su presentación visual. */
@@ -317,8 +315,8 @@ main {
   align-items: center;
   justify-content: space-between;
   padding: 0 42px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(17, 17, 15, 0.15);
+  border-bottom: 1px solid transparent;
+  background: transparent;
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
   transition: min-height 220ms ease-out, background-color 220ms ease-out, backdrop-filter 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms ease-out;

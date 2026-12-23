@@ -1,4 +1,4 @@
-﻿/* Da estilo a los cuadros de dialogo. POO: no aplica; .terms-backdrop (linea 3) es un selector CSS, no una clase de objeto. */
+/* Da estilo a los cuadros de dialogo. POO: no aplica; .terms-backdrop (linea 3) es un selector CSS, no una clase de objeto. */
 /* Bloque de estilos para .terms-backdrop: aplica su presentación visual. */
 .terms-backdrop {
   position: fixed;
@@ -330,8 +330,8 @@
 
 /* Bloque de estilos para .client-footer: aplica su presentación visual. */
 .client-footer {
-  border-top: 1px solid var(--line);
-  background: #151513;
+  border-top: 0;
+  background: transparent;
 }
 
 /* Bloque de estilos para .client-footer-inner: aplica su presentación visual. */
@@ -452,7 +452,7 @@
   grid-column: 1 / -1;
   margin: 0;
   padding-top: 15px;
-  border-top: 1px solid var(--line);
+  border-top: 0;
   color: #77766f;
   font-size: 10px;
   text-align: center;
@@ -471,7 +471,7 @@
   justify-content: space-between;
   margin: 56px 0 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
 }
 
 /* Bloque de estilos para .client-section-heading .eyebrow: aplica su presentación visual. */
