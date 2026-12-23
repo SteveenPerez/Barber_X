@@ -1604,3 +1604,98 @@ tbody tr:hover {
   border-top: 0;
 }
 
+/* Pull-to-refresh con loader animado amarillo neón en la parte superior de cada vista. */
+#admin-app > main,
+#client-app > .role-main,
+#barber-app {
+  overscroll-behavior-y: contain;
+}
+
+.ptr-indicator {
+  height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: height 220ms ease, opacity 220ms ease;
+}
+
+.ptr-indicator.is-pulling {
+  transition: none;
+}
+
+.ptr-indicator.is-refreshing {
+  height: 60px;
+  opacity: 1;
+}
+
+.ptr-loader {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 224, 27, 0.2);
+  background: rgba(255, 224, 27, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  transform: rotate(calc(var(--ptr-progress, 0) * 240deg));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ptr-loader::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent);
+  opacity: 0.9;
+}
+
+.ptr-indicator.is-ready .ptr-loader,
+.ptr-indicator.is-refreshing .ptr-loader {
+  border-color: rgba(255, 224, 27, 0.55);
+  box-shadow: 0 0 16px rgba(255, 224, 27, 0.45);
+}
+
+.ptr-indicator.is-refreshing .ptr-loader {
+  animation: ptrSpin 750ms linear infinite;
+}
+
+.ptr-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.ptr-indicator.is-ready .ptr-label,
+.ptr-indicator.is-refreshing .ptr-label {
+  color: var(--accent);
+}
+
+@keyframes ptrSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptr-indicator,
+  .ptr-loader,
+  .ptr-label {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

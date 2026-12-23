@@ -1463,3 +1463,161 @@ function initStickyHeaderScroll() {
 
 initStickyHeaderScroll();
 
+// Gesto pull-to-refresh con indicador animado en la parte superior del listado.
+function initPullToRefresh() {
+  const THRESHOLD = 64;
+  const MAX_PULL = 96;
+  const DAMPING = 0.5;
+  const MIN_REFRESH_MS = 450;
+
+  const isVisible = selector => {
+    const el = document.querySelector(selector);
+    return Boolean(el && !el.hidden);
+  };
+
+  const refreshCurrentView = async () => {
+    if (!signedInUser) return;
+    if (signedInUser.rol === "admin") {
+      if (isVisible("#admin-dashboard")) {
+        await Promise.all([loadAppointments(true), loadDashboard()]);
+      } else if (isVisible("#people-panel")) {
+        await loadPeople();
+      } else if (isVisible("#admin-services")) {
+        await loadAdminServices();
+      } else if (isVisible("#admin-reports")) {
+        await Promise.all([loadReports(), loadReportHistory()]);
+      } else if (isVisible("#admin-annexes") && isVisible("#admin-quality")) {
+        await loadQuality();
+      } else if (isVisible("#admin-video")) {
+        await loadVideo(true);
+      } else if (isVisible("#admin-manual")) {
+        await loadManual(true);
+      }
+    } else if (signedInUser.rol === "cliente") {
+      if (isVisible("#client-services-panel")) {
+        await loadServices();
+      } else if (isVisible("#client-appointments-panel")) {
+        await loadClientAppointments();
+      } else if (isVisible("#client-video-panel")) {
+        await loadVideo(false);
+      } else if (isVisible("#client-manual-panel")) {
+        await loadManual(false);
+      }
+    } else if (signedInUser.rol === "barbero") {
+      await loadBarberDashboard();
+    }
+  };
+
+  const targets = [
+    { container: document.querySelector("#admin-app > main"), anchor: document.querySelector("#admin-app .topbar") },
+    { container: document.querySelector("#client-app > .role-main"), anchor: document.querySelector("#client-app .role-topbar") },
+    { container: document.querySelector("#barber-app"), anchor: document.querySelector("#barber-app > .client-header") }
+  ].filter(item => item.container);
+
+  const iconSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>`;
+
+  targets.forEach(({ container, anchor }) => {
+    const indicator = document.createElement("div");
+    indicator.className = "ptr-indicator";
+    indicator.setAttribute("aria-live", "polite");
+    indicator.innerHTML = `<span class="ptr-loader" aria-hidden="true">${iconSvg}</span><span class="ptr-label">Desliza para actualizar</span>`;
+    if (anchor && anchor.parentNode === container) {
+      anchor.insertAdjacentElement("afterend", indicator);
+    } else {
+      container.prepend(indicator);
+    }
+    const label = indicator.querySelector(".ptr-label");
+
+    let startY = null;
+    let pullDistance = 0;
+    let isRefreshing = false;
+
+    const shouldIgnoreTarget = target => Boolean(
+      target && target.closest("input, select, textarea, .modal, .modal-backdrop, .booking-message-backdrop, .terms-backdrop")
+    );
+
+    const resetIndicator = () => {
+      indicator.classList.remove("is-pulling", "is-ready", "is-refreshing");
+      indicator.style.height = "";
+      indicator.style.opacity = "";
+      indicator.style.setProperty("--ptr-progress", "0");
+      label.textContent = "Desliza para actualizar";
+      pullDistance = 0;
+      startY = null;
+    };
+
+    container.addEventListener("touchstart", event => {
+      if (!signedInUser || isRefreshing || event.touches.length !== 1) return;
+      if (shouldIgnoreTarget(event.target)) return;
+      if ((container.scrollTop || 0) > 0 || (window.scrollY || 0) > 0) return;
+      startY = event.touches[0].clientY;
+      pullDistance = 0;
+    }, { passive: true });
+
+    container.addEventListener("touchmove", event => {
+      if (startY === null || isRefreshing || event.touches.length !== 1) return;
+      if ((container.scrollTop || 0) > 0 || (window.scrollY || 0) > 0) {
+        resetIndicator();
+        return;
+      }
+      const deltaY = event.touches[0].clientY - startY;
+      if (deltaY <= 0) {
+        if (pullDistance > 0) resetIndicator();
+        return;
+      }
+      event.preventDefault();
+      pullDistance = Math.min(MAX_PULL, deltaY * DAMPING);
+      const progress = Math.min(1, pullDistance / THRESHOLD);
+      const ready = pullDistance >= THRESHOLD;
+      indicator.classList.add("is-pulling");
+      indicator.classList.toggle("is-ready", ready);
+      indicator.style.height = `${pullDistance}px`;
+      indicator.style.opacity = String(Math.min(1, progress * 1.15));
+      indicator.style.setProperty("--ptr-progress", progress.toFixed(3));
+      label.textContent = ready ? "Suelta para actualizar" : "Desliza para actualizar";
+    }, { passive: false });
+
+    const onTouchEnd = async () => {
+      if (startY === null || isRefreshing) return;
+      const reached = pullDistance >= THRESHOLD;
+      startY = null;
+      indicator.classList.remove("is-pulling");
+
+      if (!reached) {
+        resetIndicator();
+        return;
+      }
+
+      isRefreshing = true;
+      indicator.classList.remove("is-ready");
+      indicator.classList.add("is-refreshing");
+      indicator.style.height = "";
+      indicator.style.opacity = "";
+      label.textContent = "Actualizando...";
+
+      try {
+        await Promise.all([
+          Promise.resolve(refreshCurrentView()),
+          new Promise(resolve => setTimeout(resolve, MIN_REFRESH_MS))
+        ]);
+        if (typeof showToast === "function") {
+          showToast("Datos actualizados.", "success");
+        }
+      } catch (error) {
+        console.error("Error al actualizar mediante pull-to-refresh:", error);
+        if (typeof showToast === "function") {
+          showToast("No se pudo actualizar la información.", "error");
+        }
+      } finally {
+        isRefreshing = false;
+        resetIndicator();
+      }
+    };
+
+    container.addEventListener("touchend", onTouchEnd, { passive: true });
+    container.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  });
+}
+
+initPullToRefresh();
+
