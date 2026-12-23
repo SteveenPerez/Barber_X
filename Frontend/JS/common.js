@@ -301,6 +301,13 @@ document.querySelectorAll(".client-tab").forEach(button => {
     }
   });
 });
+document.querySelectorAll("[data-client-tab-cta]").forEach(button => {
+  button.addEventListener("click", () => {
+    setClientTab(button.dataset.clientTabCta);
+    const bookingHeading = document.querySelector("#booking-heading");
+    if (bookingHeading) bookingHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
 // Atiende el evento de clic en el control #services-list.
 document.querySelector("#services-list").addEventListener("click", event => {
   const button = event.target.closest("[data-book-service]");

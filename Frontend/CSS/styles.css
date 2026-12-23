@@ -287,6 +287,23 @@ main {
   flex: 1 0 auto;
 }
 
+/* Mantiene propuesta de valor y CTA principal siempre visibles above-the-fold. */
+.role-main .client-content {
+  padding: clamp(20px, 3vw, 36px) 28px 48px;
+}
+
+.client-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.client-hero-cta {
+  flex-shrink: 0;
+}
+
 /* Bloque de estilos para .topbar: aplica su presentación visual. */
 .topbar {
   position: sticky;

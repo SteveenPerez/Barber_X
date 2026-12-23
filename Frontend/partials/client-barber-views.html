@@ -31,9 +31,14 @@
     <!-- Presenta la bienvenida personalizada y el contenido de cada pestaña del cliente. -->
     <!-- Bloque section: contiene la sección de interfaz identificada como client-content. -->
     <section class="client-content">
-      <p class="eyebrow">BARBER X · Tu espacio</p>
-      <h1 id="client-greeting">¡Hola!</h1>
-      <p class="subtitle">Nos alegra tenerte aquí. Explora los servicios disponibles en nuestra barbería.</p>
+      <div class="client-hero">
+        <div>
+          <p class="eyebrow">BARBER X · Tu espacio</p>
+          <h1 id="client-greeting">¡Hola!</h1>
+          <p class="subtitle">Nos alegra tenerte aquí. Explora los servicios disponibles en nuestra barbería.</p>
+        </div>
+        <button class="primary-button client-hero-cta" type="button" data-client-tab-cta="appointments">Agendar cita</button>
+      </div>
       <!-- Muestra el catálogo de servicios disponibles para los clientes. -->
       <!-- Bloque section: contiene la sección de interfaz identificada como client-services-panel. -->
       <section class="client-panel" id="client-services-panel">
