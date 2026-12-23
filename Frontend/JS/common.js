@@ -339,14 +339,16 @@ document.addEventListener("keydown", event => {
   // Limita el manejador global a la tecla Escape.
   if (event.key !== "Escape") return;
   const adminApp = document.querySelector("#admin-app");
+  const clientApp = document.querySelector("#client-app");
   // Da prioridad al modal de terminos si esta visible.
   if (!document.querySelector("#terms-backdrop").hidden) closeTermsModal();
   // Da prioridad al dialogo de reserva si esta visible.
   else if (!document.querySelector("#booking-message-backdrop").hidden) closeBookingMessage();
   // Cierra el modal de personas si no hay un diálogo de reserva visible.
   else if (!backdrop.hidden) closeModal();
-  // Cierra el menú lateral móvil si está desplegado.
+  // Cierra el menú overlay móvil si está desplegado.
   else if (adminApp && adminApp.classList.contains("is-drawer-open")) closeMobileSidebar();
+  else if (clientApp && clientApp.classList.contains("is-drawer-open")) closeClientMobileMenu();
 });
 // Atiende el evento de entrada de texto en el campo de busqueda.
 search.addEventListener("input", render);
@@ -442,6 +444,7 @@ document.querySelectorAll("[data-logout]").forEach(button => {
       // POST ../backend/controllers/sesion.php; JSON con accion=logout. Respuesta: el JSON devuelve usuario/rol para actualizar el espacio o confirmar la accion de sesion.
       await requestSession({ accion: "logout" });
       closeMobileSidebar();
+      closeClientMobileMenu();
       showLogin();
     // Si la operación falla, muestra o conserva el error según el contexto de la función.
     } catch (error) {
@@ -1313,7 +1316,46 @@ document.querySelectorAll("#admin-sidebar .nav-item").forEach(btn => {
   btn.addEventListener("click", closeMobileSidebar);
 });
 window.matchMedia("(min-width: 769px)").addEventListener("change", event => {
-  if (event.matches) closeMobileSidebar();
+  if (event.matches) {
+    closeMobileSidebar();
+    closeClientMobileMenu();
+  }
+});
+
+// Control del menú overlay de pantalla completa en móvil para el espacio del cliente.
+function openClientMobileMenu() {
+  const clientApp = document.querySelector("#client-app");
+  const menuBtn = document.querySelector("#client-mobile-menu-btn");
+  if (!clientApp || !menuBtn) return;
+  clientApp.classList.add("is-drawer-open");
+  menuBtn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+
+function closeClientMobileMenu() {
+  const clientApp = document.querySelector("#client-app");
+  const menuBtn = document.querySelector("#client-mobile-menu-btn");
+  if (!clientApp || !clientApp.classList.contains("is-drawer-open")) return;
+  clientApp.classList.remove("is-drawer-open");
+  if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  const modalOpen = !backdrop.hidden
+    || !document.querySelector("#terms-backdrop").hidden
+    || !document.querySelector("#booking-message-backdrop").hidden;
+  if (!modalOpen) document.body.style.overflow = "";
+}
+
+const clientMobileMenuBtn = document.querySelector("#client-mobile-menu-btn");
+const clientSidebarCloseBtn = document.querySelector("#client-sidebar-close-btn");
+if (clientMobileMenuBtn) {
+  clientMobileMenuBtn.addEventListener("click", () => {
+    const clientApp = document.querySelector("#client-app");
+    if (clientApp && clientApp.classList.contains("is-drawer-open")) closeClientMobileMenu();
+    else openClientMobileMenu();
+  });
+}
+if (clientSidebarCloseBtn) clientSidebarCloseBtn.addEventListener("click", closeClientMobileMenu);
+document.querySelectorAll("#client-sidebar .client-tab").forEach(btn => {
+  btn.addEventListener("click", closeClientMobileMenu);
 });
 
 // Sincroniza automáticamente data-label en cada celda de las tablas para la vista de tarjetas en móvil.
