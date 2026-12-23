@@ -118,7 +118,7 @@ final class SesionService
         }
 
         if (LoginRateLimiter::estaBloqueado($identificador)) {
-            $this->responder(429, ['error' => 'Demasiados intentos fallidos. Espera 5 minutos antes de volver a intentar.']);
+            $this->responder(429, ['error' => 'Demasiados intentos fallidos. Espera 15 minutos antes de volver a intentar.']);
         }
 
         $adminUser = EnvLoader::get('ADMIN_USER', 'admin');
@@ -162,7 +162,7 @@ final class SesionService
                 )
             ) {
                 LoginRateLimiter::registrarFallo($identificador);
-                $this->responder(401, ['error' => 'Usuario/correo o contraseña incorrectos.']);
+                $this->responder(401, ['error' => 'Correo o contraseña incorrectos.']);
             }
             LoginRateLimiter::limpiar($identificador);
 
@@ -280,15 +280,18 @@ final class SesionService
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_regenerate_id(true);
         }
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        $_SESSION['expira_en'] = time() + 28800;
         $_SESSION['usuario'] = [
             'rol' => $usuario['rol'],
             'nombre' => $usuario['nombre'],
             'apellido' => $usuario['apellido'],
             'id' => (int)$usuario['id'],
+            'session_version' => (int)($usuario['session_version'] ?? 1),
         ];
         $this->responder(200, [
             'usuario' => $_SESSION['usuario'],
-            'csrf_token' => $_SESSION['csrf_token'] ?? null,
+            'csrf_token' => $_SESSION['csrf_token'],
         ]);
     }
 

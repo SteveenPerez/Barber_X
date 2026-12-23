@@ -26,17 +26,47 @@ function sendApiResponse(callable $action): void
     header("Content-Type: application/json; charset=utf-8");
 // Gestiona la sesión autenticada y protege la cuenta dentro de BARBER X.
     session_set_cookie_params([
+        "lifetime" => 28800,
+        "path" => "/",
         "httponly" => true,
         "secure" => !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
         "samesite" => "Lax",
     ]);
     session_start();
-    if (empty($_SESSION["csrf_token"])) {
+
+    $metodo = strtoupper((string)($_SERVER["REQUEST_METHOD"] ?? "GET"));
+    $scriptActual = basename((string)($_SERVER["SCRIPT_NAME"] ?? ""));
+
+    // Verifica expiración de sesión en el servidor (8 horas desde el inicio de sesión).
+    if (isset($_SESSION["usuario"]) && isset($_SESSION["expira_en"]) && time() > (int)$_SESSION["expira_en"]) {
+        $_SESSION = [];
+        if (ini_get("session.use_cookies")) {
+            $cookie = session_get_cookie_params();
+            setcookie(session_name(), "", [
+                "expires" => time() - 3600,
+                "path" => $cookie["path"],
+                "domain" => $cookie["domain"],
+                "secure" => $cookie["secure"],
+                "httponly" => $cookie["httponly"],
+                "samesite" => $cookie["samesite"],
+            ]);
+        }
+        session_destroy();
+        if (!($metodo === "GET" && $scriptActual === "sesion.php")) {
+            http_response_code(401);
+            echo json_encode(
+                ["error" => "Tu sesión ha expirado. Inicia sesión nuevamente."],
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+            );
+            return;
+        }
+    }
+
+    if (session_status() === PHP_SESSION_ACTIVE && empty($_SESSION["csrf_token"])) {
         $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
     }
 
     // Valida versión de sesión para cerrar sesiones abiertas tras un cambio de contraseña.
-    $metodo = strtoupper((string)($_SERVER["REQUEST_METHOD"] ?? "GET"));
     if (isset($_SESSION["usuario"]) && in_array($_SESSION["usuario"]["rol"] ?? "", ["cliente", "barbero"], true)) {
         try {
             require_once __DIR__ . "/../Repositories/ConexionBaseDatos.php";
@@ -53,7 +83,6 @@ function sendApiResponse(callable $action): void
             $versionSesion = (int)($_SESSION["usuario"]["session_version"] ?? 1);
             if ($versionActual === null || $versionActual !== $versionSesion) {
                 unset($_SESSION["usuario"]);
-                $scriptActual = basename((string)($_SERVER["SCRIPT_NAME"] ?? ""));
                 if (!($metodo === "GET" && $scriptActual === "sesion.php")) {
                     http_response_code(401);
                     echo json_encode(

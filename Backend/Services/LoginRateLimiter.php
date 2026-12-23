@@ -9,20 +9,27 @@ declare(strict_types=1);
 final class LoginRateLimiter
 {
     private const MAX_INTENTOS = 5;
-    private const VENTANA_SEGUNDOS = 300; // 5 minutos
+    private const MAX_INTENTOS_IP = 15;
+    private const VENTANA_SEGUNDOS = 900; // 15 minutos
 
-    // Método rutaArchivo: Implementa la operación rutaArchivo dentro de esta clase.
-    private static function rutaArchivo(string $clave): string
+    // Método rutaArchivoCuenta: Genera la ruta del archivo de intentos por cuenta.
+    private static function rutaArchivoCuenta(string $clave): string
     {
-        $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'cli');
-        $hash = hash('sha256', $ip . '|' . strtolower(trim($clave)));
-        return sys_get_temp_dir() . '/barberx_rl_' . $hash . '.json';
+        $hash = hash('sha256', 'account|' . strtolower(trim($clave)));
+        return sys_get_temp_dir() . '/barberx_rl_acc_' . $hash . '.json';
     }
 
-    // Método estaBloqueado: Implementa la operación estaBloqueado dentro de esta clase.
-    public static function estaBloqueado(string $clave): bool
+    // Método rutaArchivoIp: Genera la ruta del archivo de intentos por dirección IP.
+    private static function rutaArchivoIp(): string
     {
-        $archivo = self::rutaArchivo($clave);
+        $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'cli');
+        $hash = hash('sha256', 'ip|' . $ip);
+        return sys_get_temp_dir() . '/barberx_rl_ip_' . $hash . '.json';
+    }
+
+    // Método estaBloqueadoArchivo: Verifica si un archivo de límite alcanzó el máximo en la ventana.
+    private static function estaBloqueadoArchivo(string $archivo, int $maxIntentos): bool
+    {
         if (!is_file($archivo)) {
             return false;
         }
@@ -38,13 +45,12 @@ final class LoginRateLimiter
             return false;
         }
 
-        return (int)($registro['conteo'] ?? 0) >= self::MAX_INTENTOS;
+        return (int)($registro['conteo'] ?? 0) >= $maxIntentos;
     }
 
-    // Método registrarFallo: Registra la operación o el registro en el destino correspondiente.
-    public static function registrarFallo(string $clave): void
+    // Método registrarFalloArchivo: Incrementa el conteo de intentos fallidos en el archivo dado.
+    private static function registrarFalloArchivo(string $archivo): void
     {
-        $archivo = self::rutaArchivo($clave);
         $ahora = time();
         $registro = null;
 
@@ -62,10 +68,24 @@ final class LoginRateLimiter
         file_put_contents($archivo, json_encode($nuevo), LOCK_EX);
     }
 
-    // Método limpiar: Implementa la operación limpiar dentro de esta clase.
+    // Método estaBloqueado: Verifica si la cuenta o la IP están bloqueadas temporalmente.
+    public static function estaBloqueado(string $clave): bool
+    {
+        return self::estaBloqueadoArchivo(self::rutaArchivoCuenta($clave), self::MAX_INTENTOS)
+            || self::estaBloqueadoArchivo(self::rutaArchivoIp(), self::MAX_INTENTOS_IP);
+    }
+
+    // Método registrarFallo: Registra un intento fallido tanto para la cuenta como para la IP.
+    public static function registrarFallo(string $clave): void
+    {
+        self::registrarFalloArchivo(self::rutaArchivoCuenta($clave));
+        self::registrarFalloArchivo(self::rutaArchivoIp());
+    }
+
+    // Método limpiar: Limpia los intentos fallidos de la cuenta tras iniciar sesión correctamente.
     public static function limpiar(string $clave): void
     {
-        $archivo = self::rutaArchivo($clave);
+        $archivo = self::rutaArchivoCuenta($clave);
         if (is_file($archivo)) {
             @unlink($archivo);
         }
