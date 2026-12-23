@@ -253,7 +253,6 @@ function renderAppointments(appointments, admin) {
         <td><div class="user-details"><strong>${escapeHtml(`${appointment.cliente_nombre} ${appointment.cliente_apellido}`)}</strong><span>${escapeHtml(appointment.cliente_email)} · ${escapeHtml(appointment.cliente_telefono || "Sin teléfono")}</span></div></td>
         <td><div class="user-details"><strong>${escapeHtml(appointment.servicio)}</strong><span>${escapeHtml(appointment.notas || "Sin notas")}</span></div></td><td>${escapeHtml(appointment.barbero)}</td><td>${escapeHtml(formatDate(appointment.fecha_hora))}</td><td>${currency(appointment.precio)}</td>
         <td><span class="status ${statusClass(appointment.estado)}">${escapeHtml(normalizeAppointmentStatus(appointment.estado))}</span></td>
-        <td><select class="appointment-status ${statusClass(appointment.estado)}" data-appointment-id="${escapeHtml(appointment.id)}" aria-label="Cambiar estado de la cita"><option value="pendiente" ${normalizeAppointmentStatus(appointment.estado) === "pendiente" ? "selected" : ""}>Pendiente</option><option value="completada" ${appointment.estado === "completada" ? "selected" : ""}>Completada</option><option value="cancelada" ${appointment.estado === "cancelada" ? "selected" : ""}>Cancelada</option></select></td>
       </tr>`;
     }).join("");
   // Renderiza la tabla del cliente, sin controles administrativos.

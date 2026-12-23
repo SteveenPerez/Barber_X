@@ -651,26 +651,6 @@ document.querySelector("#client-appointments-list").addEventListener("click", as
   }
 });
 
-// Guarda en el servidor el nuevo estado elegido para una cita administrativa.
-// Atiende el evento de cambio en el control #admin-appointments-list.
-document.querySelector("#admin-appointments-list").addEventListener("change", async event => {
-  const select = event.target.closest("[data-appointment-id]");
-  // Ignora cambios que no proceden de un selector de estado.
-  if (!select) return;
-  select.disabled = true;
-  // Aísla la operación para que sus errores puedan convertirse en mensajes de interfaz.
-  try {
-    // PUT ../backend/controllers/citas.php; JSON con estado e id del registro en la URL. Respuesta: el estado HTTP confirma el cambio; despues se refresca la agenda.
-    await requestJson("../backend/controllers/citas.php", "PUT", { estado: select.value }, select.dataset.appointmentId);
-    await Promise.all([loadAppointments(true), loadDashboard()]);
-    showToast("Estado de la cita actualizado.", "success");
-  // Si la operación falla, muestra o conserva el error según el contexto de la función.
-  } catch (requestError) {
-    showToast(requestError.message, "error");
-    await Promise.all([loadAppointments(true), loadDashboard()]);
-  }
-});
-
 // Atiende el evento de entrada de texto en el control #appointment-search.
 document.querySelector("#appointment-search").addEventListener("input", renderAdminAppointments);
 // Atiende el evento de cambio en el control #appointment-filter.
