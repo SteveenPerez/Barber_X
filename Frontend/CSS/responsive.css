@@ -1034,7 +1034,9 @@
     padding: 22px 16px;
     border-top: 0;
     border-right: 1px solid rgba(255, 224, 27, 0.28);
-    background: #151513;
+    background: rgba(17, 17, 15, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow: 20px 0 60px rgba(0, 0, 0, 0.78);
     overflow-y: auto;
     transform: translateX(-105%);

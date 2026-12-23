@@ -109,7 +109,9 @@ button {
   flex-direction: column;
   padding: 28px 18px;
   border-right: 1px solid var(--line);
-  background: #151513;
+  background: rgba(17, 17, 15, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Bloque de estilos para .sidebar nav: aplica su presentación visual. */
