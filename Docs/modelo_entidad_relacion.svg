@@ -1,8 +1,8 @@
 <!-- Diagrama de tablas y relaciones. POO: no aplica; este SVG es documentacion visual, no codigo de objetos. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" role="img" aria-labelledby="title description">
-  <!-- Diagrama de apoyo a la documentación: muestra las diez tablas y las relaciones declaradas en schema.sql. -->
+  <!-- Diagrama de apoyo a la documentación: muestra las doce tablas y las relaciones declaradas en schema.sql. -->
   <title id="title">Modelo entidad-relación de BARBER X</title>
-  <desc id="description">Diagrama actualizado con diez tablas, sin la tabla heredada de recepcionistas, y sus claves foráneas.</desc>
+  <desc id="description">Diagrama actualizado con doce tablas, sin la tabla heredada de recepcionistas, y sus claves foráneas.</desc>
   <defs>
     <style>
       text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
@@ -19,7 +19,7 @@
   <rect width="1600" height="1160" rx="22" fill="#f2f5f8"/>
   <rect x="28" y="26" width="1544" height="98" rx="16" fill="#1d2b3c"/>
   <text x="60" y="68" fill="#fff" font-size="27" font-weight="750">BARBER X · MODELO ENTIDAD-RELACIÓN</text>
-  <text x="60" y="98" fill="#c6d1de" font-size="15">Base de datos barber_x · 10 tablas · MySQL / InnoDB</text>
+  <text x="60" y="98" fill="#c6d1de" font-size="15">Base de datos barber_x · 12 tablas · MySQL / InnoDB</text>
   <g transform="translate(1188 54)">
     <rect width="18" height="18" rx="4" fill="#edc775"/>
     <text x="28" y="14" fill="#eef2f6" font-size="14">Clave primaria (PK)</text>
@@ -49,10 +49,10 @@
     <text class="name" x="18" y="32">cliente</text>
     <text class="key" x="18" y="78">PK</text><text class="field" x="56" y="78">id_clte</text>
     <path class="rule" d="M16 91 H329"/>
-    <text class="field" x="18" y="116">nombre</text><path class="rule" d="M16 128 H329"/>
-    <text class="field" x="18" y="153">apellido</text><path class="rule" d="M16 165 H329"/>
-    <text class="field" x="18" y="190">telefono</text><path class="rule" d="M16 202 H329"/>
-    <text class="field" x="18" y="227">email · password_hash · fecha_registro</text>
+    <text class="field" x="18" y="116">nombre · apellido</text><path class="rule" d="M16 128 H329"/>
+    <text class="field" x="18" y="153">telefono · email</text><path class="rule" d="M16 165 H329"/>
+    <text class="field" x="18" y="190">password_hash · session_version</text><path class="rule" d="M16 202 H329"/>
+    <text class="field" x="18" y="227">fecha_registro</text>
   </g>
 
   <!-- Reservas con sus claves hacia el cliente y el barbero asignado. -->
@@ -84,14 +84,16 @@
 
   <!-- Credenciales y permiso de acceso vinculados al perfil del barbero. -->
   <g transform="translate(1220 155)">
-    <rect class="table" width="330" height="175" rx="12"/>
+    <rect class="table" width="330" height="215" rx="12"/>
     <path class="heading" d="M12 0 H318 Q330 0 330 12 V48 H0 V12 Q0 0 12 0Z"/>
     <text class="name" x="18" y="32">cuenta_barbero</text>
     <text class="key" x="18" y="78">PK/FK</text><text class="field" x="76" y="78">id_barbero</text>
     <path class="rule" d="M16 91 H314"/>
     <text class="field" x="18" y="116">password_hash · autorizada_por_admin</text>
     <path class="rule" d="M16 129 H314"/>
-    <text class="field" x="18" y="154">creado_en</text>
+    <text class="field" x="18" y="154">session_version</text>
+    <path class="rule" d="M16 167 H314"/>
+    <text class="field" x="18" y="192">creado_en</text>
   </g>
 
   <!-- Reportes de calidad con origen, prioridad, estado y cliente opcional. -->
@@ -147,19 +149,19 @@
   </g>
 
   <!-- Datos del tutorial de video que puede administrar el negocio. -->
-  <g transform="translate(440 850)">
-    <rect class="table" width="350" height="195" rx="12"/>
-    <path class="heading" d="M12 0 H338 Q350 0 350 12 V48 H0 V12 Q0 0 12 0Z"/>
+  <g transform="translate(50 850)">
+    <rect class="table" width="345" height="195" rx="12"/>
+    <path class="heading" d="M12 0 H333 Q345 0 345 12 V48 H0 V12 Q0 0 12 0Z"/>
     <text class="name" x="18" y="32">video_tutorial</text>
     <text class="key" x="18" y="78">PK</text><text class="field" x="56" y="78">id_video</text>
-    <path class="rule" d="M16 91 H334"/>
+    <path class="rule" d="M16 91 H329"/>
     <text class="field" x="18" y="116">titulo · descripcion · archivo</text>
-    <path class="rule" d="M16 129 H334"/>
+    <path class="rule" d="M16 129 H329"/>
     <text class="field" x="18" y="154">actualizado_en</text>
   </g>
 
   <!-- Informes guardados con sus totales y detalle serializado. -->
-  <g transform="translate(830 850)">
+  <g transform="translate(440 850)">
     <rect class="table" width="350" height="235" rx="12"/>
     <path class="heading" d="M12 0 H338 Q350 0 350 12 V48 H0 V12 Q0 0 12 0Z"/>
     <text class="name" x="18" y="32">reporte_generado</text>
@@ -170,5 +172,31 @@
     <text class="field" x="18" y="154">total_citas · total_clientes</text>
     <path class="rule" d="M16 167 H334"/>
     <text class="field" x="18" y="192">ingresos · datos_json</text>
+  </g>
+
+  <!-- Códigos temporales con hash para recuperación de contraseña. -->
+  <g transform="translate(830 850)">
+    <rect class="table" width="350" height="235" rx="12"/>
+    <path class="heading" d="M12 0 H338 Q350 0 350 12 V48 H0 V12 Q0 0 12 0Z"/>
+    <text class="name" x="18" y="32">recuperacion_codigo</text>
+    <text class="key" x="18" y="78">PK</text><text class="field" x="56" y="78">id_codigo</text>
+    <path class="rule" d="M16 91 H334"/>
+    <text class="field" x="18" y="116">email_hash · tipo_usuario · id_usuario</text>
+    <path class="rule" d="M16 129 H334"/>
+    <text class="field" x="18" y="154">codigo_hash · intentos</text>
+    <path class="rule" d="M16 167 H334"/>
+    <text class="field" x="18" y="192">expira_en · usado_en · anulado_en · creado_en</text>
+  </g>
+
+  <!-- Control de frecuencia de envíos/reenvíos de recuperación por correo. -->
+  <g transform="translate(1220 850)">
+    <rect class="table" width="330" height="175" rx="12"/>
+    <path class="heading" d="M12 0 H318 Q330 0 330 12 V48 H0 V12 Q0 0 12 0Z"/>
+    <text class="name" x="18" y="32">recuperacion_envio</text>
+    <text class="key" x="18" y="78">PK</text><text class="field" x="56" y="78">id_envio</text>
+    <path class="rule" d="M16 91 H314"/>
+    <text class="field" x="18" y="116">email_hash</text>
+    <path class="rule" d="M16 129 H314"/>
+    <text class="field" x="18" y="154">creado_en</text>
   </g>
 </svg>

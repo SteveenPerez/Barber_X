@@ -58,7 +58,7 @@ Barber_X/
 │   └── partials/        # Vistas parciales
 ├── Database/
 │   └── schema.sql       # Creación de base de datos y estructura inicial
-├── Docs/                # SRS, PAC, documentación técnica y modelo ER
+├── Docs/                # SRS, PAC, informe técnico y modelo ER
 ├── .env.example         # Ejemplo de configuración local
 └── composer.json
 ```
@@ -176,9 +176,10 @@ Las relaciones se encuentran documentadas en `Database/schema.sql` y en el model
 
 Los materiales técnicos y de calidad se encuentran en `Docs/`:
 
-- `SRS_Barber_X.docx`: especificación de requisitos.
+- `SRS_Barber_X.docx`: especificación de requisitos (v3.0).
 - `PAC.docx`: plan de aseguramiento de calidad.
-- `modelo_entidad_relacion.svg`: diagrama actualizado de la base de datos.
+- `INFORME_TECNICO.md`: informe técnico actualizado de arquitectura, código, seguridad y despliegue.
+- `modelo_entidad_relacion.svg`: diagrama actualizado de la base de datos (12 tablas).
 
 También pueden consultarse desde el módulo **Anexos** del panel administrativo.
 

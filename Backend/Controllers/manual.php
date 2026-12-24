@@ -24,9 +24,9 @@ if (isset($_GET["recurso"])) {
             "nombre" => "modelo_entidad_relacion.svg",
         ],
         "documentacion" => [
-            "ruta" => dirname(__DIR__, 2) . "/Docs/DOCUMENTACION_TECNICA.md",
+            "ruta" => dirname(__DIR__, 2) . "/Docs/INFORME_TECNICO.md",
             "tipo" => "text/markdown; charset=utf-8",
-            "nombre" => "DOCUMENTACION_TECNICA.md",
+            "nombre" => "INFORME_TECNICO.md",
         ],
     ];
     $recurso = $documentos[(string)$_GET["recurso"]] ?? null;
