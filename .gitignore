@@ -12,6 +12,12 @@
 CLAUDE.md
 AGENTS.md
 
+# Dependencias y temporales
+vendor/
+.phpunit.result.cache
+*.tmp
+*.bak
+
 # Editores y sistema operativo
 .vscode/
 .idea/

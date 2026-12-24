@@ -23,6 +23,8 @@ final class ApiResponseException extends RuntimeException
 // Ejecuta la acción y convierte sus respuestas controladas a JSON.
 function sendApiResponse(callable $action): void
 {
+    require_once __DIR__ . "/../Config/EnvLoader.php";
+    date_default_timezone_set(EnvLoader::get("APP_TIMEZONE", "America/Bogota"));
     header("Content-Type: application/json; charset=utf-8");
 // Gestiona la sesión autenticada y protege la cuenta dentro de BARBER X.
     session_set_cookie_params([

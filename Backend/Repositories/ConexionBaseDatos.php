@@ -24,6 +24,7 @@ final class ConexionBaseDatos
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
+        $this->connection->exec("SET time_zone = '-05:00'");
     }
 
 // Ejecuta una consulta SQL directa y devuelve su repositorio de resultados.
