@@ -30,7 +30,7 @@ final class CalidadRepository implements CalidadRepositoryInterface
                 titulo VARCHAR(120) NOT NULL,
                 detalle TEXT NOT NULL,
                 severidad ENUM('baja', 'media', 'alta', 'critica') NOT NULL DEFAULT 'media',
-                estado ENUM('nuevo', 'en_revision', 'en_proceso', 'resuelto') NOT NULL DEFAULT 'nuevo',
+                estado ENUM('nuevo', 'en_revision', 'en_proceso', 'resuelto', 'descartado') NOT NULL DEFAULT 'nuevo',
                 id_cliente INT DEFAULT NULL,
                 creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -63,8 +63,8 @@ final class CalidadRepository implements CalidadRepositoryInterface
     {
         $resumen = $this->conexion->query(
             "SELECT COUNT(*) AS total,
-                    SUM(tipo = 'error' AND estado <> 'resuelto') AS errores_abiertos,
-                    SUM(tipo = 'sugerencia' AND estado <> 'resuelto') AS sugerencias_pendientes,
+                    SUM(tipo = 'error' AND estado NOT IN ('resuelto', 'descartado')) AS errores_abiertos,
+                    SUM(tipo = 'sugerencia' AND estado NOT IN ('resuelto', 'descartado')) AS sugerencias_pendientes,
                     SUM(estado = 'resuelto') AS resueltos
              FROM registro_calidad"
         )->fetch();

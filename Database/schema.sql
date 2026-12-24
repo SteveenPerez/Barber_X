@@ -211,7 +211,7 @@ CREATE TABLE IF NOT EXISTS registro_calidad (
   detalle TEXT NOT NULL,
   severidad ENUM('baja', 'media', 'alta', 'critica') NOT NULL DEFAULT 'media',
   -- Estado de atención y cliente asociado cuando el reporte proviene de una cuenta.
-  estado ENUM('nuevo', 'en_revision', 'en_proceso', 'resuelto') NOT NULL DEFAULT 'nuevo',
+  estado ENUM('nuevo', 'en_revision', 'en_proceso', 'resuelto', 'descartado') NOT NULL DEFAULT 'nuevo',
   id_cliente INT DEFAULT NULL,
   -- Fechas de creación y última actualización del seguimiento.
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
