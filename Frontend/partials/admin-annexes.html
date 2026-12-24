@@ -25,7 +25,7 @@
           <button class="annex-tab" id="annex-tab-docs" type="button" role="tab" aria-selected="false"
             aria-controls="annex-docs" data-annex-tab="docs" tabindex="-1"><span class="annex-tab-icon"
               aria-hidden="true">DEV</span><span
-              class="annex-tab-copy"><strong>INFORME_TECNICO.md</strong><small>Informe técnico del
+              class="annex-tab-copy"><strong>Informe_tecnico.md</strong><small>Informe técnico del
                 proyecto</small></span></button>
           <button class="annex-tab" id="annex-tab-pac" type="button" role="tab" aria-selected="false"
             aria-controls="admin-pac" data-annex-tab="pac" tabindex="-1"><span class="annex-tab-icon"
@@ -35,6 +35,10 @@
             aria-controls="admin-instrumentos" data-annex-tab="instrumentos" tabindex="-1"><span class="annex-tab-icon"
               aria-hidden="true">INS</span><span class="annex-tab-copy"><strong>Instrumentos de
                 calidad</strong><small>Checklists, casos de prueba y KPIs</small></span></button>
+          <button class="annex-tab" id="annex-tab-analisis" type="button" role="tab" aria-selected="false"
+            aria-controls="annex-analisis" data-annex-tab="analisis" tabindex="-1"><span class="annex-tab-icon"
+              aria-hidden="true">ANA</span><span class="annex-tab-copy"><strong>Informe de
+                análisis</strong><small>Viabilidad, AS-IS/TO-BE y DOFA</small></span></button>
         </div>
         <div class="annex-panels">
           <!-- Cada panel corresponde a una pestaña de documentos o seguimiento del proyecto. -->
@@ -44,6 +48,13 @@
             <p>Documento de requisitos funcionales, no funcionales, arquitectura y flujos del sistema Barber X.</p>
             <a class="primary-button" href="../backend/controllers/manual.php?recurso=srs"
               download="SRS_Barber_X.docx">Descargar SRS_Barber_X.docx</a>
+          </article>
+          <article class="annex-card annex-panel" id="annex-analisis" role="tabpanel" aria-labelledby="annex-tab-analisis" hidden>
+            <p class="eyebrow">Evaluación estratégica y de negocio · BX-AN-001</p>
+            <h2>INFORME_ANALISIS.docx</h2>
+            <p>Informe independiente de análisis del proyecto: diagnóstico del problema, viabilidad integral, valor por stakeholder, procesos AS-IS vs. TO-BE, compromisos arquitectónicos (trade-offs), superficie de ataque, evaluación UX, matriz DOFA real y hoja de ruta hacia producción.</p>
+            <a class="primary-button" href="../backend/controllers/manual.php?recurso=analisis"
+              download="INFORME_ANALISIS.docx">Descargar INFORME_ANALISIS.docx</a>
           </article>
           <article class="annex-card annex-panel" id="annex-sql" role="tabpanel" aria-labelledby="annex-tab-sql" hidden>
             <p class="eyebrow">Esquema de base de datos</p>
@@ -78,12 +89,12 @@
           <article class="annex-card annex-panel" id="annex-docs" role="tabpanel" aria-labelledby="annex-tab-docs"
             hidden>
             <p class="eyebrow">Guía de referencia del proyecto</p>
-            <h2>INFORME_TECNICO.md</h2>
+            <h2>Informe_tecnico.md</h2>
             <p>Consulta aquí el informe técnico completo del proyecto o usa las opciones para abrirlo y descargarlo por
               separado.</p>
             <div class="annex-document-actions">
               <a class="primary-button" href="../backend/controllers/manual.php?recurso=documentacion"
-                download="INFORME_TECNICO.md">Descargar informe técnico</a>
+                download="Informe_tecnico.md">Descargar informe técnico</a>
               <a class="secondary-button" href="../backend/controllers/manual.php?recurso=documentacion&amp;inline=1"
                 target="_blank" rel="noopener">Abrir documento</a>
             </div>

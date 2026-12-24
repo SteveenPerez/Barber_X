@@ -23,15 +23,20 @@ if (isset($_GET["recurso"])) {
             "tipo" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "nombre" => "INSTRUMENTOS_CALIDAD.docx",
         ],
+        "analisis" => [
+            "ruta" => dirname(__DIR__, 2) . "/Docs/INFORME_ANALISIS.docx",
+            "tipo" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "nombre" => "INFORME_ANALISIS.docx",
+        ],
         "diagrama" => [
             "ruta" => dirname(__DIR__, 2) . "/Docs/modelo_entidad_relacion.svg",
             "tipo" => "image/svg+xml",
             "nombre" => "modelo_entidad_relacion.svg",
         ],
         "documentacion" => [
-            "ruta" => dirname(__DIR__, 2) . "/Docs/INFORME_TECNICO.md",
+            "ruta" => dirname(__DIR__, 2) . "/Docs/Informe_tecnico.md",
             "tipo" => "text/markdown; charset=utf-8",
-            "nombre" => "INFORME_TECNICO.md",
+            "nombre" => "Informe_tecnico.md",
         ],
     ];
     $recurso = $documentos[(string)$_GET["recurso"]] ?? null;

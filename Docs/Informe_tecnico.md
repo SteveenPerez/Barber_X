@@ -101,7 +101,7 @@ Barber_X/
 ├── Database/
 │   └── schema.sql                      # Esquema único consolidado (12 tablas + datos iniciales)
 ├── Docs/
-│   ├── INFORME_TECNICO.md              # Este informe técnico
+│   ├── Informe_tecnico.md              # Este informe técnico
 │   ├── SRS_Barber_X.docx               # Especificación de Requisitos de Software (v3.0)
 │   ├── PAC.docx                        # Plan de Aseguramiento de Calidad
 │   └── modelo_entidad_relacion.svg     # Diagrama ER actualizado (12 tablas)
@@ -215,7 +215,7 @@ La base de datos `barber_x` está consolidada en un **único archivo** `Database
 
 ## 9. Documentación en `Docs/`
 
-- `Docs/INFORME_TECNICO.md`: este informe técnico del proyecto.
+- `Docs/Informe_tecnico.md`: este informe técnico del proyecto.
 - `Docs/SRS_Barber_X.docx`: Especificación de Requisitos de Software v3.0 (60 HU, 40 RF, 30 RNF, 12 RN y matriz de trazabilidad).
 - `Docs/PAC.docx`: Plan de Aseguramiento de Calidad v3.0 (estrategia, estándares, roles, riesgos y KPIs).
 - `Docs/INSTRUMENTOS_CALIDAD.docx`: Instrumentos de Calidad v3.0 (checklists, 25 casos de prueba, formato de defectos y ficha de KPIs).
