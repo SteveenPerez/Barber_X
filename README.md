@@ -177,7 +177,8 @@ Las relaciones se encuentran documentadas en `Database/schema.sql` y en el model
 Los materiales técnicos y de calidad se encuentran en `Docs/`:
 
 - `SRS_Barber_X.docx`: especificación de requisitos (v3.0).
-- `PAC.docx`: plan de aseguramiento de calidad.
+- `PAC.docx`: plan de aseguramiento de calidad (v3.0, independiente).
+- `INSTRUMENTOS_CALIDAD.docx`: instrumentos operativos de calidad (v3.0: checklists, casos de prueba, formato de defectos y KPIs).
 - `INFORME_TECNICO.md`: informe técnico actualizado de arquitectura, código, seguridad y despliegue.
 - `modelo_entidad_relacion.svg`: diagrama actualizado de la base de datos (12 tablas).
 

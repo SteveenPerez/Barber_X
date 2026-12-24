@@ -29,8 +29,12 @@
                 proyecto</small></span></button>
           <button class="annex-tab" id="annex-tab-pac" type="button" role="tab" aria-selected="false"
             aria-controls="admin-pac" data-annex-tab="pac" tabindex="-1"><span class="annex-tab-icon"
-              aria-hidden="true">PAC</span><span class="annex-tab-copy"><strong>Instrumentos de
-                calidad</strong><small>Plan, pruebas e indicadores</small></span></button>
+              aria-hidden="true">PAC</span><span class="annex-tab-copy"><strong>Plan de Aseguramiento de
+                Calidad</strong><small>PAC.docx · Estrategia y estándares</small></span></button>
+          <button class="annex-tab" id="annex-tab-instrumentos" type="button" role="tab" aria-selected="false"
+            aria-controls="admin-instrumentos" data-annex-tab="instrumentos" tabindex="-1"><span class="annex-tab-icon"
+              aria-hidden="true">INS</span><span class="annex-tab-copy"><strong>Instrumentos de
+                calidad</strong><small>Checklists, casos de prueba y KPIs</small></span></button>
           <button class="annex-tab" id="annex-tab-quality" type="button" role="tab" aria-selected="false"
             aria-controls="admin-quality" data-annex-tab="quality" tabindex="-1"><span class="annex-tab-icon"
               aria-hidden="true">LOG</span><span class="annex-tab-copy"><strong>Errores y
@@ -92,228 +96,441 @@
               aria-label="Contenido del informe técnico">El informe técnico se cargará al seleccionar esta opción.</pre>
           </article>
         </div>
-        <!-- Presenta el PAC y sus instrumentos desde la pestaña correspondiente de Anexos. -->
-        <!-- Bloque section: contiene la sección de interfaz identificada como admin-pac. -->
-        <section class="module-panel" id="admin-pac" role="tabpanel" aria-labelledby="annex-tab-pac" hidden>
+        <!-- Presenta los Instrumentos de Calidad como documento independiente del PAC. -->
+        <section class="module-panel" id="admin-instrumentos" role="tabpanel" aria-labelledby="annex-tab-instrumentos" hidden>
           <div class="page-heading">
             <div>
-              <p class="eyebrow">BARBER X · Calidad del software</p>
-              <h1>Plan de Aseguramiento de Calidad</h1>
-              <p class="subtitle">Consulta el PAC del Sistema de Gestión y Agendamiento de Citas.</p>
-            </div><a class="secondary-button" href="../backend/controllers/manual.php?recurso=pac"
-              download="PAC.docx">Descargar PAC.docx</a>
+              <p class="eyebrow">BARBER X · Verificación y control</p>
+              <h1>Instrumentos de calidad</h1>
+              <p class="subtitle">Kit operativo completo v3.1: 48 ítems de checklist, 40 casos de prueba, regresión, defectos y acta de KPIs.</p>
+            </div><a class="primary-button" href="../backend/controllers/manual.php?recurso=instrumentos"
+              download="INSTRUMENTOS_CALIDAD.docx">Descargar INSTRUMENTOS_CALIDAD.docx</a>
           </div>
           <article class="pac-document">
-            <!-- Bloque header: contiene la sección de interfaz identificada como pac-document-header. -->
             <header class="pac-document-header">
-              <p class="eyebrow">Sistema de Gestión y Agendamiento de Citas</p>
-              <h2>Plan de Aseguramiento de Calidad (PAC)</h2>
+              <p class="eyebrow">BARBER X · Toolkit operativo de QA</p>
+              <h2>Instrumentos de Calidad (v3.1)</h2>
               <dl class="pac-metadata">
                 <div>
-                  <dt>Proyecto</dt>
-                  <dd>Sistema de Gestión y Agendamiento de Citas (ADSO)</dd>
+                  <dt>Código / Versión</dt>
+                  <dd>BX-QA-INS-001 · Versión 3.1 (23 dic 2026)</dd>
                 </div>
                 <div>
-                  <dt>Tecnologías</dt>
-                  <dd>PHP, MySQL, HTML5, CSS3 y JavaScript</dd>
+                  <dt>Documento rector</dt>
+                  <dd>Docs/PAC.docx (Plan de Aseguramiento de Calidad v3.1)</dd>
                 </div>
                 <div>
-                  <dt>Estándar de referencia</dt>
-                  <dd>ISO/IEC/IEEE 12207:2023 y Guía Metodológica CIES SENA</dd>
+                  <dt>Cobertura real</dt>
+                  <dd>18 SEG · 16 UX · 14 ARQ · 40 CP · 10 REG · 10 KPIs</dd>
                 </div>
               </dl>
             </header>
 
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
-              <h2>1. Introducción y contexto</h2>
-              <p>En el desarrollo de aplicaciones web, la calidad del software no es un atributo accidental, sino el
-                resultado directo de una planificación rigurosa, un diseño estructurado y una verificación sistemática.
-                El presente Plan de Aseguramiento de Calidad (PAC) establece los criterios, metodologías y actividades
-                orientadas a garantizar que el Sistema de Gestión y Agendamiento de Citas responda a los más altos
-                estándares de desempeño, seguridad e integridad de datos.</p>
-              <p>El sistema abarca la automatización operativa de un establecimiento de servicios, permitiendo la
-                interacción entre clientes, personal operativo (barberos/estilistas) y la administración central. La
-                solución está construida sobre una arquitectura backend en PHP conectada a una base de datos relacional
-                MySQL, complementada con interfaces web dinámicas.</p>
-            </section>
-
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
-            <section class="pac-section">
-              <h2>2. Requisitos y alcance del PAC</h2>
-              <h3>2.1 Objetivos principales</h3>
-              <ul>
-                <li><strong>Prevenir defectos operativos:</strong> Identificar inconsistencias en la lógica de negocio y
-                  restricciones de base de datos antes de la puesta en producción.</li>
-                <li><strong>Garantizar integridad relacional:</strong> Asegurar que las entidades <code>cliente</code>,
-                  <code>barbero</code>, <code>servicio</code>, <code>cita</code> y <code>cita_servicio</code> mantengan
-                  consistencia total sin registros huérfanos ni duplicidades.
-                </li>
-                <li><strong>Validar seguridad web:</strong> Verificar que la aplicación sea resistente a
-                  vulnerabilidades comunes según OWASP Top 10, como inyección SQL, XSS y control de acceso deficiente.
-                </li>
-                <li><strong>Asegurar mantenibilidad del código:</strong> Promover convenciones de programación limpias y
-                  bien documentadas en PHP y MySQL para facilitar futuras expansiones.</li>
-              </ul>
-              <h3>2.2 Alcance del sistema</h3>
-              <p>El PAC aplica a todos los módulos funcionales del sistema, cubriendo desde la capa de persistencia
-                (modelo relacional de cinco entidades principales) hasta la capa de presentación (vistas
-                HTML/CSS/JavaScript) y el procesamiento backend en PHP.</p>
-            </section>
-
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
-            <section class="pac-section">
-              <h2>3. Arquitectura de datos objeto de evaluación</h2>
-              <p>Para que las pruebas de aseguramiento de calidad sean efectivas, se evalúa directamente el modelo
-                entidad-relación implementado en MySQL. Las entidades clave bajo monitoreo de calidad son:</p>
-              <ul>
-                <li><strong>Cliente:</strong> Almacena los datos personales y credenciales de los usuarios que solicitan
-                  los servicios.</li>
-                <li><strong>Barbero:</strong> Contiene la información del personal técnico habilitado para prestar los
-                  servicios en el establecimiento.</li>
-                <li><strong>Servicio:</strong> Catálogo de prestaciones disponibles con especificación de precio,
-                  duración y descripción.</li>
-                <li><strong>Cita:</strong> Entidad transaccional que registra la fecha, hora, estado y vinculación entre
-                  un cliente y un barbero.</li>
-                <li><strong>Cita_servicio:</strong> Tabla intermedia que permite la relación muchos a muchos entre citas
-                  y múltiples servicios solicitados en una misma sesión.</li>
-              </ul>
-            </section>
-
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
-            <section class="pac-section">
-              <h2>4. Requisitos y estándares de calidad</h2>
-              <h3>4.1 Requisitos funcionales y no funcionales</h3>
-              <ul>
-                <li><strong>Funcionalidad:</strong> El sistema debe agendar citas calculando la disponibilidad horaria
-                  sin solapamientos entre barberos.</li>
-                <li><strong>Seguridad:</strong> Autenticación basada en sesiones PHP seguras, contraseñas protegidas con
-                  <code>password_hash</code> y consultas preparadas (PDO o mysqli) contra inyecciones SQL.
-                </li>
-                <li><strong>Usabilidad:</strong> Interfaces intuitivas y adaptables (Responsive Design) con mensajes de
-                  validación claros para el usuario.</li>
-                <li><strong>Rendimiento:</strong> Tiempos de respuesta inferiores a 2 segundos en la consulta y registro
-                  de agendamiento.</li>
-              </ul>
-            </section>
-
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
-            <section class="pac-section">
-              <h2>5. Matriz de pruebas y control de calidad (QC)</h2>
-              <p>La siguiente matriz define las pruebas sobre los componentes fundamentales del sistema de agendamiento.
-              </p>
+              <h2>Guía de diligenciamiento y escala de calificación</h2>
+              <p>Este documento reúne los 7 instrumentos operativos independientes para ejecutar y evidenciar el Plan de Aseguramiento de Calidad (PAC) sobre el proyecto real BARBER X. Para evaluar cada ítem se utiliza la siguiente escala:</p>
               <div class="table-wrap">
                 <table class="data-table pac-test-table">
                   <thead>
                     <tr>
-                      <th>ID</th>
-                      <th>Actividad / módulo</th>
-                      <th>Procedimiento de prueba</th>
-                      <th>Resultado / criterio esperado</th>
+                      <th>Código</th>
+                      <th>Estado</th>
+                      <th>Puntaje</th>
+                      <th>Criterio de asignación</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>PR-01</td>
-                      <td>Registro de entidades (cliente / barbero)</td>
-                      <td>Ingresar registros válidos desde el formulario web hacia MySQL.</td>
-                      <td>Persistencia correcta en las tablas <code>cliente</code> y <code>barbero</code>. Generación de
-                        claves primarias autógenas.</td>
-                    </tr>
-                    <tr>
-                      <td>PR-02</td>
-                      <td>Validación de entradas (formularios)</td>
-                      <td>Intentar guardar campos obligatorios vacíos, correos sintácticamente inválidos o valores
-                        negativos.</td>
-                      <td>El sistema deniega el envío en cliente (JS) y servidor (PHP), mostrando un mensaje de error
-                        descriptivo.</td>
-                    </tr>
-                    <tr>
-                      <td>PR-03</td>
-                      <td>Agendamiento transaccional (cita / cita_servicio)</td>
-                      <td>Crear una cita vinculando 1 cliente, 1 barbero y 2 o más servicios en
-                        <code>cita_servicio</code>.
-                      </td>
-                      <td>Inserción atómica (transacción MySQL); se genera el encabezado de cita y los detalles de
-                        servicios asociados correctamente.</td>
-                    </tr>
-                    <tr>
-                      <td>PR-04</td>
-                      <td>Control de solapamiento (disponibilidad)</td>
-                      <td>Intentar agendar una cita para un barbero en una fecha/hora en la que ya tiene una cita
-                        confirmada.</td>
-                      <td>El backend detecta la colisión de horario y rechaza la reserva, protegiendo la agenda del
-                        barbero.</td>
-                    </tr>
-                    <tr>
-                      <td>PR-05</td>
-                      <td>Control de accesos y roles (seguridad)</td>
-                      <td>Intentar acceder directamente a rutas de administración PHP sin sesión iniciada.</td>
-                      <td>Redirección inmediata al login y destrucción de sesiones no autorizadas (previene BOLA /
-                        Broken Access Control).</td>
-                    </tr>
-                    <tr>
-                      <td>PR-06</td>
-                      <td>Integridad referencial (eliminación / edición)</td>
-                      <td>Intentar eliminar un cliente o servicio que ya posee citas asociadas.</td>
-                      <td>La base de datos restringe la acción mediante FK o aplica borrado lógico para evitar registros
-                        huérfanos.</td>
-                    </tr>
-                    <tr>
-                      <td>PR-07</td>
-                      <td>Prueba de aceptación (usuario final)</td>
-                      <td>Simular el flujo completo: registro, inicio de sesión, selección de servicio/barbero y
-                        confirmación de cita.</td>
-                      <td>Flujo completado exitosamente sin errores de script PHP ni excepciones SQL visibles para el
-                        usuario.</td>
-                    </tr>
+                    <tr><td>C</td><td>Cumple</td><td>1.0</td><td>Implementado, probado y respaldado con evidencia verificable.</td></tr>
+                    <tr><td>P</td><td>Parcial</td><td>0.5</td><td>Cumple parcialmente o presenta desviación menor sin riesgo crítico.</td></tr>
+                    <tr><td>NC</td><td>No Cumple</td><td>0.0</td><td>Falla, está ausente o introduce defecto; requiere registro en <code>registro_calidad</code>.</td></tr>
+                    <tr><td>N/A</td><td>No Aplica</td><td>—</td><td>No corresponde al entorno evaluado (ej. bandera Secure en HTTP local sin TLS).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Umbrales de aprobación:</strong> 100 % en Seguridad, ≥ 90 % en UX/Responsive/A11y, ≥ 95 % en Arquitectura/BD, ≥ 95 % en Casos de Prueba, 100 % en Regresión y 0 defectos críticos abiertos.</p>
+            </section>
+
+            <section class="pac-section">
+              <h2>Instrumento 1 — Checklist de Seguridad y Autenticación (18 ítems)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>ID</th><th>Control de seguridad</th><th>Método de verificación y evidencia esperada</th><th>Peso</th></tr></thead>
+                  <tbody>
+                    <tr><td>SEG-01</td><td>Consultas SQL parametrizadas (PDO)</td><td>Inspección de <code>Backend/Repositories/</code>: 0 concatenaciones de entrada en SQL.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-02</td><td>Hash seguro de contraseñas</td><td><code>cliente</code> y <code>cuenta_barbero</code> en phpMyAdmin con prefijo bcrypt <code>$2y$</code>.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-03</td><td>Migración de texto plano heredado</td><td>Verificar <code>verificarContrasenaYActualizar()</code> en <code>SesionService.php</code>.</td><td>Alto</td></tr>
+                    <tr><td>SEG-04</td><td>Longitud mínima de contraseña (≥ 8)</td><td>Enviar clave de 7 caracteres directo a <code>sesion.php</code>/<code>recuperacion.php</code> → HTTP 422.</td><td>Alto</td></tr>
+                    <tr><td>SEG-05</td><td>Protección CSRF obligatoria</td><td>POST/PUT/DELETE autenticado sin <code>X-CSRF-Token</code> válido → HTTP 403.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-06</td><td>Atributos de cookie PHPSESSID</td><td><code>HttpOnly=true</code>, <code>SameSite=Lax</code>, <code>lifetime=8h</code>, <code>Secure</code> en HTTPS.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-07</td><td>Ausencia de tokens en Web Storage</td><td><code>localStorage</code> y <code>sessionStorage</code> libres de credenciales o tokens.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-08</td><td>Expiración de sesión en servidor</td><td><code>ApiResponse.php</code> destruye sesión y responde HTTP 401 al vencer <code>expira_en</code>.</td><td>Alto</td></tr>
+                    <tr><td>SEG-09</td><td>Rotación de ID y CSRF en login</td><td>Verificar <code>session_regenerate_id(true)</code> y nuevo <code>csrf_token</code> al autenticar.</td><td>Alto</td></tr>
+                    <tr><td>SEG-10</td><td>Invalidación por <code>session_version</code></td><td>Al cambiar clave, otra sesión abierta recibe HTTP 401 en la siguiente petición.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-11</td><td>Rate limiting por cuenta (5 / 15 min)</td><td><code>LoginRateLimiter.php</code> bloquea el 6.º intento fallido con HTTP 429.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-12</td><td>Rate limiting por IP (15 / 15 min)</td><td>15 intentos fallidos desde la misma IP con distintos correos → HTTP 429.</td><td>Alto</td></tr>
+                    <tr><td>SEG-13</td><td>Mensajes neutros (anti-enumeración)</td><td>Login: <em>Correo o contraseña incorrectos.</em>; recuperación idéntica exista o no.</td><td>Alto</td></tr>
+                    <tr><td>SEG-14</td><td>Código recuperación (6 dígitos, hash, 10 m)</td><td>Revisar <code>recuperacion_codigo</code>: <code>codigo_hash</code>, <code>expira_en</code>, <code>usado_en</code>, <code>anulado_en</code>.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-15</td><td>Intentos y límites SMTP (5 / 1m / 5h)</td><td>5 fallos anulan código; reenvíos limitados a 1/min y 5/h exista o no el correo.</td><td>Alto</td></tr>
+                    <tr><td>SEG-16</td><td>Pantalla 3 protegida en servidor</td><td>Cambiar contraseña sin verificar código en sesión → rechazado.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-17</td><td>Roles validados en servidor</td><td>Cliente/barbero reciben HTTP 403 en personas, reportes, servicios, video y manual.</td><td>Crítico</td></tr>
+                    <tr><td>SEG-18</td><td>Secretos, lista blanca, XSS y MP4</td><td><code>.env</code> en <code>.gitignore</code>; <code>manual.php</code> <code>nosniff</code>; <code>escapeHtml</code>; MP4 renombrado.</td><td>Crítico</td></tr>
                   </tbody>
                 </table>
               </div>
             </section>
 
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
-              <h2>6. Roles y responsabilidades en el PAC</h2>
+              <h2>Instrumento 2 — Checklist de Usabilidad, Responsive y Accesibilidad (16 ítems)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>ID</th><th>Criterio UX / UI / A11y</th><th>Verificación esperada</th></tr></thead>
+                  <tbody>
+                    <tr><td>UX-01</td><td>Propuesta de valor y CTA visible (1920×1080)</td><td>Hero y CTA principal visibles sobre el pliegue sin scroll inicial.</td></tr>
+                    <tr><td>UX-02</td><td>Adaptabilidad móvil (390×844)</td><td>Sin desbordamiento horizontal; contenido legible y botones tocables.</td></tr>
+                    <tr><td>UX-03</td><td>Sidebar fijo de 260 px (Admin y Cliente)</td><td>Navegación lateral clara con íconos + etiquetas y área central scrollable.</td></tr>
+                    <tr><td>UX-04</td><td>Header sticky con blur en scroll</td><td>Se reduce de 88 px a 64 px y aplica <code>backdrop-filter</code> tras 80 px.</td></tr>
+                    <tr><td>UX-05</td><td>Menú hamburguesa móvil overlay</td><td>Cubre pantalla completa con enlaces grandes, animación escalonada y Escape.</td></tr>
+                    <tr><td>UX-06</td><td>Tablas responsive y paginación superior</td><td>10 filas por página; controles arriba; tarjetas apiladas en móvil.</td></tr>
+                    <tr><td>UX-07</td><td>Botón cerrar sesión en móvil</td><td>Ubicado de forma limpia y accesible en el layout móvil.</td></tr>
+                    <tr><td>UX-08</td><td>Notificaciones toast</td><td>Abajo derecha, ícono SVG, 1 línea, cierre automático 4 s, animación slide-in.</td></tr>
+                    <tr><td>UX-09</td><td>Estados hover uniformes (200 ms ease-out)</td><td>Botones levantan 2 px con sombra; tarjetas escalan 1.02 sin encimar.</td></tr>
+                    <tr><td>UX-10</td><td>Hover del manual sin tapar footer</td><td><code>.manual-content:hover</code> mantiene brillo neón sin crecer sobre redes sociales.</td></tr>
+                    <tr><td>UX-11</td><td>Gesto pull-to-refresh móvil</td><td>Loader circular tijeras neón, umbral 64 px y toast al finalizar.</td></tr>
+                    <tr><td>UX-12</td><td>Animación splash omitible</td><td>Muestra tijeras/símbolo BARBER X (1–2 s) y se omite al hacer clic.</td></tr>
+                    <tr><td>UX-13</td><td>Validaciones en línea y contraseñas</td><td>Errores claros por campo, contador 0/500, ojo mostrar/ocultar y medidor de fuerza.</td></tr>
+                    <tr><td>UX-14</td><td>Coherencia CTA en pestaña de citas</td><td>Botón <em>Agendar cita</em> oculto cuando ya se está en Agendar/mis citas.</td></tr>
+                    <tr><td>UX-15</td><td>Footer de contacto funcional</td><td>Enlaces visibles a WhatsApp, Facebook, Instagram y ubicación.</td></tr>
+                    <tr><td>UX-16</td><td>Atributos ARIA y movimiento reducido</td><td><code>aria-live</code>, <code>aria-modal</code>, <code>aria-expanded</code>; respeta <code>prefers-reduced-motion</code>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>Instrumento 3 — Checklist de Arquitectura, Código, BD y Documentación (14 ítems)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>ID</th><th>Criterio técnico / documental</th><th>Evidencia o comando de verificación</th></tr></thead>
+                  <tbody>
+                    <tr><td>ARQ-01</td><td>Sintaxis PHP libre de errores</td><td><code>php.exe -l</code> sobre Controllers, Services y Repositories sin warnings.</td></tr>
+                    <tr><td>ARQ-02</td><td>Sintaxis JavaScript libre de errores</td><td><code>node --check</code> sobre los 13 archivos de <code>Frontend/JS/</code> sin errores.</td></tr>
+                    <tr><td>ARQ-03</td><td>Separación estricta de capas</td><td>Sin SQL fuera de <code>Backend/Repositories/</code>.</td></tr>
+                    <tr><td>ARQ-04</td><td>Interfaces de repositorio</td><td>Cada entidad mantiene par <code>*RepositoryInterface.php</code> / <code>*Repository.php</code>.</td></tr>
+                    <tr><td>ARQ-05</td><td>Transacciones y bloqueo <code>FOR UPDATE</code></td><td>Creación y reprogramación de citas ejecutan transacción con bloqueo de fila.</td></tr>
+                    <tr><td>ARQ-06</td><td>Esquema SQL consolidado único</td><td><code>Database/schema.sql</code> contiene las 12 tablas y datos base en un solo archivo.</td></tr>
+                    <tr><td>ARQ-07</td><td>Integridad referencial y cascades</td><td><code>cuenta_barbero</code> CASCADE; <code>registro_calidad</code> SET NULL; 0 huérfanos.</td></tr>
+                    <tr><td>ARQ-08</td><td>Índices en columnas críticas</td><td>Índices en <code>fecha_hora</code>, <code>id_barbero</code>, <code>estado</code>, <code>email_hash</code> y <code>creado_en</code>.</td></tr>
+                    <tr><td>ARQ-09</td><td>Bloques de 60 min (7:00 AM–8:00 PM)</td><td><code>CitaService</code> y <code>CitaRepository</code> usan <code>INTERVAL 60 MINUTE</code>; última cita 8:00 PM.</td></tr>
+                    <tr><td>ARQ-10</td><td>Duraciones coherentes de servicios</td><td>Todos los servicios del catálogo ≤ 60 min (Corte + barba = 60).</td></tr>
+                    <tr><td>ARQ-11</td><td>Autocompletado 100 % automático</td><td><code>completarCitasVencidas()</code> activo y sin selector manual en agenda admin.</td></tr>
+                    <tr><td>ARQ-12</td><td>Estructura plana de <code>Docs/</code></td><td><code>Docs/</code> contiene los 5 archivos oficiales sin subcarpeta <code>documentos/</code>.</td></tr>
+                    <tr><td>ARQ-13</td><td>Diagrama ER actualizado (12 tablas)</td><td><code>modelo_entidad_relacion.svg</code> XML válido, 12 tablas y <code>session_version</code>.</td></tr>
+                    <tr><td>ARQ-14</td><td>Sincronía SRS / PAC / INS / Informe</td><td>Todos los documentos y <code>README.md</code> coinciden en rutas, tablas y reglas.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>Instrumento 4 — Matriz Detallada de Casos de Prueba (CP-01 a CP-40)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>ID</th><th>Módulo / RF</th><th>Precondición</th><th>Pasos / Entrada</th><th>Resultado esperado</th></tr></thead>
+                  <tbody>
+                    <tr><td>CP-01</td><td>Registro / RF-03</td><td>Sin sesión</td><td>Registrar cliente válido aceptando términos</td><td>Crea fila en <code>cliente</code> (bcrypt), inicia sesión y muestra panel.</td></tr>
+                    <tr><td>CP-02</td><td>Registro / RF-04</td><td>Modal registro</td><td>Enviar sin marcar Términos y Condiciones</td><td>Bloqueado en frontend y backend (HTTP 422).</td></tr>
+                    <tr><td>CP-03</td><td>Registro / RF-03</td><td>Correo existente</td><td>Intentar registrar correo duplicado</td><td>Responde HTTP 409 sin duplicar registro.</td></tr>
+                    <tr><td>CP-04</td><td>Registro / RF-05</td><td>Correo de barbero</td><td>Intentar registrar cliente con correo de barbero</td><td>Responde HTTP 409 indicando correo reservado.</td></tr>
+                    <tr><td>CP-05</td><td>Registro / RF-05</td><td>POST manipulado</td><td>Enviar <code>rol='barbero'</code> a registro</td><td>Rechazado con HTTP 403.</td></tr>
+                    <tr><td>CP-06</td><td>Registro / RF-40</td><td>Modal registro</td><td>Enviar contraseña de 7 caracteres</td><td>Rechazado con HTTP 422.</td></tr>
+                    <tr><td>CP-07</td><td>Login / RF-01</td><td>Admin válido</td><td>Ingresar con <code>ADMIN_USER</code> y clave de <code>.env</code></td><td>Abre panel Admin, regenera PHPSESSID y rota CSRF.</td></tr>
+                    <tr><td>CP-08</td><td>Login / RF-01</td><td>Cliente válido</td><td>Ingresar con correo y clave de cliente</td><td>Abre panel Cliente con barra lateral y catálogo.</td></tr>
+                    <tr><td>CP-09</td><td>Login / RF-01</td><td>Barbero activo</td><td>Ingresar con correo y clave de barbero autorizado</td><td>Abre vista exclusiva de agenda del barbero.</td></tr>
+                    <tr><td>CP-10</td><td>Login / RF-07</td><td>Cuenta existente</td><td>Fallar 5 veces y enviar 6.º intento</td><td>1–5: 401 genérico; 6.º: HTTP 429 (15 min).</td></tr>
+                    <tr><td>CP-11</td><td>Login / RF-07</td><td>Misma IP</td><td>Fallar 15 veces usando correos distintos</td><td>Bloqueo por IP con HTTP 429.</td></tr>
+                    <tr><td>CP-12</td><td>Login / RF-07</td><td>Correo inexistente</td><td>Intentar ingresar con correo no registrado</td><td>Mensaje neutro: <em>Correo o contraseña incorrectos.</em></td></tr>
+                    <tr><td>CP-13</td><td>Sesión / RF-02</td><td>Sesión activa</td><td>Cerrar sesión y reenviar cookie antigua</td><td>Cookie expirada; petición protegida devuelve 401.</td></tr>
+                    <tr><td>CP-14</td><td>Sesión / RF-08</td><td>Sesión &gt; 8 h</td><td>Simular <code>expira_en</code> vencido en servidor</td><td>Destruye sesión, expira cookie y responde 401.</td></tr>
+                    <tr><td>CP-15</td><td>CSRF / RNF-03</td><td>Sesión activa</td><td>Enviar POST/PUT/DELETE sin <code>X-CSRF-Token</code></td><td>Rechazado con HTTP 403.</td></tr>
+                    <tr><td>CP-16</td><td>Seguridad / RNF-05</td><td>Sesión cliente</td><td>Invocar <code>personas.php</code> o <code>reportes.php</code></td><td>Rechazado con HTTP 403 en servidor.</td></tr>
+                    <tr><td>CP-17</td><td>Recuperación / RF-09</td><td>Correo registrado</td><td>Solicitar código en ¿Olvidaste tu contraseña?</td><td>Hash 6 dígitos, correo Brevo, mensaje neutro.</td></tr>
+                    <tr><td>CP-18</td><td>Recuperación / RF-10</td><td>Correo inexistente</td><td>Solicitar código para correo no registrado</td><td>Mismo mensaje neutro; no envía correo.</td></tr>
+                    <tr><td>CP-19</td><td>Recuperación / RF-10</td><td>Tras 1 solicitud</td><td>Reenviar código antes de 60 segundos</td><td>Bloqueado por límite 1/min.</td></tr>
+                    <tr><td>CP-20</td><td>Recuperación / RF-10</td><td>5 envíos en 1 h</td><td>Intentar 6.º envío dentro de la misma hora</td><td>Bloqueado por límite 5/hora.</td></tr>
+                    <tr><td>CP-21</td><td>Recuperación / RF-11</td><td>Código válido</td><td>Ingresar código incorrecto 5 veces seguidas</td><td>Código anulado; obliga a solicitar uno nuevo.</td></tr>
+                    <tr><td>CP-22</td><td>Recuperación / RF-11</td><td>Código reemplazado</td><td>Intentar usar código anterior ya anulado</td><td>Rechazado (<code>anulado_en != NULL</code>).</td></tr>
+                    <tr><td>CP-23</td><td>Recuperación / RF-12</td><td>Sin verificar código</td><td>Abrir pantalla 3 / enviar nueva clave</td><td>Rechazado por servidor.</td></tr>
+                    <tr><td>CP-24</td><td>Recuperación / RF-13</td><td>Dos navegadores</td><td>Cambiar clave con código válido en navegador A</td><td>Actualiza hash y cierra sesión en B (<code>session_version</code>).</td></tr>
+                    <tr><td>CP-25</td><td>Servicios / RF-20</td><td>Rol cliente</td><td>Explorar catálogo de servicios</td><td>Solo activos, precio COP y duraciones ≤ 60 min.</td></tr>
+                    <tr><td>CP-26</td><td>Servicios / RF-17</td><td>En catálogo</td><td>Pulsar <em>Agendar este servicio</em></td><td>Abre pestaña citas con servicio preseleccionado.</td></tr>
+                    <tr><td>CP-27</td><td>Citas / RF-21</td><td>Barbero y fecha</td><td>Consultar Mañana, Tarde y Noche</td><td>Bloques de 60 min de 7:00 AM a 8:00 PM inclusive.</td></tr>
+                    <tr><td>CP-28</td><td>Citas / RF-22</td><td>Hora ocupada</td><td>Intentar reservar misma hora/barbero</td><td>Rechazado con HTTP 409 (anticolisión).</td></tr>
+                    <tr><td>CP-29</td><td>Citas / RF-22</td><td>Otro barbero</td><td>Reservar misma hora con otro barbero</td><td>Permitido; agendas independientes.</td></tr>
+                    <tr><td>CP-30</td><td>Citas / RF-23</td><td>Datos válidos</td><td>Agendar cita con notas (≤ 500 caracteres)</td><td>Guarda Pendiente y confirma; CTA hero oculto.</td></tr>
+                    <tr><td>CP-31</td><td>Citas / RF-25</td><td>Cita futura pend.</td><td>Reprogramar cita a otra hora libre</td><td>Actualiza sin autocolisionar.</td></tr>
+                    <tr><td>CP-32</td><td>Citas / RF-26</td><td>Cita futura pend.</td><td>Cancelar cita confirmando en modal</td><td>Pasa a Cancelada y libera el bloque horario.</td></tr>
+                    <tr><td>CP-33</td><td>Auto / RF-27</td><td>Cita vencida pend.</td><td>Consultar agenda tras pasar hora + duración</td><td>Pasa sola a Completada; Cancelada no cambia.</td></tr>
+                    <tr><td>CP-34</td><td>Barbero / RF-30</td><td>Rol barbero</td><td>Alternar Hoy / Esta semana y revisar KPIs</td><td>Solo sus citas e ingresos completados.</td></tr>
+                    <tr><td>CP-35</td><td>Barbero / RF-17</td><td>Admin inactiva</td><td>Inactivar barbero con sesión abierta</td><td>Desaparece de reservas y pierde acceso.</td></tr>
+                    <tr><td>CP-36</td><td>Admin / RF-28</td><td>Inicio admin</td><td>Buscar, filtrar y paginar Agenda de clientes</td><td>Paginación arriba (10), solo lectura.</td></tr>
+                    <tr><td>CP-37</td><td>Admin / RF-15/16</td><td>Rol admin</td><td>Crear, editar y eliminar cliente/barbero</td><td>Persiste en MySQL sin huérfanos.</td></tr>
+                    <tr><td>CP-38</td><td>Admin / RF-19</td><td>Rol admin</td><td>Crear/editar servicio (duración 5–720 min)</td><td>Valida nombre único y precio ≥ 0.</td></tr>
+                    <tr><td>CP-39</td><td>Admin / RF-33/35</td><td>Rol admin</td><td>Generar reporte y descargar anexos</td><td>Snapshot JSON; descarga SRS, PAC, INS, ER e Informe.</td></tr>
+                    <tr><td>CP-40</td><td>Calidad / Media</td><td>Cliente y admin</td><td>Enviar sugerencia, subir MP4 y editar manual</td><td>Persiste en BD; hover manual no tapa footer; PTR recarga.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>Instrumento 5 — Formato de Defectos y Ejemplos Reales Resueltos</h2>
+              <p>Alineado con la tabla <code>registro_calidad</code> (estados: <code>nuevo</code> → <code>en_revision</code> → <code>en_proceso</code> → <code>resuelto</code>).</p>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>ID</th><th>Tipo</th><th>Título</th><th>Severidad</th><th>Estado</th><th>Solución aplicada</th></tr></thead>
+                  <tbody>
+                    <tr><td>EX-01</td><td>error</td><td>Bloqueo de login limitado a 5 min y clave combinada IP+cuenta</td><td>alta</td><td>resuelto</td><td><code>LoginRateLimiter.php</code>: 15 min, buckets 5/cuenta y 15/IP.</td></tr>
+                    <tr><td>EX-02</td><td>error</td><td>Control manual en Agenda admin interfería con autocompletado</td><td>media</td><td>resuelto</td><td>Eliminada columna Actualizar en HTML y JS.</td></tr>
+                    <tr><td>EX-03</td><td>error</td><td>Hover del manual se agrandaba tapando el footer</td><td>media</td><td>resuelto</td><td><code>modules.css</code>: <code>.manual-content:hover { transform: none; }</code>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>Instrumento 6 — Lista de Verificación de Regresión Pre-Despliegue (10 ítems)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>ID</th><th>Verificación obligatoria</th><th>Comando / Acción</th></tr></thead>
+                  <tbody>
+                    <tr><td>REG-01</td><td>Sintaxis PHP sin errores</td><td><code>php.exe -l</code> en archivos PHP modificados</td></tr>
+                    <tr><td>REG-02</td><td>Sintaxis JavaScript sin errores</td><td><code>node --check</code> en archivos JS modificados</td></tr>
+                    <tr><td>REG-03</td><td>Sin archivos sensibles en staging</td><td><code>git status -s</code> (confirmar que <code>.env</code> no aparezca)</td></tr>
+                    <tr><td>REG-04</td><td>Inicio y cierre de sesión por rol</td><td>Probar login admin, cliente y barbero + logout</td></tr>
+                    <tr><td>REG-05</td><td>Protección CSRF operativa</td><td>Verificar <code>X-CSRF-Token</code> en DevTools Network</td></tr>
+                    <tr><td>REG-06</td><td>Agendamiento 60 min y anticolisión</td><td>Confirmar slots 7:00 AM–8:00 PM sin solapamientos</td></tr>
+                    <tr><td>REG-07</td><td>Autocompletado de citas vencidas</td><td>Verificar transición automática a Completada</td></tr>
+                    <tr><td>REG-08</td><td>Descarga de los 5 anexos en <code>Docs/</code></td><td>SRS, PAC, INS, ER e Informe responden 200</td></tr>
+                    <tr><td>REG-09</td><td>Vista móvil sin scroll horizontal</td><td>Revisar 390×844 en DevTools (menú, tablas, toasts)</td></tr>
+                    <tr><td>REG-10</td><td>Sin errores nuevos en consola</td><td>DevTools Console limpia al navegar los 3 paneles</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>Instrumento 7 — Ponderación Global (98 puntos verificables) y Dictamen</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>Instrumento evaluado</th><th>Ítems</th><th>Peso global</th><th>Meta mínima</th></tr></thead>
+                  <tbody>
+                    <tr><td>1. Seguridad y Autenticación</td><td>18</td><td>35 %</td><td>100 %</td></tr>
+                    <tr><td>2. Usabilidad, Responsive y A11y</td><td>16</td><td>15 %</td><td>≥ 90 %</td></tr>
+                    <tr><td>3. Arquitectura, BD y Docs</td><td>14</td><td>15 %</td><td>≥ 95 %</td></tr>
+                    <tr><td>4. Casos de Prueba (CP-01..40)</td><td>40</td><td>25 %</td><td>≥ 95 %</td></tr>
+                    <tr><td>6. Regresión Pre-Despliegue</td><td>10</td><td>10 %</td><td>100 %</td></tr>
+                    <tr><td><strong>TOTAL GLOBAL</strong></td><td><strong>98</strong></td><td><strong>100 %</strong></td><td><strong>≥ 95 %</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Para el formato imprimible con casillas de diligenciamiento y acta formal de firmas, descarga <strong>INSTRUMENTOS_CALIDAD.docx</strong> en el botón superior.</p>
+            </section>
+          </article>
+        </section>
+        <!-- Presenta el Plan de Aseguramiento de Calidad (PAC) desde la pestaña correspondiente de Anexos. -->
+        <!-- Bloque section: contiene la sección de interfaz identificada como admin-pac. -->
+        <section class="module-panel" id="admin-pac" role="tabpanel" aria-labelledby="annex-tab-pac" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">BARBER X · Calidad del software (SQA)</p>
+              <h1>Plan de Aseguramiento de Calidad</h1>
+              <p class="subtitle">Estrategia, estándares, roles, riesgos y KPIs del sistema BARBER X (independiente de los instrumentos).</p>
+            </div><a class="primary-button" href="../backend/controllers/manual.php?recurso=pac"
+              download="PAC.docx">Descargar PAC.docx</a>
+          </div>
+          <article class="pac-document">
+            <header class="pac-document-header">
+              <p class="eyebrow">BARBER X · Aseguramiento preventivo de calidad</p>
+              <h2>Plan de Aseguramiento de Calidad (PAC) — v3.1</h2>
+              <dl class="pac-metadata">
+                <div>
+                  <dt>Código / Versión</dt>
+                  <dd>BX-QA-PAC-001 · Versión 3.1 (23 dic 2026)</dd>
+                </div>
+                <div>
+                  <dt>Tecnologías</dt>
+                  <dd>PHP 8.1+ (POO), MySQL/MariaDB (PDO), HTML5, CSS3, JS ES6+, Brevo SMTP</dd>
+                </div>
+                <div>
+                  <dt>Estándares</dt>
+                  <dd>ISO/IEC/IEEE 12207:2023 · ISO/IEC 25010 · ISO 29119 · OWASP ASVS · Ley 1581</dd>
+                </div>
+              </dl>
+            </header>
+
+            <section class="pac-section">
+              <h2>1. Introducción, contexto y propósito</h2>
+              <p>El aseguramiento de la calidad del software (SQA) constituye un proceso sistemático y preventivo orientado a garantizar que tanto el producto BARBER X como los procesos empleados para construirlo cumplan los requisitos funcionales, no funcionales, legales y de seguridad establecidos en el SRS v3.0.</p>
+              <p>A diferencia del documento independiente <strong>INSTRUMENTOS_CALIDAD.docx</strong> (que contiene los checklists y casos ejecutables), este PAC define la política, los objetivos, las normas, los roles, la estrategia de V&amp;V, los riesgos y las métricas que gobiernan la calidad de BARBER X.</p>
+            </section>
+
+            <section class="pac-section">
+              <h2>2. Objetivos y alcance detallado</h2>
+              <h3>2.1 Objetivo general y específicos</h3>
               <ul>
-                <li><strong>Líder de proyecto / analista:</strong> Responsable de verificar la alineación entre las
-                  historias de usuario, la arquitectura de datos y los criterios de aceptación del PAC.</li>
-                <li><strong>Desarrollador backend / frontend:</strong> Escribe código siguiendo estándares, ejecuta
-                  pruebas unitarias en PHP y soluciona inmediatamente los defectos reportados.</li>
-                <li><strong>Responsable de pruebas (QA):</strong> Diseña las herramientas de pruebas, ejecuta la matriz
-                  de pruebas, documenta hallazgos y emite el dictamen de calidad.</li>
+                <li><strong>Objetivo general:</strong> Garantizar que BARBER X sea funcionalmente correcto, seguro, confiable en concurrencia, accesible, responsive y mantenible.</li>
+                <li><strong>OE-01 (Trazabilidad):</strong> Cubrir el 100 % de las 60 HU, 40 RF y 12 RN del SRS v3.0.</li>
+                <li><strong>OE-02 (Seguridad):</strong> 100 % de cumplimiento en los 18 controles de autenticación, roles, CSRF, PDO, XSS, rate limiting y SMTP.</li>
+                <li><strong>OE-03 (Integridad):</strong> Cero registros huérfanos en las 12 tablas InnoDB de <code>Database/schema.sql</code>.</li>
+                <li><strong>OE-04 (Experiencia):</strong> Operatividad fluida en escritorio (1920×1080) y móvil (390×844) bajo lineamientos WCAG 2.1 AA.</li>
+                <li><strong>OE-05 (Eficiencia):</strong> Respuestas API &lt; 300 ms locales, refresco silencioso cada 60 s y autocompletado exacto.</li>
+                <li><strong>OE-06 (Gobernanza):</strong> Trazabilidad formal de defectos en <code>registro_calidad</code> con SLAs y documentación sincronizada en <code>Docs/</code>.</li>
+              </ul>
+              <h3>2.2 Alcance incluido y exclusiones</h3>
+              <p><strong>Incluido:</strong> 3 roles (Cliente, Barbero, Administrador), 10 controladores + <code>ApiResponse.php</code>, 13 servicios, 9 pares de repositorios PDO, 12 tablas reales, 5 hojas CSS, 13 módulos JS, integración Brevo SMTP y los 5 archivos oficiales en <code>Docs/</code>.</p>
+              <p><strong>Excluido:</strong> SLA interno o reputación IP de servicios de terceros (Brevo, WhatsApp/Facebook/Instagram, Google Maps), pentesting externo sobre hosting aún no contratado y pasarelas de pago en línea.</p>
+            </section>
+
+            <section class="pac-section">
+              <h2>3. Marco normativo y estándares de referencia</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>Estándar / Norma</th><th>Ámbito</th><th>Aplicación concreta en BARBER X</th></tr></thead>
+                  <tbody>
+                    <tr><td>ISO/IEC/IEEE 12207:2023</td><td>Ciclo de vida del software</td><td>Estructura de verificación, validación, configuración y SQA.</td></tr>
+                    <tr><td>ISO/IEC 25010</td><td>Calidad del producto</td><td>Evaluación de las 8 características de calidad del sistema.</td></tr>
+                    <tr><td>ISO/IEC/IEEE 29119</td><td>Pruebas de software</td><td>Estrategia V&amp;V, criterios Go/No-Go, casos y gestión de defectos.</td></tr>
+                    <tr><td>OWASP Top 10 / ASVS v4</td><td>Seguridad web</td><td>PDO, <code>escapeHtml</code>, <code>X-CSRF-Token</code>, roles servidor, rate limiting y secretos.</td></tr>
+                    <tr><td>WCAG 2.1 (Nivel AA)</td><td>Accesibilidad</td><td>ARIA, navegación teclado (Escape), contraste y <code>prefers-reduced-motion</code>.</td></tr>
+                    <tr><td>Ley 1581 de 2012 (CO)</td><td>Protección de datos</td><td>Aceptación previa de Términos y Política de Datos en registro.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>4. Arquitectura y base de datos bajo aseguramiento (12 tablas)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>Capa</th><th>Artefactos reales</th><th>Control de calidad principal</th></tr></thead>
+                  <tbody>
+                    <tr><td>Configuración</td><td><code>EnvLoader.php</code>, <code>Autoloader.php</code>, <code>.env</code></td><td>Secretos fuera de Git (<code>.gitignore</code>).</td></tr>
+                    <tr><td>Controladores</td><td><code>ApiResponse.php</code> + 10 endpoints JSON</td><td>Cookies 8 h, CSRF, <code>session_version</code> y códigos HTTP.</td></tr>
+                    <tr><td>Servicios</td><td>10 servicios + <code>LoginRateLimiter</code>, <code>SmtpMailer</code>, <code>CalidadLogger</code></td><td>Reglas de negocio, permisos por rol y tasa de intentos.</td></tr>
+                    <tr><td>Repositorios</td><td><code>ConexionBaseDatos.php</code> + 9 pares Interface/Repository</td><td>100 % PDO parametrizado, transacciones y <code>FOR UPDATE</code>.</td></tr>
+                    <tr><td>Frontend</td><td><code>index.html</code>, 2 parciales, 5 CSS, 13 JS</td><td>Responsive, escape XSS, validaciones y ARIA.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Tablas reales monitoreadas (12):</strong> <code>cliente</code>, <code>barbero</code>, <code>cuenta_barbero</code>, <code>recuperacion_codigo</code>, <code>recuperacion_envio</code>, <code>servicio</code>, <code>cita</code>, <code>cita_servicio</code>, <code>manual_usuario</code>, <code>video_tutorial</code>, <code>reporte_generado</code> y <code>registro_calidad</code>.</p>
+            </section>
+
+            <section class="pac-section">
+              <h2>5. Matriz de atributos de calidad (ISO/IEC 25010)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>Característica</th><th>Requisito medible en BARBER X</th><th>Verificación</th></tr></thead>
+                  <tbody>
+                    <tr><td>Adecuación funcional</td><td>60 HU / 40 RF / 12 RN operativos; bloques 60 min y autocompletado.</td><td>Matriz CP-01..40</td></tr>
+                    <tr><td>Eficiencia</td><td>API local p95 &lt; 300 ms; polling pausado si pestaña oculta.</td><td>DevTools Network + índices</td></tr>
+                    <tr><td>Compatibilidad</td><td>Chrome, Edge y Firefox (últimas 2 versiones).</td><td>Pruebas cruzadas</td></tr>
+                    <tr><td>Usabilidad / A11y</td><td>Agenda en &lt; 5 min; toasts 4 s; ARIA; <code>reduced-motion</code>.</td><td>Checklist UX-01..16</td></tr>
+                    <tr><td>Fiabilidad</td><td>Transacciones atómicas; cero doble reserva; log automático.</td><td>Concurrencia + <code>CalidadLogger</code></td></tr>
+                    <tr><td>Seguridad</td><td>100 % de los 18 controles OWASP implementados.</td><td>Checklist SEG-01..18</td></tr>
+                    <tr><td>Mantenibilidad</td><td>0 SQL fuera de Repositories; docs sincronizados.</td><td>Checklist ARQ-01..14</td></tr>
+                    <tr><td>Portabilidad</td><td>Despliegue limpio XAMPP con 1 solo <code>schema.sql</code>.</td><td>Instalación desde cero</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>6. Estrategia de V&amp;V y criterios Go / No-Go</h2>
+              <ul>
+                <li><strong>Análisis estático:</strong> <code>php.exe -l</code>, <code>node --check</code> y validación XML en cada cambio.</li>
+                <li><strong>Pruebas funcionales, seguridad, rendimiento y UX:</strong> Ejecutadas mediante los instrumentos de <code>INSTRUMENTOS_CALIDAD.docx</code>.</li>
+                <li><strong>Criterios de entrada:</strong> Apache/MySQL activos, <code>schema.sql</code> (12 tablas) importado, <code>.env</code> configurado y sintaxis limpia.</li>
+                <li><strong>Criterios de suspensión:</strong> Caída de BD, error 500 generalizado o vulnerabilidad crítica expuesta.</li>
+                <li><strong>Criterios de salida (Go):</strong> ≥ 95 % CP aprobados, 0 defectos críticos abiertos, 100 % SEG cumplido y <code>Docs/</code> al día.</li>
               </ul>
             </section>
 
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
-              <h2>7. Gestión de defectos y mejora continua</h2>
-              <p>Cuando se detecta un fallo durante las pruebas, se sigue este ciclo de vida:</p>
-              <ol>
-                <li><strong>Detección y registro:</strong> Documentar los pasos para reproducir el fallo, especificando
-                  el componente PHP o la consulta MySQL involucrada.</li>
-                <li><strong>Priorización:</strong> Clasificar el defecto como crítico (bloquea la operación), alto
-                  (falla de seguridad/integridad), medio o bajo (estético/usabilidad).</li>
-                <li><strong>Corrección:</strong> El desarrollador asignado aplica el parche en el código fuente o ajusta
-                  la estructura/script de la base de datos.</li>
-                <li><strong>Re-prueba (retesting):</strong> QA vuelve a ejecutar la prueba correspondiente y las pruebas
-                  de regresión para confirmar la solución.</li>
-              </ol>
+              <h2>7. Matriz RACI de roles de calidad</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>Actividad QA</th><th>Líder</th><th>Backend</th><th>Frontend</th><th>QA</th><th>Admin</th></tr></thead>
+                  <tbody>
+                    <tr><td>Definición y actualización del PAC</td><td>A / R</td><td>C</td><td>C</td><td>C</td><td>I</td></tr>
+                    <tr><td>Revisión estática (php -l / node --check)</td><td>I</td><td>R</td><td>R</td><td>A</td><td>I</td></tr>
+                    <tr><td>Ejecución de casos (CP-01..40)</td><td>I</td><td>C</td><td>C</td><td>R / A</td><td>C</td></tr>
+                    <tr><td>Auditoría seguridad (SEG-01..18)</td><td>A</td><td>R</td><td>C</td><td>R</td><td>I</td></tr>
+                    <tr><td>Pruebas UX / responsive / A11y</td><td>I</td><td>I</td><td>R</td><td>R / A</td><td>C</td></tr>
+                    <tr><td>Corrección de defectos y regresión</td><td>A</td><td>R</td><td>R</td><td>R / A</td><td>I</td></tr>
+                    <tr><td>Monitoreo de <code>registro_calidad</code></td><td>A</td><td>C</td><td>C</td><td>C</td><td>R</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><em>R = Responsable · A = Aprobador · C = Consultado · I = Informado.</em></p>
             </section>
 
-            <!-- Bloque section: contiene la sección de interfaz identificada como pac-section. -->
             <section class="pac-section">
-              <h2>8. Indicadores de calidad (KPIs)</h2>
-              <p>Para evaluar de forma cuantitativa la efectividad del proceso de calidad, se monitorean los siguientes
-                indicadores:</p>
-              <ul>
-                <li><strong>Porcentaje de pruebas exitosas:</strong> (Pruebas aprobadas / Total de pruebas ejecutadas) ×
-                  100 %. Meta: ≥ 95 % para liberación.</li>
-                <li><strong>Densidad de defectos críticos:</strong> Número de errores graves pendientes por corregir.
-                  Meta: 0 antes de producción.</li>
-                <li><strong>Tiempo promedio de cierre de defectos:</strong> Tiempo transcurrido desde el reporte de un
-                  fallo PHP/MySQL hasta su resolución y verificación.</li>
-              </ul>
+              <h2>8. Gestión de defectos, severidades y SLA</h2>
+              <p>Ciclo de vida oficial en <code>registro_calidad</code>: <code>nuevo</code> → <code>en_revision</code> → <code>en_proceso</code> → <code>resuelto</code>.</p>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>Severidad</th><th>Ejemplo en BARBER X</th><th>SLA respuesta / solución</th></tr></thead>
+                  <tbody>
+                    <tr><td>critica</td><td>Bypass rol admin, fuga de <code>.env</code> o doble cita simultánea.</td><td>Inmediata / &lt; 8 horas</td></tr>
+                    <tr><td>alta</td><td>Fallo de login, recuperación SMTP caída o autocompletado roto.</td><td>&lt; 4 h / &lt; 24–48 horas</td></tr>
+                    <tr><td>media</td><td>Hover del manual tapando footer o desalineación visual.</td><td>&lt; 24 h / &lt; 5 días</td></tr>
+                    <tr><td>baja</td><td>Ajuste menor de etiqueta, ícono o transición.</td><td>&lt; 72 h / Próxima iteración</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>9. Matriz de riesgos de calidad (R-01 a R-10)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>ID</th><th>Riesgo</th><th>Prob. / Impacto</th><th>Prevención / Contingencia</th></tr></thead>
+                  <tbody>
+                    <tr><td>R-01</td><td>Sobreagendamiento concurrente</td><td>Media / Alto</td><td>Transacción + <code>FOR UPDATE</code> + HTTP 409.</td></tr>
+                    <tr><td>R-02</td><td>Fuerza bruta en login</td><td>Alta / Crítico</td><td><code>LoginRateLimiter</code> 5/cuenta y 15/IP (15 min).</td></tr>
+                    <tr><td>R-03</td><td>Secuestro de sesión</td><td>Media / Crítico</td><td><code>HttpOnly</code>, <code>SameSite</code>, 8 h, CSRF y <code>session_version</code>.</td></tr>
+                    <tr><td>R-04</td><td>Fallo SMTP Brevo</td><td>Media / Medio</td><td>Validar cuota y credenciales en <code>.env</code>.</td></tr>
+                    <tr><td>R-05</td><td>Desfase reloj en autocompletado</td><td>Baja / Medio</td><td>Sincronizar timezone PHP/MySQL y refresco 60 s.</td></tr>
+                    <tr><td>R-06</td><td>Exposición accidental de <code>.env</code></td><td>Baja / Crítico</td><td><code>.gitignore</code>; rotar claves de inmediato si ocurre.</td></tr>
+                    <tr><td>R-07</td><td>Subida maliciosa en Video</td><td>Baja / Alto</td><td>Validación estricta MP4 y nombre aleatorio.</td></tr>
+                    <tr><td>R-08</td><td>Roturas responsive en móvil</td><td>Media / Medio</td><td>Pruebas 390×844 y ajustes en <code>responsive.css</code>.</td></tr>
+                    <tr><td>R-09</td><td>Caché vieja en navegador</td><td>Alta / Bajo</td><td>Parámetros <code>?v=</code> y recarga <code>Ctrl + F5</code>.</td></tr>
+                    <tr><td>R-10</td><td>Desactualización documental</td><td>Media / Bajo</td><td>Revisión documental al cierre de cada iteración.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pac-section">
+              <h2>10. Indicadores clave de calidad (KPIs y semáforos)</h2>
+              <div class="table-wrap">
+                <table class="data-table pac-test-table">
+                  <thead><tr><th>KPI</th><th>Fórmula / Fuente</th><th>Verde</th><th>Amarillo</th><th>Rojo</th></tr></thead>
+                  <tbody>
+                    <tr><td>KPI-01 Éxito de pruebas</td><td>(Aprobados / Ejecutados) × 100</td><td>≥ 95 %</td><td>85–94 %</td><td>&lt; 85 %</td></tr>
+                    <tr><td>KPI-02 Defectos críticos</td><td>Conteo <code>critica != resuelto</code></td><td>0</td><td>—</td><td>≥ 1</td></tr>
+                    <tr><td>KPI-03 Cumplimiento SEG</td><td>(SEG cumplidos / 18) × 100</td><td>100 %</td><td>90–99 %</td><td>&lt; 90 %</td></tr>
+                    <tr><td>KPI-04 Cumplimiento UX</td><td>(UX cumplidos / 16) × 100</td><td>≥ 90 %</td><td>80–89 %</td><td>&lt; 80 %</td></tr>
+                    <tr><td>KPI-05 Cumplimiento ARQ</td><td>(ARQ cumplidos / 14) × 100</td><td>≥ 95 %</td><td>85–94 %</td><td>&lt; 85 %</td></tr>
+                    <tr><td>KPI-06 Tiempo API (p95)</td><td>DevTools Network en endpoints</td><td>&lt; 300 ms</td><td>300–600 ms</td><td>&gt; 600 ms</td></tr>
+                    <tr><td>KPI-07 Integridad BD</td><td>Registros huérfanos en FK</td><td>0</td><td>—</td><td>≥ 1</td></tr>
+                    <tr><td>KPI-08 Resolución altos</td><td>Horas de <code>nuevo</code> a <code>resuelto</code></td><td>≤ 48 h</td><td>49–72 h</td><td>&gt; 72 h</td></tr>
+                    <tr><td>KPI-09 Cobertura HU↔RF</td><td>(HU cubiertas / 60) × 100</td><td>100 %</td><td>90–99 %</td><td>&lt; 90 %</td></tr>
+                    <tr><td>KPI-10 Regresión pre-push</td><td>(REG aprobados / 10) × 100</td><td>100 %</td><td>—</td><td>&lt; 100 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Para la versión imprimible formal con control de versiones completo, gestión de configuración y actas de firma, descarga <strong>PAC.docx</strong> arriba.</p>
             </section>
           </article>
         </section>

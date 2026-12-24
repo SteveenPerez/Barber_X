@@ -217,7 +217,8 @@ La base de datos `barber_x` está consolidada en un **único archivo** `Database
 
 - `Docs/INFORME_TECNICO.md`: este informe técnico del proyecto.
 - `Docs/SRS_Barber_X.docx`: Especificación de Requisitos de Software v3.0 (60 HU, 40 RF, 30 RNF, 12 RN y matriz de trazabilidad).
-- `Docs/PAC.docx`: Plan de Aseguramiento de Calidad e instrumentos de prueba.
+- `Docs/PAC.docx`: Plan de Aseguramiento de Calidad v3.0 (estrategia, estándares, roles, riesgos y KPIs).
+- `Docs/INSTRUMENTOS_CALIDAD.docx`: Instrumentos de Calidad v3.0 (checklists, 25 casos de prueba, formato de defectos y ficha de KPIs).
 - `Docs/modelo_entidad_relacion.svg`: diagrama vectorial ER actualizado con las **12 tablas** y claves foráneas.
 
 Todos los documentos pueden consultarse o descargarse desde el módulo **Anexos** del panel de Administrador.

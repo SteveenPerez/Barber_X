@@ -18,6 +18,11 @@ if (isset($_GET["recurso"])) {
             "tipo" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "nombre" => "PAC.docx",
         ],
+        "instrumentos" => [
+            "ruta" => dirname(__DIR__, 2) . "/Docs/INSTRUMENTOS_CALIDAD.docx",
+            "tipo" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "nombre" => "INSTRUMENTOS_CALIDAD.docx",
+        ],
         "diagrama" => [
             "ruta" => dirname(__DIR__, 2) . "/Docs/modelo_entidad_relacion.svg",
             "tipo" => "image/svg+xml",
