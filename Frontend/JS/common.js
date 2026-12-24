@@ -1621,7 +1621,7 @@ function initVisualEnhancements() {
     }
     el.dataset.animating = "1";
     const start = performance.now();
-    const duration = 420;
+    const duration = 950;
     const format = val => isCurrency
       ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(val)
       : String(Math.round(val));

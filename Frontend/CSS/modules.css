@@ -2096,3 +2096,151 @@ h1,
   }
 }
 
+/* Animaciones progresivas para las gráficas del dashboard y reportes */
+@keyframes chartLineDraw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chartLineFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chartPointPop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes chartBarGrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes chartBarGrowY {
+  from {
+    transform: scaleY(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chartDonutReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-55deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes chartRowFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-line-bookings {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: chartLineDraw 1400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chart-line-cancellations {
+  transform-box: fill-box;
+  animation: chartLineFade 1150ms ease-out 260ms both;
+}
+
+.chart-point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chartPointPop 520ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+}
+
+.popular-service-row {
+  animation: chartRowFadeUp 550ms ease-out both;
+}
+
+.popular-service-row:nth-child(2) { animation-delay: 100ms; }
+.popular-service-row:nth-child(3) { animation-delay: 200ms; }
+.popular-service-row:nth-child(4) { animation-delay: 300ms; }
+.popular-service-row:nth-child(5) { animation-delay: 400ms; }
+
+.popular-service-track > span {
+  display: block;
+  transform-origin: left center;
+  animation: chartBarGrowX 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.popular-service-row:nth-child(2) .popular-service-track > span { animation-delay: 120ms; }
+.popular-service-row:nth-child(3) .popular-service-track > span { animation-delay: 240ms; }
+.popular-service-row:nth-child(4) .popular-service-track > span { animation-delay: 360ms; }
+.popular-service-row:nth-child(5) .popular-service-track > span { animation-delay: 480ms; }
+
+.status-donut {
+  animation: chartDonutReveal 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.status-legend-row {
+  animation: chartRowFadeUp 550ms ease-out both;
+}
+
+.status-legend-row:nth-child(2) { animation-delay: 140ms; }
+.status-legend-row:nth-child(3) { animation-delay: 280ms; }
+
+.client-chart-bar-shape {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: chartBarGrowY 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0ms) both;
+}
+
+.client-chart-value {
+  animation: chartRowFadeUp 500ms ease-out calc(var(--bar-delay, 0ms) + 450ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-line-bookings,
+  .chart-line-cancellations,
+  .chart-point,
+  .popular-service-row,
+  .popular-service-track > span,
+  .status-donut,
+  .status-legend-row,
+  .client-chart-bar-shape,
+  .client-chart-value {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
