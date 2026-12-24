@@ -179,7 +179,8 @@ La base de datos `barber_x` está consolidada en un **único archivo** `Database
 - **Anticolisión por barbero:** al crear o reprogramar, `CitaService` abre transacción, bloquea la fila del barbero (`FOR UPDATE`) y verifica que no exista traslape de 60 minutos en citas no canceladas (`HTTP 409` en conflicto). Dos barberos distintos sí pueden atender a la misma hora.
 - **Finalización 100% automática:** `CitaRepository::completarCitasVencidas()` marca automáticamente como `Completada` toda cita en estado `Pendiente`/`Confirmada` cuya `fecha_hora + duración <= NOW()`. Las citas `Cancelada` nunca se sobrescriben. El panel de **Administrador** (Agenda de clientes en *Inicio*) y el de **Barbero** son de **solo lectura**, sin controles manuales para alterar estados.
 - **Refresco automático:** las vistas visibles se actualizan silenciosamente cada **60 segundos** (`setInterval` en `common.js`), además del botón *Actualizar* y el gesto móvil *pull-to-refresh*.
-- **Gestión del cliente:** el cliente solo puede reprogramar o cancelar sus propias citas futuras en estado `Pendiente`.
+- **Gestión del cliente:** el cliente puede reprogramar sus propias citas futuras en estado `Pendiente` y cancelarlas únicamente hasta **1 día antes** de la fecha programada (validado en frontend y backend).
+- **Errores y sugerencias:** módulo independiente en la barra lateral izquierda de Administrador (`registro_calidad`) con tres estados oficiales: **`En revisión`**, **`En proceso`** y **`Descartado`**.
 - **Autorización de barberos:** únicamente el administrador puede crear, autorizar o inactivar cuentas de barbero; un barbero inactivo o desautorizado pierde acceso inmediatamente.
 
 ---
@@ -198,8 +199,9 @@ La base de datos `barber_x` está consolidada en un **único archivo** `Database
    - Invalidación de otras sesiones abiertas al cambiar la contraseña mediante `session_version`.
 5. **Control de fuerza bruta (`LoginRateLimiter.php`):** bloqueo temporal de **15 minutos** (`HTTP 429`) con dos contadores independientes: máximo **5 intentos fallidos por cuenta** y **15 por IP**. Mensaje genérico: `"Correo o contraseña incorrectos."`.
 6. **Recuperación de contraseña (`RecuperacionService.php` + `SmtpMailer.php`):** código numérico de 6 dígitos con hash, vigencia de **10 minutos**, uso único, máximo **5 intentos fallidos**, anulación de códigos previos, límites de reenvío de **1 por minuto y 5 por hora** por correo (exista o no), respuesta neutra y pantalla 3 protegida en servidor.
-7. **Secretos y archivos:** credenciales de BD, administrador y SMTP Brevo almacenadas únicamente en `.env` (excluido en `.gitignore`). Los anexos en `Docs/` se sirven solo por lista blanca en `manual.php` con cabecera `X-Content-Type-Options: nosniff`.
-8. **XSS:** el frontend escapa los textos dinámicos antes de insertarlos en el DOM (`escapeHtml`).
+7. **Secretos y archivos:** credenciales de BD, administrador y SMTP Brevo almacenadas únicamente en `.env` (excluido en `.gitignore`). Los anexos en `Docs/` se sirven solo por lista blanca en `manual.php` con cabecera `X-Content-Type-Options: nosniff`. El archivo `.htaccess` en la raíz deshabilita listado de directorios, bloquea acceso web directo a `.env*`, `Docs/`, `tests/`, `Backend/Config|Services|Repositories/` y añade cabeceras `X-Content-Type-Options`, `X-Frame-Options` y `Referrer-Policy`.
+8. **Zona horaria explícita:** PHP (`date_default_timezone_set('America/Bogota')` vía `APP_TIMEZONE`) y MySQL (`SET time_zone = '-05:00'`) garantizan exactitud en autocompletado y plazos de cancelación.
+9. **XSS:** el frontend escapa los textos dinámicos antes de insertarlos en el DOM (`escapeHtml`).
 
 ---
 
@@ -216,9 +218,10 @@ La base de datos `barber_x` está consolidada en un **único archivo** `Database
 ## 9. Documentación en `Docs/`
 
 - `Docs/Informe_tecnico.md`: este informe técnico del proyecto.
+- `Docs/INFORME_ANALISIS.docx`: Informe de Análisis (`BX-AN-001`): diagnóstico, viabilidad, AS-IS/TO-BE, trade-offs, DOFA y hoja de ruta.
 - `Docs/SRS_Barber_X.docx`: Especificación de Requisitos de Software v3.0 (60 HU, 40 RF, 30 RNF, 12 RN y matriz de trazabilidad).
-- `Docs/PAC.docx`: Plan de Aseguramiento de Calidad v3.0 (estrategia, estándares, roles, riesgos y KPIs).
-- `Docs/INSTRUMENTOS_CALIDAD.docx`: Instrumentos de Calidad v3.0 (checklists, 25 casos de prueba, formato de defectos y ficha de KPIs).
+- `Docs/PAC.docx`: Plan de Aseguramiento de Calidad v3.1 (estrategia, estándares, roles, RACI, riesgos y KPIs).
+- `Docs/INSTRUMENTOS_CALIDAD.docx`: Instrumentos de Calidad v3.1 (checklists, 40 casos de prueba, regresión, defectos y ficha de KPIs).
 - `Docs/modelo_entidad_relacion.svg`: diagrama vectorial ER actualizado con las **12 tablas** y claves foráneas.
 
 Todos los documentos pueden consultarse o descargarse desde el módulo **Anexos** del panel de Administrador.

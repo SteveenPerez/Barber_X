@@ -195,6 +195,20 @@ También pueden consultarse desde el módulo **Anexos** del panel administrativo
 
 No subas el archivo `.env` al repositorio ni publiques contraseñas reales.
 
+## Pruebas automatizadas
+
+Para verificar la sintaxis de todos los archivos PHP y ejecutar la suite de pruebas de servicios:
+
+```powershell
+composer test
+```
+
+O directamente con PowerShell:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/run.ps1
+```
+
 ## Solución de problemas
 
 ### Apache o MySQL no inicia
@@ -202,15 +216,16 @@ No subas el archivo `.env` al repositorio ni publiques contraseñas reales.
 - Ejecuta XAMPP como administrador.
 - Cambia el puerto o detén los servicios de Windows que estén en conflicto.
 
-### La página no se abre
+### La página no se abre o no refleja cambios recientes
 - Confirma que Apache esté iniciado.
 - Verifica que el proyecto esté dentro de `C:\xampp\htdocs\ST\Barber_X`.
 - Comprueba que la URL sea `http://localhost/ST/Barber_X/`.
+- Presiona **`Ctrl + F5`** para recargar estilos y scripts sin caché vieja.
 
-### Error de conexión a MySQL
+### Error de conexión a MySQL o zona horaria
 - Confirma que MySQL esté iniciado.
-- Verifica `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS` en `.env`.
-- Importa nuevamente `Database/schema.sql`.
+- Verifica `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` y `APP_TIMEZONE=America/Bogota` en `.env` (copia desde `.env.example`).
+- Importa `Database/schema.sql` en phpMyAdmin (contiene las 12 tablas y datos semilla limpios).
 
 ### Composer no reconoce las clases
 Desde la raíz del proyecto ejecuta:

@@ -224,44 +224,20 @@ CREATE TABLE IF NOT EXISTS registro_calidad (
     REFERENCES cliente (id_clte) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Importa los datos del volcado anterior con las definiciones de tabla de este esquema.
--- Carga los perfiles de barbero importados y conserva sus estados de actividad.
+-- Carga perfiles de barbero de demostración limpios y activos.
 INSERT IGNORE INTO `barbero` (`id_barbero`, `nombre`, `apellido`, `telefono`, `email`, `especialidad`, `activo`) VALUES
-(2, 'maicol', 'adjda', '121212', 'dadada@gmail.com', 'dcss', 1),
-(3, 'tigre', 'mayor', '123424234234', 'dasfsf@gmail.com', 'de todo', 1),
-(4, 'steveen', 'perez', '1234567890', 'st@gmail.com', 'de todo', 1),
-(5, '123', '123', '123', '123@gmail.com', '123', 1),
-(6, 'Barbero', 'Prueba', '0000000000', 'barbero.prueba.20261105.1123@barberx.local', 'Servicios generales', 1);
+(2, 'Mateo', 'Gómez', '3104567890', 'mateo.gomez@barberx.local', 'Cortes clásicos y degradados', 1),
+(3, 'Santiago', 'Morales', '3115678901', 'santiago.morales@barberx.local', 'Fade y diseño de barba', 1),
+(4, 'Andrés', 'Herrera', '3126789012', 'andres.herrera@barberx.local', 'Afeitado clásico con navaja', 1);
 
--- Importa clientes y sus contraseñas ya almacenadas como hashes.
+-- Carga clientes de demostración con contraseñas almacenadas como hash bcrypt.
 INSERT IGNORE INTO `cliente` (`id_clte`, `nombre`, `apellido`, `telefono`, `email`, `password_hash`, `fecha_registro`) VALUES
-(6, 'maik', 'marica', '313131332', 'maik@gmail.com', '$2y$10$MB1QRCaG01QB0lOvGEeBReYbhOvynX8ZVUWZ0EHIWKhMMzwMAXGdO', '2026-10-22 14:39:13'),
-(8, 'asda', 'asd', '12343234234234', 'asdasd@gmail.com', '$2y$10$6a1ubm8v/xQ3BsjHmWCeA.b.cCkJi4K9DcGMuywoh0LpY5jfqEr5e', '2026-10-26 11:27:23'),
-(9, 'xcv', 'cvbvc', '12343234234234', 'asdasvxcd@gmail.com', '$2y$10$NAMk99YHCiom4Agorh07XeaBiJUxVy9oiEbjIkIis/nna9B5avKVq', '2026-10-26 12:35:45'),
-(10, 'xcvdf', 'cvbvcdsf', '12343234234234', 'asdasdsfvxcd@gmail.com', '$2y$10$c9bU2H7LhTm8NLNw0k0I8.QwNmjmDV6OKsDdZpGzwQYtpGTMkR/fW', '2026-10-26 12:37:26'),
-(12, 'jaime', 'barreiro', '12345678', 'jaima@gmail.com', '$2y$10$5G.3JHg3NpPq4cO17U45XuABYQopxp8iVsq3T4m77TB/V/m0QFhM.', '2026-10-26 13:57:07'),
-(13, 'jaime', 'barreiro', '12345678', 'jaime@gmail.com', '$2y$10$pTZWKcMYXkcMKpAlTrv5EOqbKjgEuGyiScs7kskKYAYvG.Df5HEaW', '2026-10-26 13:59:46'),
-(15, 'jefferson', 'murcia', '3112321322', 'jefferson@gmail.com', '$2y$10$BmBOv8UT.QdhQoh4fU7cx.749KorRtyymZGcAdYBExDLrncvZQ.n2', '2026-10-26 19:23:03'),
-(16, 'maicol', 'tovar', '3243214q3', 'maicol.tovarco@inemneiva.edu.co', '$2y$10$ln7eTHgLCDZipl6W0m2uquoowyT2.oS06ijG9z/pN0ypU.MuLLtwy', '2026-10-27 12:03:30'),
-(17, 'maicol', 'sriben', '3243214q3', 'maik231@gmail.com', '$2y$10$Cg4hSw3U5QET8hn1SYffkOcfPQW.9lyJKbfMGPhoP1FCeU27KdW0.', '2026-10-27 12:09:58'),
-(18, 'stiben', 'correa', '3243214q3', 'stiben12@gmail.com', '$2y$10$hdqaUt9a7/8uaDoUOzq7Leaqduxbq6q88csGHQSqC/Em.L8f0hP1e', '2026-10-27 12:13:55'),
-(19, 'pene', 'correa', '3243214q3', 'spene12@gmail.com', '$2y$10$ArZF7aMNj5u/ByreCh6mDuPHG4upkMNnQC3nFw8EiiPnReW0jR6IW', '2026-10-27 12:30:42'),
-(20, 'nicolas', 'tovar', '12345678', 'nicolas@gmail.com', '$2y$10$bxr306Ha37CYzD.wORwGTOxtG1AOyIqlYIzan1WLMd18Bbtlhl1Ty', '2026-10-27 12:42:56'),
-(21, 'nicolas', 'tovar', '12345678', 'maicol@gmail.com', '$2y$10$ivI8RSGuK7R4lpFXpudbFelXfiosPLu95GsBEhaS2VeY6ibjxETbi', '2026-10-27 12:51:20'),
-(22, 'stibenn', 'tovar', '554548445', 'tovar@gmail.com', '$2y$10$aLQEvlYa0SaK9apyjzzgtueH/r4YaAA9CUCvGn38qMRbTJr4VGHHC', '2026-10-27 13:48:08'),
-(23, 'maicol', 'correa', '3243214q3', 'tovarcorreamaicolstiben.inem@gmail.com', '$2y$10$5IbDFeYKMEfYVef8kMm3DOAExoaDYSwnQpWbhXMqW/Qj0Lg3HjNUm', '2026-10-27 16:07:52'),
-(24, 'maicol', 'correa', '3243214q3', 'jhonatantovar.88@gmail.com', '$2y$10$ng04Uj.iLrZqKiuDsVUQcuCP7PD.T44o2cfLWBt3LLnUORzKMqF2C', '2026-10-29 11:24:56'),
-(25, 'maicol', 'correa', '121212', 'jessicatatianacorreacastro@gmail.com', '$2y$10$kQO026D4hCWT4zyD0KldsOfLHqJLfvridO8Mv5PfjdkO1c1YEDc8W', '2026-10-29 12:43:46'),
-(26, 'maicol', 'correa', '3243214q3', 'maicoql@gmail.com', '$2y$10$EUPZpoZwWmbgWeySnb0ZKuGw.1xSgZ8trs8wtK.dgSrVZj5NpMBV2', '2026-10-29 14:33:39'),
-(27, 'Ana', 'García', '123456', 'ana@ejemplo.com', '$2y$10$K1zBgqxWGdSJOyMlBHykae37JjLExotLbi/UN5PhWX8ssqQZ6A/nS', '2026-10-29 15:35:02'),
-(28, 'stiben', 'correa', '3243214q3', 'holao@gmail.com', '$2y$10$3Z5iQQv5Epx9/DdQ1NeFXeQwVnb9C8z/iblU0pZJFLaiCu4TiOMXS', '2026-10-29 15:59:53'),
-(29, 'stiben', 'correa', '3243214q3', 'holkjkohjao@gmail.com', '$2y$10$WHcJIF5eZcyKhln4IHQCLeDaU52U8TUMETNTpw5u0gftXrHAG0GRW', '2026-10-29 16:22:04'),
-(30, 'stiben', 'correa', '3243214q3', 'ssasahjao@gmail.com', '$2y$10$Nv1a5UDm7Jzyp5FY0BxL8OxdtO8zS59njxnRq3.qvkRJR0eFDRF6q', '2026-10-30 01:54:39'),
-(31, 'jajajaja', 'jejeje', '544566', 'jiji@gmail.com', '$2y$10$3l1LEy8EyOs.HEa22a7zauSGKYYtZOSsp64vutbu7W5J.YBoyMv/G', '2026-11-03 13:56:59'),
-(32, 'jajajaja', 'jejeje', 'admin', 'jippp@gmail.com', '$2y$10$8vfQythHtCZpoCpvMny.QuS6CbPvjXDTSGVWHt0CKl8G.guKB99XS', '2026-11-09 20:00:39'),
-(33, 'jajajaja', 'jejeje', 'admin', 'll@gmail.com', '$2y$10$GolWq2TRidce6HA746hZr.aFIGz/ce8bS4XBoDlmYQQ1SPp6RV8NS', '2026-11-09 20:03:36');
+(6, 'Carlos', 'Ramírez', '3151234567', 'carlos.ramirez@ejemplo.com', '$2y$10$MB1QRCaG01QB0lOvGEeBReYbhOvynX8ZVUWZ0EHIWKhMMzwMAXGdO', '2026-11-10'),
+(8, 'Laura', 'Vargas', '3162345678', 'laura.vargas@ejemplo.com', '$2y$10$6a1ubm8v/xQ3BsjHmWCeA.b.cCkJi4K9DcGMuywoh0LpY5jfqEr5e', '2026-11-15'),
+(9, 'Daniel', 'Castro', '3173456789', 'daniel.castro@ejemplo.com', '$2y$10$NAMk99YHCiom4Agorh07XeaBiJUxVy9oiEbjIkIis/nna9B5avKVq', '2026-12-01'),
+(10, 'Sofía', 'Mendoza', '3184567890', 'sofia.mendoza@ejemplo.com', '$2y$10$c9bU2H7LhTm8NLNw0k0I8.QwNmjmDV6OKsDdZpGzwQYtpGTMkR/fW', '2026-12-10');
 
--- Carga los servicios históricos y vigentes del catálogo con sus precios y tiempos.
+-- Carga los servicios vigentes del catálogo con precios y duraciones coherentes (<= 60 min).
 INSERT IGNORE INTO `servicio` (`id_serv`, `nombre`, `descripcion`, `precio`, `duracion`, `activo`) VALUES
 (1, 'Corte clásico (registro anterior)', 'Servicio anterior conservado solo para consultar el historial.', 25000.00, 40, 1),
 (2, 'Corte fade (degradado)', 'Degradado bajo, medio o alto integrado con el largo superior; incluye perfilado de patillas y nuca.', 30000.00, 45, 1),
@@ -270,94 +246,29 @@ INSERT IGNORE INTO `servicio` (`id_serv`, `nombre`, `descripcion`, `precio`, `du
 (5, 'Corte clásico a tijera o máquina', 'Corte tradicional personalizado a tijera o máquina, con laterales, nuca y contornos definidos.', 25000.00, 40, 1),
 (6, 'Perfilado y diseño de barba', 'Recorte y diseño de barba según el rostro, con definición de mejillas, cuello y contornos.', 18000.00, 30, 1);
 
--- Vincula a los barberos importados con sus credenciales y permisos de acceso.
+-- Vincula a los barberos de demostración con sus credenciales y permisos de acceso.
 INSERT IGNORE INTO `cuenta_barbero` (`id_barbero`, `password_hash`, `autorizada_por_admin`, `creado_en`) VALUES
 (2, '$2y$10$0kV3q5MIIys1UwPJS/DgxeBxJjiGBOZinjcwHnxoIsZFGZp0LHlPy', 1, '2026-11-05 16:05:29'),
 (3, '$2y$10$cItTXN/.YjToL2zXgvR6meIJIk.CfoP5dj0A25FeHq0wO0NfPWblS', 1, '2026-11-05 16:05:23'),
-(4, '$2y$10$GXtk3l68EzHqm4vpAPxcMuOHE.kJyRBUOytumOAuhP0uEJgMimZvW', 1, '2026-11-05 16:06:59'),
-(5, '$2y$10$K/vAEVbJLff4jbha09TD1emHxL0gnvxVhi3O.oKMFTF7TdxW7KcRq', 1, '2026-11-05 16:21:20'),
-(6, '$2y$10$dCVSNC.s5/UTpO5tnVQTnesqJsEdNEGgqpO5x3OBYcvFZ5A9Fsl9a', 1, '2026-11-05 16:26:15');
+(4, '$2y$10$GXtk3l68EzHqm4vpAPxcMuOHE.kJyRBUOytumOAuhP0uEJgMimZvW', 1, '2026-11-05 16:06:59');
 
--- Importa las citas históricas con sus responsables, fecha, estado, cobro y notas.
+-- Citas de demostración coherentes con bloques fijos de 60 minutos (7:00 AM a 8:00 PM).
 INSERT IGNORE INTO `cita` (`id_cita`, `id_clte`, `id_barbero`, `fecha_hora`, `estado`, `metodo_pago`, `precio`, `notas`) VALUES
-(1, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(2, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(3, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(4, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(5, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(6, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(7, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(8, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(9, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(10, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(11, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(12, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(13, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(14, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(15, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(16, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, NULL),
-(17, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, NULL),
-(18, 15, 2, '2026-10-27 18:58:00', 'Pendiente', NULL, 18000.00, NULL),
-(19, 15, 2, '2026-10-27 18:58:00', 'Cancelada', NULL, 18000.00, NULL),
-(20, 15, 2, '2026-10-27 18:06:00', 'Pendiente', NULL, 18000.00, NULL),
-(21, 15, 2, '2026-10-27 18:06:00', 'Pendiente', NULL, 18000.00, NULL),
-(22, 17, 2, '2026-10-28 11:10:00', 'Cancelada', NULL, 25000.00, 'corte en v'),
-(23, 18, 2, '2026-10-30 03:10:00', 'Completada', NULL, 25000.00, 'corte en v'),
-(24, 24, 2, '2026-10-30 08:27:00', 'Pendiente', NULL, 25000.00, 'ajsjcka'),
-(25, 28, 2, '2026-10-29 23:43:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(26, 30, 2, '2026-10-30 13:45:00', 'Pendiente', NULL, 20000.00, 'hola'),
-(27, 30, 2, '2026-10-30 14:30:00', 'Pendiente', NULL, 20000.00, 'hhola'),
-(28, 30, 2, '2026-10-30 18:15:00', 'Pendiente', NULL, 18000.00, 'hola'),
-(29, 30, 2, '2026-11-03 15:15:00', 'Pendiente', NULL, 25000.00, 'hola'),
-(30, 30, 2, '2026-11-03 16:00:00', 'Pendiente', NULL, 20000.00, 'dsdgdthyjhg'),
-(31, 30, 2, '2026-11-03 18:15:00', 'Cancelada', NULL, 25000.00, 'dgshfjgh'),
-(32, 30, 2, '2026-11-04 07:00:00', 'Completada', NULL, 42000.00, 'jadejsr'),
-(33, 30, 3, '2026-11-04 18:15:00', 'Cancelada', NULL, 25000.00, 'adighifjgo'),
-(34, 32, 5, '2026-11-10 07:45:00', 'Completada', NULL, 30000.00, 'hols'),
-(35, 33, 5, '2026-11-10 07:00:00', 'Pendiente', NULL, 30000.00, 'hols');
+(1, 6, 2, '2026-11-12 09:00:00', 'Completada', 'Efectivo', 25000.00, 'Corte clásico con tijera.'),
+(2, 8, 3, '2026-11-18 11:00:00', 'Completada', 'Transferencia', 30000.00, 'Degradado medio.'),
+(3, 9, 4, '2026-12-05 16:00:00', 'Completada', 'Efectivo', 20000.00, 'Afeitado tradicional con toalla caliente.'),
+(4, 10, 2, '2026-12-12 18:00:00', 'Cancelada', NULL, 42000.00, 'Cancelada por el cliente con antelación.');
 
--- Asocia cada cita importada con el servicio y el precio histórico correspondiente.
+-- Asocia cada cita de demostración con su servicio y precio histórico.
 INSERT IGNORE INTO `cita_servicio` (`id_cs`, `id_cita`, `id_serv`, `cantidad`, `precio`) VALUES
-(1, 1, 3, 1, 18000.00),
-(2, 2, 3, 1, 18000.00),
-(3, 3, 3, 1, 18000.00),
-(4, 4, 3, 1, 18000.00),
-(5, 5, 3, 1, 18000.00),
-(6, 6, 3, 1, 18000.00),
-(7, 7, 3, 1, 18000.00),
-(8, 8, 3, 1, 18000.00),
-(9, 9, 3, 1, 18000.00),
-(10, 10, 3, 1, 18000.00),
-(11, 11, 3, 1, 18000.00),
-(12, 12, 3, 1, 18000.00),
-(13, 13, 3, 1, 18000.00),
-(14, 14, 3, 1, 18000.00),
-(15, 15, 3, 1, 18000.00),
-(16, 16, 3, 1, 18000.00),
-(17, 17, 3, 1, 18000.00),
-(18, 18, 3, 1, 18000.00),
-(19, 19, 3, 1, 18000.00),
-(20, 20, 3, 1, 18000.00),
-(21, 21, 3, 1, 18000.00),
-(22, 22, 5, 1, 25000.00),
-(23, 23, 5, 1, 25000.00),
-(24, 24, 5, 1, 25000.00),
-(25, 25, 6, 1, 18000.00),
-(26, 26, 3, 1, 20000.00),
-(27, 27, 3, 1, 20000.00),
-(28, 28, 6, 1, 18000.00),
-(29, 29, 5, 1, 25000.00),
-(30, 30, 3, 1, 20000.00),
-(31, 31, 5, 1, 25000.00),
-(32, 32, 4, 1, 42000.00),
-(33, 33, 1, 1, 25000.00),
-(34, 34, 2, 1, 30000.00),
-(35, 35, 2, 1, 30000.00);
+(1, 1, 5, 1, 25000.00),
+(2, 2, 2, 1, 30000.00),
+(3, 3, 3, 1, 20000.00),
+(4, 4, 4, 1, 42000.00);
 
--- Conserva reportes anteriores con sus totales y el detalle JSON original.
+-- Reporte inicial de demostración acorde a las citas semilla.
 INSERT IGNORE INTO `reporte_generado` (`id_reporte`, `generado_en`, `generado_por`, `total_citas`, `total_clientes`, `ingresos`, `datos_json`) VALUES
-(1, '2026-10-27 16:36:28', 'Administrador', 23, 15, 25000.00, '{\"citas\":{\"total\":23,\"pendientes\":20,\"confirmadas\":0,\"completadas\":1,\"canceladas\":2},\"ingresos\":25000,\"clientes\":15,\"servicios\":[{\"servicio\":\"Arreglo de barba con navaja\",\"citas\":21,\"completadas\":0,\"ingresos\":0},{\"servicio\":\"Corte clásico\",\"citas\":2,\"completadas\":1,\"ingresos\":25000},{\"servicio\":\"Corte cl├ísico\",\"citas\":0,\"completadas\":0,\"ingresos\":0},{\"servicio\":\"Corte degradado\",\"citas\":0,\"completadas\":0,\"ingresos\":0},{\"servicio\":\"Corte y barba\",\"citas\":0,\"completadas\":0,\"ingresos\":0}]}'),
-(2, '2026-10-29 11:24:09', 'Administrador', 23, 15, 25000.00, '{\"citas\":{\"total\":23,\"pendientes\":20,\"confirmadas\":0,\"completadas\":1,\"canceladas\":2},\"ingresos\":25000,\"clientes\":15,\"servicios\":[{\"servicio\":\"Arreglo de barba con navaja\",\"citas\":21,\"completadas\":0,\"ingresos\":0},{\"servicio\":\"Corte clásico\",\"citas\":2,\"completadas\":1,\"ingresos\":25000},{\"servicio\":\"Corte cl├ísico\",\"citas\":0,\"completadas\":0,\"ingresos\":0},{\"servicio\":\"Corte degradado\",\"citas\":0,\"completadas\":0,\"ingresos\":0},{\"servicio\":\"Corte y barba\",\"citas\":0,\"completadas\":0,\"ingresos\":0}]}');
+(1, '2026-12-15 10:00:00', 'Administrador', 4, 4, 75000.00, '{\"citas\":{\"total\":4,\"pendientes\":0,\"confirmadas\":0,\"completadas\":3,\"canceladas\":1},\"ingresos\":75000,\"clientes\":4,\"servicios\":[{\"servicio\":\"Corte clásico a tijera o máquina\",\"citas\":1,\"completadas\":1,\"ingresos\":25000},{\"servicio\":\"Corte fade (degradado)\",\"citas\":1,\"completadas\":1,\"ingresos\":30000},{\"servicio\":\"Afeitado clásico con navaja\",\"citas\":1,\"completadas\":1,\"ingresos\":20000},{\"servicio\":\"Corte + barba\",\"citas\":1,\"completadas\":0,\"ingresos\":0}]}');
 
 -- Guarda la guía inicial que la aplicación puede mostrar o actualizar.
 INSERT IGNORE INTO `manual_usuario` (`id_manual`, `titulo`, `contenido`, `actualizado_en`) VALUES
