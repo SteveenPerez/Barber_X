@@ -273,8 +273,6 @@ document.querySelectorAll("[data-client-period]").forEach(button => {
     else loadClientRegistrationData();
   });
 });
-// Atiende el evento de clic en el control #refresh-dashboard.
-document.querySelector("#refresh-dashboard").addEventListener("click", loadDashboard);
 document.querySelectorAll("[data-annex-tab]").forEach((button, index, buttons) => {
   // Atiende el evento de clic en cada boton de su grupo.
   button.addEventListener("click", () => selectAnnexTab(button));
@@ -377,8 +375,6 @@ document.querySelectorAll("[data-barber-period]").forEach(button => {
     renderBarberSchedule();
   });
 });
-// Atiende el evento de clic en el control #refresh-barber-dashboard.
-document.querySelector("#refresh-barber-dashboard").addEventListener("click", loadBarberDashboard);
 
 // Valida y envía las credenciales de acceso, mostrando el espacio del rol recibido.
 // Atiende el evento de envio en el formulario de acceso.
@@ -655,8 +651,6 @@ document.querySelector("#client-appointments-list").addEventListener("click", as
 document.querySelector("#appointment-search").addEventListener("input", renderAdminAppointments);
 // Atiende el evento de cambio en el control #appointment-filter.
 document.querySelector("#appointment-filter").addEventListener("change", renderAdminAppointments);
-// Atiende el evento de clic en el control #refresh-appointments.
-document.querySelector("#refresh-appointments").addEventListener("click", () => loadAppointments(true));
 // Atiende el evento de clic en el control #refresh-reports.
 document.querySelector("#refresh-reports").addEventListener("click", loadReports);
 // Atiende el evento de clic en el control #refresh-report-history.
@@ -1379,8 +1373,8 @@ function showToast(message, type = "info") {
   setTimeout(dismiss, 4000);
 }
 
-// Actualiza citas automáticamente cada 60 segundos en segundo plano mientras la pestaña está visible.
-setInterval(() => {
+// Actualiza citas, KPIs y gráficas automáticamente cada 10 segundos y al volver a la pestaña.
+function refreshLiveWorkspace() {
   if (document.hidden || !signedInUser) return;
   if (signedInUser.rol === "admin") {
     const dashboard = document.querySelector("#admin-dashboard");
@@ -1396,7 +1390,12 @@ setInterval(() => {
       loadClientAppointments();
     }
   }
-}, 60000);
+}
+
+setInterval(refreshLiveWorkspace, 10000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshLiveWorkspace();
+});
 
 // Encoge el header sticky de 88px a 64px con efecto blur tras 80px de scroll.
 function initStickyHeaderScroll() {
