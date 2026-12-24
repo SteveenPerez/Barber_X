@@ -1364,12 +1364,20 @@ function showToast(message, type = "info") {
   setTimeout(dismiss, 4000);
 }
 
+let liveRefreshTimer = null;
+
 // Actualiza automáticamente cualquier vista activa (Admin, Cliente y Barbero) cada 10 s y al volver a la pestaña.
 function refreshLiveWorkspace() {
   if (document.hidden || !signedInUser) return;
   if (backdrop && !backdrop.hidden) return;
   const active = document.activeElement;
   if (active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return;
+
+  document.body.classList.add("is-live-refresh");
+  if (liveRefreshTimer) clearTimeout(liveRefreshTimer);
+  liveRefreshTimer = setTimeout(() => {
+    document.body.classList.remove("is-live-refresh");
+  }, 1500);
 
   const isOpen = selector => {
     const el = document.querySelector(selector);
@@ -1416,7 +1424,11 @@ function initStickyHeaderScroll() {
 
   const syncHeader = (header, scrollTop) => {
     if (!header) return;
-    header.classList.toggle("is-scrolled", scrollTop > 80);
+    if (!header.classList.contains("is-scrolled") && scrollTop > 96) {
+      header.classList.add("is-scrolled");
+    } else if (header.classList.contains("is-scrolled") && scrollTop < 32) {
+      header.classList.remove("is-scrolled");
+    }
   };
 
   if (adminMain && adminHeader) {

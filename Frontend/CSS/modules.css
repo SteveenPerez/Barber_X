@@ -2228,6 +2228,28 @@ h1,
   animation: chartRowFadeUp 500ms ease-out calc(var(--bar-delay, 0ms) + 450ms) both;
 }
 
+/* Evita parpadeos de gráficas en el refresco automático cada 10 s y estabiliza blur en scroll. */
+.topbar.is-scrolled,
+.role-topbar.is-scrolled,
+.client-header.is-scrolled {
+  transform: translateZ(0);
+  will-change: background-color, height;
+}
+
+body.is-live-refresh .chart-line-bookings,
+body.is-live-refresh .chart-line-cancellations,
+body.is-live-refresh .chart-point,
+body.is-live-refresh .popular-service-row,
+body.is-live-refresh .popular-service-track > span,
+body.is-live-refresh .status-donut,
+body.is-live-refresh .status-legend-row,
+body.is-live-refresh .client-chart-bar-shape,
+body.is-live-refresh .client-chart-value {
+  animation: none !important;
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chart-line-bookings,
   .chart-line-cancellations,
