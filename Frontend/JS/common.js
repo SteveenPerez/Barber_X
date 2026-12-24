@@ -688,9 +688,7 @@ document.querySelector("#service-form").addEventListener("submit", async event =
     await loadAdminServices();
     // Conserva el error de la recarga sin reemplazarlo por un mensaje de exito.
     if (!error.hidden) return;
-    error.textContent = "Servicio guardado en la base de datos.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast("Servicio guardado correctamente.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.classList.remove("success");
@@ -748,10 +746,7 @@ document.querySelector("#admin-services-list").addEventListener("click", async e
     await loadAdminServices();
     // Conserva el error de la recarga sin reemplazarlo por un mensaje de exito.
     if (!error.hidden) return;
-    error.classList.remove("success");
-    error.textContent = "Disponibilidad del servicio actualizada.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast("Disponibilidad del servicio actualizada.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.textContent = requestError.message;
@@ -812,9 +807,7 @@ document.querySelector("#video-form").addEventListener("submit", async event => 
     await loadVideo(true);
     // Conserva el error de la recarga sin reemplazarlo por un mensaje de exito.
     if (!error.hidden) return;
-    error.textContent = "Video guardado correctamente.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast("Video guardado correctamente.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.textContent = requestError.message;
@@ -844,9 +837,7 @@ document.querySelector("#delete-video").addEventListener("click", async () => {
     await requestJson("../backend/controllers/video.php", "DELETE");
     document.querySelector("#video-form").reset();
     await loadVideo(true);
-    error.textContent = "Video eliminado.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast("Video eliminado.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.textContent = requestError.message;
@@ -877,9 +868,7 @@ document.querySelector("#quality-admin-form").addEventListener("submit", async e
     await loadQuality();
     // Conserva el error de la recarga sin reemplazarlo por un mensaje de exito.
     if (!error.hidden) return;
-    error.textContent = "El registro de calidad fue guardado.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast("Registro de calidad guardado.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.textContent = requestError.message;
@@ -935,11 +924,12 @@ document.querySelector("#suggestion-form").addEventListener("submit", async even
     await requestJson("../backend/controllers/calidad.php", "POST", payload);
     formElement.reset();
     clearFormValidation(formElement);
-    error.textContent = tipo === "error"
-      ? "Gracias por reportarlo. El equipo de BARBER X revisará el problema."
-      : "Gracias por tu idea. El equipo de BARBER X la recibió para revisión.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast(
+      tipo === "error"
+        ? "Reporte enviado. ¡Gracias por avisarnos!"
+        : "Sugerencia enviada. ¡Gracias por tu idea!",
+      "success"
+    );
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.textContent = requestError.message;
@@ -968,9 +958,7 @@ document.querySelector("#manual-form").addEventListener("submit", async event =>
   try {
     // PUT ../backend/controllers/manual.php; JSON formado con los campos del formulario. Respuesta: el estado HTTP confirma el cambio del manual.
     await requestJson("../backend/controllers/manual.php", "PUT", payload);
-    error.textContent = "Manual guardado correctamente.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast("Manual guardado correctamente.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.textContent = requestError.message;
@@ -998,9 +986,7 @@ document.querySelector("#delete-manual").addEventListener("click", async () => {
     // DELETE ../backend/controllers/manual.php; sin cuerpo. El estado HTTP confirma la eliminacion del manual.
     await requestJson("../backend/controllers/manual.php", "DELETE");
     document.querySelector("#manual-form").reset();
-    error.textContent = "Manual eliminado.";
-    error.classList.add("success");
-    error.hidden = false;
+    showToast("Manual eliminado.", "success");
   // Si la operación falla, muestra o conserva el error según el contexto de la función.
   } catch (requestError) {
     error.textContent = requestError.message;
