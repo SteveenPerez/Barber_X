@@ -11,6 +11,7 @@ function setAdminModule(module) {
     servicios: document.querySelector("#admin-services"),
     reportes: document.querySelector("#admin-reports"),
     anexos: document.querySelector("#admin-annexes"),
+    calidad: document.querySelector("#admin-quality"),
     video: document.querySelector("#admin-video"),
     manual: document.querySelector("#admin-manual")
   };
@@ -24,7 +25,7 @@ function setAdminModule(module) {
     // Retira aria-current de los elementos que no están activos.
     else button.removeAttribute("aria-current");
   });
-  const titles = { inicio: "Inicio", servicios: "Servicios", reportes: "Reportes", anexos: "Anexos", video: "Video explicativo", manual: "Manual de usuario" };
+  const titles = { inicio: "Inicio", servicios: "Servicios", reportes: "Reportes", anexos: "Anexos", calidad: "Errores y sugerencias", video: "Video explicativo", manual: "Manual de usuario" };
   // Muestra el panel elegido o vuelve a Personas si no hay modulo.
   if (module) {
     document.querySelector("#breadcrumb-title").textContent = titles[module];
@@ -37,6 +38,8 @@ function setAdminModule(module) {
     if (module === "servicios") loadAdminServices();
     // Carga indicadores e historial al abrir Reportes.
     if (module === "reportes") loadReports();
+    // Carga errores y sugerencias al abrir esa seccion.
+    if (module === "calidad") loadQuality();
     // Carga el video al abrir esa seccion.
     if (module === "video") loadVideo(true);
     // Carga el manual al abrir esa seccion.

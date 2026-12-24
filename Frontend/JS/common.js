@@ -1466,7 +1466,7 @@ function initPullToRefresh() {
         await loadAdminServices();
       } else if (isVisible("#admin-reports")) {
         await Promise.all([loadReports(), loadReportHistory()]);
-      } else if (isVisible("#admin-annexes") && isVisible("#admin-quality")) {
+      } else if (isVisible("#admin-quality")) {
         await loadQuality();
       } else if (isVisible("#admin-video")) {
         await loadVideo(true);

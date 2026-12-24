@@ -35,10 +35,6 @@
             aria-controls="admin-instrumentos" data-annex-tab="instrumentos" tabindex="-1"><span class="annex-tab-icon"
               aria-hidden="true">INS</span><span class="annex-tab-copy"><strong>Instrumentos de
                 calidad</strong><small>Checklists, casos de prueba y KPIs</small></span></button>
-          <button class="annex-tab" id="annex-tab-quality" type="button" role="tab" aria-selected="false"
-            aria-controls="admin-quality" data-annex-tab="quality" tabindex="-1"><span class="annex-tab-icon"
-              aria-hidden="true">LOG</span><span class="annex-tab-copy"><strong>Errores y
-                sugerencias</strong><small>Registro y seguimiento del proyecto</small></span></button>
         </div>
         <div class="annex-panels">
           <!-- Cada panel corresponde a una pestaña de documentos o seguimiento del proyecto. -->
@@ -534,9 +530,10 @@
             </section>
           </article>
         </section>
-        <!-- Centraliza errores y sugerencias del proyecto desde la pestaña de Anexos. -->
-        <!-- Bloque section: contiene la sección de interfaz identificada como admin-quality. -->
-        <section class="module-panel" id="admin-quality" role="tabpanel" aria-labelledby="annex-tab-quality" hidden>
+      </section>
+      <!-- Centraliza errores y sugerencias del proyecto como módulo propio del menú lateral. -->
+      <!-- Bloque section: contiene la sección de interfaz identificada como admin-quality. -->
+      <section class="content module-panel" id="admin-quality" hidden>
           <div class="page-heading">
             <div>
               <p class="eyebrow">BARBER X · Calidad del software</p>
@@ -629,4 +626,3 @@
             </div>
           </section>
         </section>
-      </section>
