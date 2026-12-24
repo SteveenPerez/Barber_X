@@ -733,8 +733,9 @@
 
 /* Bloque de estilos para .annex-doc-preview: aplica su presentación visual. */
 .annex-doc-preview {
-  max-height: 680px;
-  overflow: auto;
+  max-height: none;
+  overflow-y: visible;
+  overflow-x: auto;
   margin: 18px 0 0;
   padding: 20px;
   border: 1px solid var(--line);
@@ -1077,8 +1078,9 @@
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 224, 27, 0.24), inset 0 0 18px rgba(255, 224, 27, 0.05);
 }
 
-/* Evita que el manual (muy alto) se agrande y tape el pie de página de contacto al hacer hover. */
-.manual-content:hover {
+/* Evita que el manual o el informe técnico (muy altos) se agranden al hacer hover. */
+.manual-content:hover,
+#annex-docs:hover {
   transform: none;
 }
 
