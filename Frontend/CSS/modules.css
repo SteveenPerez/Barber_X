@@ -1077,6 +1077,11 @@
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 224, 27, 0.24), inset 0 0 18px rgba(255, 224, 27, 0.05);
 }
 
+/* Evita que el manual (muy alto) se agrande y tape el pie de página de contacto al hacer hover. */
+.manual-content:hover {
+  transform: none;
+}
+
 /* Evita doble escalado y sombras superpuestas cuando un recuadro vive dentro de otro recuadro. */
 .barber-schedule .table-wrap:hover,
 .annex-card .annex-diagram:hover,
