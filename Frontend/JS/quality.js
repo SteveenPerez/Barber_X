@@ -5,7 +5,7 @@
 // Salida: Ninguno; actualiza filas y estado vacío.
 // Uso: Al cargar o cambiar el estado de registros.
 function renderQualityRecords(records) {
-  const stateLabels = { nuevo: "Nuevo", en_revision: "En revisión", en_proceso: "En proceso", resuelto: "Resuelto", descartado: "Descartado" };
+  const stateLabels = { en_revision: "En revisión", en_proceso: "En proceso", descartado: "Descartado" };
   const typeLabels = { error: "Error", sugerencia: "Sugerencia" };
   const sourceLabels = { aplicacion: "Aplicación", cliente: "Cliente", administrador: "Administrador" };
   const severityLabels = { baja: "Baja", media: "Media", alta: "Alta", critica: "Crítica" };

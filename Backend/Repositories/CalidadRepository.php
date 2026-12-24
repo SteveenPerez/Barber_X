@@ -30,7 +30,7 @@ final class CalidadRepository implements CalidadRepositoryInterface
                 titulo VARCHAR(120) NOT NULL,
                 detalle TEXT NOT NULL,
                 severidad ENUM('baja', 'media', 'alta', 'critica') NOT NULL DEFAULT 'media',
-                estado ENUM('nuevo', 'en_revision', 'en_proceso', 'resuelto', 'descartado') NOT NULL DEFAULT 'nuevo',
+                estado ENUM('en_revision', 'en_proceso', 'descartado') NOT NULL DEFAULT 'en_revision',
                 id_cliente INT DEFAULT NULL,
                 creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

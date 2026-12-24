@@ -11,7 +11,7 @@ require_once __DIR__ . '/../Repositories/CalidadRepositoryInterface.php';
 final class CalidadService
 {
     private const ROLES_PERMITIDOS = ['admin', 'cliente'];
-    private const ESTADOS_VALIDOS = ['nuevo', 'en_revision', 'en_proceso', 'resuelto', 'descartado'];
+    private const ESTADOS_VALIDOS = ['en_revision', 'en_proceso', 'descartado'];
     private const SEVERIDADES_VALIDAS = ['baja', 'media', 'alta', 'critica'];
 
     private CalidadRepositoryInterface $repository;
