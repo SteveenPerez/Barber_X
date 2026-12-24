@@ -651,14 +651,8 @@ document.querySelector("#client-appointments-list").addEventListener("click", as
 document.querySelector("#appointment-search").addEventListener("input", renderAdminAppointments);
 // Atiende el evento de cambio en el control #appointment-filter.
 document.querySelector("#appointment-filter").addEventListener("change", renderAdminAppointments);
-// Atiende el evento de clic en el control #refresh-reports.
-document.querySelector("#refresh-reports").addEventListener("click", loadReports);
-// Atiende el evento de clic en el control #refresh-report-history.
-document.querySelector("#refresh-report-history").addEventListener("click", loadReportHistory);
 // Atiende el evento de clic en el control #create-report.
 document.querySelector("#create-report").addEventListener("click", createReport);
-// Atiende el evento de clic en el control #refresh-services.
-document.querySelector("#refresh-services").addEventListener("click", loadAdminServices);
 
 // Guarda un servicio nuevo o los cambios realizados sobre uno existente.
 // Atiende el evento de envio en el control #service-form.
@@ -893,9 +887,6 @@ document.querySelector("#quality-records-list").addEventListener("change", async
     select.disabled = false;
   }
 });
-
-// Atiende el evento de clic en el control #refresh-quality.
-document.querySelector("#refresh-quality").addEventListener("click", loadQuality);
 
 // Guarda en el registro compartido el error o la sugerencia enviados por el cliente.
 // Atiende el evento de envio en el control #suggestion-form.
@@ -1373,20 +1364,38 @@ function showToast(message, type = "info") {
   setTimeout(dismiss, 4000);
 }
 
-// Actualiza citas, KPIs y gráficas automáticamente cada 10 segundos y al volver a la pestaña.
+// Actualiza automáticamente cualquier vista activa (Admin, Cliente y Barbero) cada 10 s y al volver a la pestaña.
 function refreshLiveWorkspace() {
   if (document.hidden || !signedInUser) return;
+  if (backdrop && !backdrop.hidden) return;
+  const active = document.activeElement;
+  if (active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return;
+
+  const isOpen = selector => {
+    const el = document.querySelector(selector);
+    return Boolean(el && !el.hidden);
+  };
+
   if (signedInUser.rol === "admin") {
-    const dashboard = document.querySelector("#admin-dashboard");
-    if (dashboard && !dashboard.hidden) {
+    if (isOpen("#admin-dashboard")) {
       loadAppointments(true);
       loadDashboard();
+    } else if (isOpen("#people-panel")) {
+      loadPeople();
+    } else if (isOpen("#admin-services")) {
+      loadAdminServices();
+    } else if (isOpen("#admin-reports")) {
+      loadReports();
+      loadReportHistory();
+    } else if (isOpen("#admin-quality")) {
+      loadQuality();
     }
   } else if (signedInUser.rol === "barbero") {
     loadBarberDashboard();
   } else if (signedInUser.rol === "cliente") {
-    const appointmentsPanel = document.querySelector("#client-appointments-panel");
-    if (appointmentsPanel && !appointmentsPanel.hidden) {
+    if (isOpen("#client-services-panel")) {
+      loadServices();
+    } else if (isOpen("#client-appointments-panel")) {
       loadClientAppointments();
     }
   }
