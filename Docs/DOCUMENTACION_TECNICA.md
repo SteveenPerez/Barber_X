@@ -44,7 +44,10 @@ barber_x/
 │   ├── schema.sql
 ├── docs/
 │   ├── .htaccess               # Bloquea acceso web directo
-│   └── documentos/
+│   ├── DOCUMENTACION_TECNICA.md
+│   ├── modelo_entidad_relacion.svg
+│   ├── PAC.docx
+│   └── SRS_Barber_X.docx
 └── videos/
     └── tutorial.mp4
 ```
@@ -174,9 +177,9 @@ Relaciones: una cita pertenece a un cliente y un barbero; `cita_servicio` relaci
 
 ## 9. Documentos
 
-- `docs/documentos/PAC.docx`: Plan de Aseguramiento de Calidad original, con objetivos, alcance, requisitos, matriz de pruebas, roles, gestión de defectos e indicadores. Su contenido también está representado en la pestaña Instrumentos de calidad del módulo Anexos.
-- `docs/documentos/SRS_Barber_X.docx`: especificación de requisitos del sistema (SRS); desde Anexos se puede descargar el archivo original.
-- `docs/documentos/DOCUMENTACION_TECNICA.md`: esta guía de arquitectura, código y archivos.
+- `docs/PAC.docx`: Plan de Aseguramiento de Calidad original, con objetivos, alcance, requisitos, matriz de pruebas, roles, gestión de defectos e indicadores. Su contenido también está representado en la pestaña Instrumentos de calidad del módulo Anexos.
+- `docs/SRS_Barber_X.docx`: especificación de requisitos del sistema (SRS); desde Anexos se puede descargar el archivo original.
+- `docs/DOCUMENTACION_TECNICA.md`: esta guía de arquitectura, código y archivos.
 
 ## 10. Imágenes y recursos visuales
 
@@ -191,7 +194,7 @@ Relaciones: una cita pertenece a un cliente y un barbero; `cita_servicio` relaci
 
 `loadManual()` vincula las capturas con frases concretas del contenido del manual y les asigna texto alternativo. Si se cambia el texto ancla en el manual, se debe actualizar el mapa de imágenes de esa función.
 
-`docs/documentos/modelo_entidad_relacion.svg` es el diagrama actualizado del esquema de diez tablas. Muestra las claves principales y las relaciones de claves foráneas; la tabla heredada `recepcionista` no forma parte del sistema. El SVG vectorial se adapta al ancho del recuadro de Anexos sin recortar el diagrama.
+`docs/modelo_entidad_relacion.svg` es el diagrama actualizado del esquema de diez tablas. Muestra las claves principales y las relaciones de claves foráneas; la tabla heredada `recepcionista` no forma parte del sistema. El SVG vectorial se adapta al ancho del recuadro de Anexos sin recortar el diagrama.
 
 ## 11. Video
 

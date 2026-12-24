@@ -58,8 +58,7 @@ Barber_X/
 │   └── partials/        # Vistas parciales
 ├── Database/
 │   └── schema.sql       # Creación de base de datos y estructura inicial
-├── Docs/
-│   └── documentos/      # SRS, PAC y modelo entidad-relación
+├── Docs/                # SRS, PAC, documentación técnica y modelo ER
 ├── .env.example         # Ejemplo de configuración local
 └── composer.json
 ```
@@ -171,11 +170,11 @@ El esquema principal incluye las siguientes tablas:
 - `reporte_generado`
 - `registro_calidad`
 
-Las relaciones se encuentran documentadas en `Database/schema.sql` y en el modelo entidad-relación dentro de `Docs/documentos/modelo_entidad_relacion.svg`.
+Las relaciones se encuentran documentadas en `Database/schema.sql` y en el modelo entidad-relación dentro de `Docs/modelo_entidad_relacion.svg`.
 
 ## Documentación del proyecto
 
-Los materiales técnicos y de calidad se encuentran en `Docs/documentos/`:
+Los materiales técnicos y de calidad se encuentran en `Docs/`:
 
 - `SRS_Barber_X.docx`: especificación de requisitos.
 - `PAC.docx`: plan de aseguramiento de calidad.

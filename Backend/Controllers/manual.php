@@ -9,22 +9,22 @@ require_once __DIR__ . "/../services/manual.php";
 if (isset($_GET["recurso"])) {
     $documentos = [
         "srs" => [
-            "ruta" => dirname(__DIR__, 2) . "/docs/documentos/SRS_Barber_X.docx",
+            "ruta" => dirname(__DIR__, 2) . "/Docs/SRS_Barber_X.docx",
             "tipo" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "nombre" => "SRS_Barber_X.docx",
         ],
         "pac" => [
-            "ruta" => dirname(__DIR__, 2) . "/docs/documentos/PAC.docx",
+            "ruta" => dirname(__DIR__, 2) . "/Docs/PAC.docx",
             "tipo" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "nombre" => "PAC.docx",
         ],
         "diagrama" => [
-            "ruta" => dirname(__DIR__, 2) . "/docs/documentos/modelo_entidad_relacion.svg",
+            "ruta" => dirname(__DIR__, 2) . "/Docs/modelo_entidad_relacion.svg",
             "tipo" => "image/svg+xml",
             "nombre" => "modelo_entidad_relacion.svg",
         ],
         "documentacion" => [
-            "ruta" => dirname(__DIR__, 2) . "/docs/documentos/DOCUMENTACION_TECNICA.md",
+            "ruta" => dirname(__DIR__, 2) . "/Docs/DOCUMENTACION_TECNICA.md",
             "tipo" => "text/markdown; charset=utf-8",
             "nombre" => "DOCUMENTACION_TECNICA.md",
         ],
