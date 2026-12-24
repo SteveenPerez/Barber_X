@@ -136,7 +136,7 @@ final class CitaRepository implements CitaRepositoryInterface
         $sql = "SELECT id_cita FROM cita
                 WHERE id_barbero = :barbero
                   AND fecha_hora < :fin
-                  AND DATE_ADD(fecha_hora, INTERVAL 45 MINUTE) > :inicio
+                  AND DATE_ADD(fecha_hora, INTERVAL 60 MINUTE) > :inicio
                   AND LOWER(estado) <> 'cancelada'";
         $params = ['barbero' => $idBarbero, 'inicio' => $inicio, 'fin' => $fin];
 
@@ -229,14 +229,14 @@ final class CitaRepository implements CitaRepositoryInterface
         $stmt = $this->conexion->prepare(
             "UPDATE cita c
              LEFT JOIN (
-                 SELECT cs.id_cita, SUM(COALESCE(s.duracion, 45)) AS duracion_total
+                 SELECT cs.id_cita, SUM(COALESCE(s.duracion, 60)) AS duracion_total
                  FROM cita_servicio cs
                  LEFT JOIN servicio s ON s.id_serv = cs.id_serv
                  GROUP BY cs.id_cita
              ) d ON d.id_cita = c.id_cita
              SET c.estado = 'Completada'
              WHERE LOWER(c.estado) IN ('pendiente', 'confirmada')
-               AND DATE_ADD(c.fecha_hora, INTERVAL COALESCE(d.duracion_total, 45) MINUTE) <= NOW()"
+               AND DATE_ADD(c.fecha_hora, INTERVAL COALESCE(d.duracion_total, 60) MINUTE) <= NOW()"
         );
         $stmt->execute();
         return $stmt->rowCount();

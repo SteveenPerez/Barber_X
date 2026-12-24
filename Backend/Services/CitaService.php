@@ -117,12 +117,12 @@ final class CitaService
 
         $ahora = new DateTime();
         $horarios = [];
-        for ($minuto = 7 * 60; $minuto + 45 <= 20 * 60; $minuto += 45) {
+        for ($minuto = 7 * 60; $minuto <= 20 * 60; $minuto += 60) {
             $hora = sprintf('%02d:%02d', intdiv($minuto, 60), $minuto % 60);
             $horario = DateTime::createFromFormat('!Y-m-d H:i', "$fechaTexto $hora");
             $agendada = false;
             foreach ($minutosOcupados as $minutoOcupado) {
-                if ($minuto < $minutoOcupado + 45 && $minuto + 45 > $minutoOcupado) {
+                if ($minuto < $minutoOcupado + 60 && $minuto + 60 > $minutoOcupado) {
                     $agendada = true;
                     break;
                 }
@@ -178,8 +178,8 @@ final class CitaService
         }
 
         $minutoDelDia = ((int)$fecha->format('H')) * 60 + (int)$fecha->format('i');
-        if ($minutoDelDia < 7 * 60 || $minutoDelDia + 45 > 20 * 60 || ($minutoDelDia - 7 * 60) % 45 !== 0) {
-            $this->responder(422, ['error' => 'Selecciona un horario entre las 7:00 AM y las 8:00 PM, en intervalos de 45 minutos.']);
+        if ($minutoDelDia < 7 * 60 || $minutoDelDia > 20 * 60 || ($minutoDelDia - 7 * 60) % 60 !== 0) {
+            $this->responder(422, ['error' => 'Selecciona un horario entre las 7:00 AM y las 8:00 PM, en intervalos de 60 minutos.']);
         }
         if ($fecha <= new DateTime()) {
             $this->responder(422, ['error' => 'La cita debe programarse para una fecha futura.']);
@@ -202,7 +202,7 @@ final class CitaService
             $this->responder(422, ['error' => 'El barbero seleccionado ya no está disponible.']);
         }
 
-        $fechaFin = (clone $fecha)->modify('+45 minutes');
+        $fechaFin = (clone $fecha)->modify('+60 minutes');
         if ($this->repository->existeTraslape((int)$idBarbero, $fecha->format('Y-m-d H:i:s'), $fechaFin->format('Y-m-d H:i:s'))) {
             $this->repository->rollBack();
             $this->responder(409, ['error' => 'Ese horario ya está agendado. Selecciona otra hora disponible.']);
@@ -295,8 +295,8 @@ final class CitaService
         }
 
         $minutoDelDia = ((int)$fecha->format('H')) * 60 + (int)$fecha->format('i');
-        if ($minutoDelDia < 7 * 60 || $minutoDelDia + 45 > 20 * 60 || ($minutoDelDia - 7 * 60) % 45 !== 0 || $fecha <= new DateTime()) {
-            $this->responder(422, ['error' => 'Selecciona una hora futura entre las 7:00 AM y las 8:00 PM, en intervalos de 45 minutos.']);
+        if ($minutoDelDia < 7 * 60 || $minutoDelDia > 20 * 60 || ($minutoDelDia - 7 * 60) % 60 !== 0 || $fecha <= new DateTime()) {
+            $this->responder(422, ['error' => 'Selecciona una hora futura entre las 7:00 AM y las 8:00 PM, en intervalos de 60 minutos.']);
         }
 
         $this->repository->beginTransaction();
@@ -315,7 +315,7 @@ final class CitaService
             $this->responder(422, ['error' => 'Solo puedes reprogramar citas futuras que aún estén pendientes.']);
         }
 
-        $fechaFin = (clone $fecha)->modify('+45 minutes');
+        $fechaFin = (clone $fecha)->modify('+60 minutes');
         if ($this->repository->existeTraslape((int)$idBarbero, $fecha->format('Y-m-d H:i:s'), $fechaFin->format('Y-m-d H:i:s'), $idCita)) {
             $this->repository->rollBack();
             $this->responder(409, ['error' => 'Ese horario ya está agendado. Selecciona otra hora disponible.']);

@@ -266,7 +266,7 @@ INSERT IGNORE INTO `servicio` (`id_serv`, `nombre`, `descripcion`, `precio`, `du
 (1, 'Corte clásico (registro anterior)', 'Servicio anterior conservado solo para consultar el historial.', 25000.00, 40, 1),
 (2, 'Corte fade (degradado)', 'Degradado bajo, medio o alto integrado con el largo superior; incluye perfilado de patillas y nuca.', 30000.00, 45, 1),
 (3, 'Afeitado clásico con navaja', 'Preparación de la piel, espuma y afeitado preciso con navaja para un acabado suave y definido.', 20000.00, 35, 1),
-(4, 'Corte + barba', 'Servicio combinado de corte personalizado y perfilado de barba, con acabado limpio en los contornos.', 42000.00, 65, 1),
+(4, 'Corte + barba', 'Servicio combinado de corte personalizado y perfilado de barba, con acabado limpio en los contornos.', 42000.00, 60, 1),
 (5, 'Corte clásico a tijera o máquina', 'Corte tradicional personalizado a tijera o máquina, con laterales, nuca y contornos definidos.', 25000.00, 40, 1),
 (6, 'Perfilado y diseño de barba', 'Recorte y diseño de barba según el rostro, con definición de mejillas, cuello y contornos.', 18000.00, 30, 1);
 
@@ -445,7 +445,7 @@ VALUES
   ('Corte fade (degradado)', 'Degradado bajo, medio o alto integrado con el largo superior; incluye perfilado de patillas y nuca.', 30000.00, 45, 1),
   ('Perfilado y diseño de barba', 'Recorte y diseño de barba según el rostro, con definición de mejillas, cuello y contornos.', 18000.00, 30, 1),
   ('Afeitado clásico con navaja', 'Preparación de la piel, espuma y afeitado preciso con navaja para un acabado suave y definido.', 20000.00, 35, 1),
-  ('Corte + barba', 'Servicio combinado de corte personalizado y perfilado de barba, con acabado limpio en los contornos.', 42000.00, 65, 1)
+  ('Corte + barba', 'Servicio combinado de corte personalizado y perfilado de barba, con acabado limpio en los contornos.', 42000.00, 60, 1)
 ON DUPLICATE KEY UPDATE descripcion = VALUES(descripcion);
 
 -- Refresca el texto inicial del manual para incluir los módulos y opciones actuales.
