@@ -15,6 +15,8 @@ function setClientTab(tab) {
   document.querySelector("#client-video-panel").hidden = tab !== "video";
   document.querySelector("#client-manual-panel").hidden = tab !== "manual";
   document.querySelector("#client-suggestions-panel").hidden = tab !== "suggestions";
+  const heroCta = document.querySelector(".client-hero-cta");
+  if (heroCta) heroCta.hidden = tab === "appointments";
   const tabTitles = {
     services: "Servicios",
     appointments: "Agendar y mis citas",
