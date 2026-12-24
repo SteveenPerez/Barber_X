@@ -73,6 +73,12 @@ final class PersonaService
                 $this->repository->rollBack();
             }
             if ($error->getCode() === '23000') {
+                if ($metodo === 'DELETE') {
+                    $mensaje = $tipo === 'barberos'
+                        ? 'No se puede eliminar este barbero porque tiene citas registradas. Márcalo como Inactivo al editarlo.'
+                        : 'No se puede eliminar este cliente porque tiene citas registradas en el historial.';
+                    $this->responder(409, ['error' => $mensaje]);
+                }
                 $this->responder(409, ['error' => 'No se pudo guardar el registro porque ya existe información duplicada o relacionada.']);
             }
             $conexion = method_exists($this->repository, 'getConexion') ? $this->repository->getConexion() : null;
