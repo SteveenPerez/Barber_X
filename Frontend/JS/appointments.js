@@ -19,7 +19,7 @@ function setClientTab(tab) {
   if (heroCta) heroCta.hidden = tab === "appointments";
   const tabTitles = {
     services: "Servicios",
-    appointments: "Agendar y mis citas",
+    appointments: "Agendar cita",
     video: "Video explicativo",
     manual: "Manual de usuario",
     suggestions: "Sugerencias"
@@ -261,10 +261,23 @@ function renderAppointments(appointments, admin) {
   } else {
     body.innerHTML = appointments.map(appointment => {
       const date = new Date(String(appointment.fecha_hora).replace(" ", "T"));
-      const canManage = ["pendiente", "confirmada"].includes(appointment.estado)
+      const canReschedule = ["pendiente", "confirmada"].includes(appointment.estado)
         && !Number.isNaN(date.getTime()) && date > new Date();
-      const actions = canManage
-        ? `<div class="client-appointment-actions"><button class="secondary-button" type="button" data-client-appointment-action="reschedule" data-appointment-id="${escapeHtml(appointment.id)}">Reprogramar</button><button class="secondary-button cancel-appointment-button" type="button" data-client-appointment-action="cancel" data-appointment-id="${escapeHtml(appointment.id)}">Cancelar</button></div>`
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const apptDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const limitDay = new Date(apptDay);
+      limitDay.setDate(limitDay.getDate() - 1);
+      const canCancel = canReschedule && today <= limitDay;
+      const actionButtons = [];
+      if (canReschedule) {
+        actionButtons.push(`<button class="secondary-button" type="button" data-client-appointment-action="reschedule" data-appointment-id="${escapeHtml(appointment.id)}">Reprogramar</button>`);
+      }
+      if (canCancel) {
+        actionButtons.push(`<button class="secondary-button cancel-appointment-button" type="button" data-client-appointment-action="cancel" data-appointment-id="${escapeHtml(appointment.id)}">Cancelar</button>`);
+      }
+      const actions = actionButtons.length > 0
+        ? `<div class="client-appointment-actions">${actionButtons.join("")}</div>`
         : "—";
       return `<tr><td class="appointment-id">#${escapeHtml(appointment.id)}</td><td>${escapeHtml(appointment.servicio)}</td><td>${escapeHtml(appointment.barbero)}</td><td>${escapeHtml(formatDate(appointment.fecha_hora))}</td><td>${currency(appointment.precio)}</td><td><span class="status ${statusClass(appointment.estado)}">${escapeHtml(normalizeAppointmentStatus(appointment.estado))}</span></td><td>${actions}</td></tr>`;
     }).join("");

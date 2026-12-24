@@ -1587,3 +1587,162 @@ function initPullToRefresh() {
 
 initPullToRefresh();
 
+// Mejoras visuales UI: skeletons de carga, KPIs animados, CTA en estado vacío, stepper y resumen en vivo.
+function initVisualEnhancements() {
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Punto 4: Esqueletos shimmer iniciales en tablas mientras cargan datos reales.
+  const skeletonTargets = [
+    { selector: "#person-list", cols: 5, rows: 4 },
+    { selector: "#admin-appointments-list", cols: 7, rows: 4 },
+    { selector: "#client-appointments-list", cols: 7, rows: 3 },
+    { selector: "#barber-schedule-list", cols: 4, rows: 3 }
+  ];
+  skeletonTargets.forEach(({ selector, cols, rows }) => {
+    const tbody = document.querySelector(selector);
+    if (!tbody || tbody.children.length > 0) return;
+    tbody.innerHTML = Array.from({ length: rows }, () =>
+      `<tr class="skeleton-row" aria-hidden="true">${Array.from({ length: cols }, (_, i) =>
+        `<td><span class="skeleton-bar${i % 2 === 1 ? " is-short" : ""}"></span></td>`
+      ).join("")}</tr>`
+    ).join("");
+  });
+
+  // Punto 5: Contadores animados suaves en KPIs (enteros y montos $ COP).
+  const animateMetricValue = el => {
+    if (reducedMotion || el.dataset.animating === "1") return;
+    const raw = (el.textContent || "").trim();
+    if (!raw || el.dataset.lastRaw === raw) return;
+    const isCurrency = raw.includes("$");
+    const numeric = Number(raw.replace(/[^\d-]/g, ""));
+    if (!Number.isFinite(numeric) || numeric <= 0) {
+      el.dataset.lastRaw = raw;
+      return;
+    }
+    el.dataset.animating = "1";
+    const start = performance.now();
+    const duration = 420;
+    const format = val => isCurrency
+      ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(val)
+      : String(Math.round(val));
+    const tick = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      if (progress < 1) {
+        el.textContent = format(numeric * eased);
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = raw;
+        el.dataset.lastRaw = raw;
+        el.dataset.animating = "0";
+      }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  document.querySelectorAll(".stat-value, #client-period-total").forEach(el => {
+    el.dataset.lastRaw = (el.textContent || "").trim();
+    const observer = new MutationObserver(() => animateMetricValue(el));
+    observer.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  // Punto 6: Botón directo en el estado vacío de Mis citas.
+  const clientEmpty = document.querySelector("#client-appointments-empty");
+  if (clientEmpty && !clientEmpty.querySelector(".empty-state-cta")) {
+    const cta = document.createElement("button");
+    cta.type = "button";
+    cta.className = "secondary-button empty-state-cta";
+    cta.textContent = "Agendar mi primera cita";
+    cta.addEventListener("click", () => {
+      const bookingForm = document.querySelector("#booking-form");
+      const serviceSelect = document.querySelector("#booking-service");
+      if (bookingForm) bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (serviceSelect) setTimeout(() => serviceSelect.focus({ preventScroll: true }), 250);
+    });
+    clientEmpty.appendChild(cta);
+  }
+
+  // Puntos 7 y 8: Stepper de 3 pasos y tarjeta de resumen en vivo al agendar.
+  const serviceSelect = document.querySelector("#booking-service");
+  const barberSelect = document.querySelector("#booking-barber");
+  const dateInput = document.querySelector("#booking-date");
+  const timeInput = document.querySelector("#booking-time");
+  const stepper = document.querySelector("#booking-stepper");
+  const summaryService = document.querySelector("#summary-service");
+  const summaryBarber = document.querySelector("#summary-barber");
+  const summaryDate = document.querySelector("#summary-date");
+  const summaryTime = document.querySelector("#summary-time");
+  const summaryPrice = document.querySelector("#summary-price");
+
+  const syncBookingUi = () => {
+    if (!serviceSelect || !barberSelect || !dateInput || !timeInput) return;
+    const serviceOpt = serviceSelect.options[serviceSelect.selectedIndex];
+    const barberOpt = barberSelect.options[barberSelect.selectedIndex];
+    const hasService = Boolean(serviceSelect.value);
+    const hasBarber = Boolean(barberSelect.value);
+    const hasDate = Boolean(dateInput.value);
+    const hasTime = Boolean(timeInput.value);
+    const step1Done = hasService && hasBarber;
+    const step2Done = step1Done && hasDate && hasTime;
+
+    if (stepper) {
+      const s1 = stepper.querySelector('[data-step="1"]');
+      const s2 = stepper.querySelector('[data-step="2"]');
+      const s3 = stepper.querySelector('[data-step="3"]');
+      if (s1) {
+        s1.classList.toggle("is-done", step1Done);
+        s1.classList.toggle("is-active", !step1Done);
+      }
+      if (s2) {
+        s2.classList.toggle("is-done", step2Done);
+        s2.classList.toggle("is-active", step1Done && !step2Done);
+      }
+      if (s3) {
+        s3.classList.toggle("is-active", step2Done);
+        s3.classList.remove("is-done");
+      }
+    }
+
+    if (summaryService) summaryService.textContent = hasService && serviceOpt ? serviceOpt.textContent.trim() : "Sin seleccionar";
+    if (summaryBarber) summaryBarber.textContent = hasBarber && barberOpt ? barberOpt.textContent.trim() : "Sin seleccionar";
+    if (summaryDate) {
+      if (hasDate) {
+        const parsed = new Date(`${dateInput.value}T00:00:00`);
+        summaryDate.textContent = Number.isNaN(parsed.getTime())
+          ? dateInput.value
+          : parsed.toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "long" });
+      } else {
+        summaryDate.textContent = "Sin seleccionar";
+      }
+    }
+    if (summaryTime) {
+      summaryTime.textContent = hasTime
+        ? (typeof formatBookingTime === "function" ? formatBookingTime(timeInput.value) : timeInput.value)
+        : "Sin seleccionar";
+    }
+    if (summaryPrice) {
+      const match = hasService && Array.isArray(availableServices)
+        ? availableServices.find(item => String(item.id) === String(serviceSelect.value))
+        : null;
+      summaryPrice.textContent = match ? currency(match.precio) : "—";
+    }
+  };
+
+  if (serviceSelect) serviceSelect.addEventListener("change", syncBookingUi);
+  if (barberSelect) barberSelect.addEventListener("change", syncBookingUi);
+  const calendarDays = document.querySelector("#booking-calendar-days");
+  if (calendarDays) calendarDays.addEventListener("click", () => setTimeout(syncBookingUi, 0));
+  const bookingTimes = document.querySelector("#booking-times");
+  if (bookingTimes) bookingTimes.addEventListener("click", () => setTimeout(syncBookingUi, 0));
+  const bookingForm = document.querySelector("#booking-form");
+  if (bookingForm) bookingForm.addEventListener("reset", () => setTimeout(syncBookingUi, 0));
+  document.addEventListener("click", event => {
+    if (event.target.closest("[data-client-tab-cta], [data-service-book], [data-client-appointment-action='reschedule']")) {
+      setTimeout(syncBookingUi, 80);
+    }
+  });
+  syncBookingUi();
+}
+
+initVisualEnhancements();
+

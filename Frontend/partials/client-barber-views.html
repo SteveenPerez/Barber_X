@@ -12,7 +12,7 @@
         <button class="client-tab active" type="button" data-client-tab="services"><span class="nav-icon"
             aria-hidden="true">✦</span><span class="nav-text">Servicios</span></button>
         <button class="client-tab" type="button" data-client-tab="appointments"><span class="nav-icon"
-            aria-hidden="true">◷</span><span class="nav-text">Agendar / mis citas</span></button>
+            aria-hidden="true">◷</span><span class="nav-text">Agendar cita</span></button>
         <button class="client-tab" type="button" data-client-tab="video"><span class="nav-icon"
             aria-hidden="true">▶</span><span class="nav-text">Video explicativo</span></button>
         <button class="client-tab" type="button" data-client-tab="manual"><span class="nav-icon"
@@ -70,6 +70,11 @@
           </div>
         </div>
         <p class="api-error" id="booking-error" role="alert" hidden></p>
+        <ol class="booking-stepper" id="booking-stepper" aria-label="Pasos para agendar cita">
+          <li class="booking-step is-active" data-step="1"><span class="booking-step-num">1</span><span class="booking-step-text">Servicio y barbero</span></li>
+          <li class="booking-step" data-step="2"><span class="booking-step-num">2</span><span class="booking-step-text">Fecha y hora</span></li>
+          <li class="booking-step" data-step="3"><span class="booking-step-num">3</span><span class="booking-step-text">Confirmar</span></li>
+        </ol>
         <!-- Recoge servicio, barbero, fecha y hora para crear o reprogramar una cita. -->
         <!-- Bloque form: contiene la sección de interfaz identificada como booking-form. -->
         <form id="booking-form" class="booking-form" novalidate>
@@ -129,6 +134,18 @@
           <div class="field" id="booking-notes-field"><label for="booking-notes">Notas para la barbería
               (opcional)</label><textarea id="booking-notes" name="notas" maxlength="500" rows="3"
               placeholder="Cuéntanos algún detalle que debamos tener en cuenta"></textarea></div>
+          <div class="booking-live-summary" id="booking-live-summary" aria-live="polite">
+            <div class="booking-summary-head">
+              <span class="booking-summary-kicker">Resumen de tu reserva</span>
+              <strong class="booking-summary-price" id="summary-price">—</strong>
+            </div>
+            <div class="booking-summary-grid">
+              <div><span>Servicio</span><strong id="summary-service">Sin seleccionar</strong></div>
+              <div><span>Barbero</span><strong id="summary-barber">Sin seleccionar</strong></div>
+              <div><span>Fecha</span><strong id="summary-date">Sin seleccionar</strong></div>
+              <div><span>Hora</span><strong id="summary-time">Sin seleccionar</strong></div>
+            </div>
+          </div>
           <div class="booking-form-actions">
             <button class="primary-button" id="booking-submit" type="submit">Agendar cita</button>
             <button class="secondary-button" id="booking-cancel-reschedule" type="button" hidden>Salir de

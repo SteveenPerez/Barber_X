@@ -280,6 +280,13 @@ final class CitaService
                 $this->repository->rollBack();
                 $this->responder(422, ['error' => 'Solo puedes cancelar citas futuras que aún estén pendientes.']);
             }
+            $hoy = new DateTimeImmutable('today');
+            $diaCita = (new DateTimeImmutable($filaCita['fecha_hora']))->setTime(0, 0, 0);
+            $limiteCancelacion = $diaCita->modify('-1 day');
+            if ($hoy > $limiteCancelacion) {
+                $this->repository->rollBack();
+                $this->responder(422, ['error' => 'Solo puedes cancelar una cita hasta un día antes de la fecha programada.']);
+            }
             $this->repository->cancelarCitaPropia($idCita, $idCliente);
             $this->repository->commit();
             $this->responder(200, ['mensaje' => 'La cita fue cancelada.']);

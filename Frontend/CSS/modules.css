@@ -1721,3 +1721,357 @@ tbody tr:hover {
   }
 }
 
+/* =====================================================================
+   Mejoras visuales UI — Puntos 1 a 11 (BARBER X)
+   ===================================================================== */
+
+/* Punto 1: Scrollbars personalizados oscuro + amarillo neón */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 224, 27, 0.36) rgba(17, 17, 15, 0.65);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(17, 17, 15, 0.65);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 224, 27, 0.34);
+  border-radius: 999px;
+  border: 2px solid rgba(17, 17, 15, 0.65);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 224, 27, 0.62);
+}
+
+/* Punto 2: Transición suave fade-up entre módulos y pestañas */
+@keyframes panelFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.module-panel:not([hidden]),
+.client-panel:not([hidden]),
+.annex-panel:not([hidden]),
+#people-panel:not([hidden]) {
+  animation: panelFadeUp 180ms ease-out both;
+}
+
+/* Punto 3: Desplegables (<select>) con flecha SVG personalizada y badges con punto neón */
+select:not(.appointment-status):not(.quality-status) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffe01b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px 14px;
+}
+
+select:focus-visible {
+  border-color: rgba(255, 224, 27, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 224, 27, 0.16);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+}
+
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  flex-shrink: 0;
+}
+
+/* Punto 4: Skeleton loaders con shimmer */
+@keyframes skeletonShimmer {
+  0% { background-position: -220px 0; }
+  100% { background-position: calc(220px + 100%) 0; }
+}
+
+.skeleton-row td {
+  padding: 14px 12px;
+}
+
+.skeleton-bar {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 224, 27, 0.14) 50%, rgba(255, 255, 255, 0.05) 100%);
+  background-size: 220px 100%;
+  animation: skeletonShimmer 1.3s ease-in-out infinite;
+}
+
+.skeleton-bar.is-short {
+  width: 55%;
+}
+
+/* Punto 6: Estados vacíos diseñados */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 20px;
+  margin: 12px 0;
+  border: 1px dashed rgba(255, 224, 27, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 224, 27, 0.03);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state::before {
+  content: "✂";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 224, 27, 0.35);
+  background: rgba(255, 224, 27, 0.08);
+  color: var(--accent);
+  font-size: 18px;
+  box-shadow: 0 0 18px rgba(255, 224, 27, 0.14);
+}
+
+.empty-state-cta {
+  margin-top: 4px;
+}
+
+/* Punto 7: Indicador visual de 3 pasos al agendar */
+.booking-stepper {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  border: 1px solid rgba(255, 224, 27, 0.2);
+  border-radius: 12px;
+  background: rgba(21, 21, 18, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.booking-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 200ms ease-out;
+}
+
+.booking-step-num {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 200ms ease-out;
+}
+
+.booking-step.is-active {
+  color: var(--text);
+}
+
+.booking-step.is-active .booking-step-num {
+  border-color: var(--accent);
+  color: #141411;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(255, 224, 27, 0.55);
+}
+
+.booking-step.is-done {
+  color: var(--accent);
+}
+
+.booking-step.is-done .booking-step-num {
+  border-color: rgba(255, 224, 27, 0.7);
+  color: var(--accent);
+  background: rgba(255, 224, 27, 0.12);
+}
+
+@media (max-width: 600px) {
+  .booking-stepper {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Punto 8: Tarjeta de resumen en vivo antes de confirmar cita */
+.booking-live-summary {
+  margin: 18px 0 4px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 224, 27, 0.28);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(28, 27, 21, 0.9), rgba(18, 18, 15, 0.9));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 224, 27, 0.08);
+}
+
+.booking-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.booking-summary-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.booking-summary-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 16px;
+}
+
+.booking-summary-grid span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.booking-summary-grid strong {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Punto 9: Tarjetas de servicios con acento superior, duración tipo píldora y precio destacado */
+.service-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 224, 27, 0.72), transparent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.service-meta strong {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 14px rgba(255, 224, 27, 0.25);
+}
+
+.service-meta span {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 27, 0.28);
+  background: rgba(255, 224, 27, 0.07);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Punto 10: Tipografía refinada y números tabulares alineados */
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+h1,
+.modal-head h2,
+.pac-document-header h2,
+.client-hero h1,
+.dashboard-welcome h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.stat-value,
+.appointment-id,
+.client-chart-summary strong,
+.data-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Punto 11: Avatares con borde dorado/neón y mejor jerarquía visual */
+.avatar {
+  border: 1px solid rgba(255, 224, 27, 0.48);
+  background: linear-gradient(135deg, rgba(255, 224, 27, 0.16), rgba(255, 224, 27, 0.04));
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(255, 224, 27, 0.15);
+}
+
+.user-details strong {
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.user-details span {
+  color: rgba(206, 205, 198, 0.72);
+  font-size: 11.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-panel:not([hidden]),
+  .client-panel:not([hidden]),
+  .annex-panel:not([hidden]),
+  #people-panel:not([hidden]),
+  .skeleton-bar {
+    animation: none !important;
+  }
+}
+
